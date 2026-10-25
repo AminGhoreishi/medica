@@ -29,3 +29,10 @@ export interface SpecialtyItem {
 export interface SpecialtyDisplayItem extends SpecialtyItem {
   icon: ReactElement;
 }
+
+export interface BookingStepItem {
+  stepNumber: string;
+  title: string;
+  description: string;
+  badgeColorClass: string;
+}
