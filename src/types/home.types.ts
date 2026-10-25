@@ -1,3 +1,5 @@
+import type { ReactElement } from "react";
+
 export interface HeroFeatureItem {
   id: string;
   title: string;
@@ -13,4 +15,17 @@ export interface SearchFilterState {
 export interface SearchOption {
   label: string;
   value: string;
+}
+
+export interface SpecialtyItem {
+  id: string;
+  title: string;
+  doctorCount: string;
+  href: string;
+  bgColorClass: string;
+  textColorClass: string;
+}
+
+export interface SpecialtyDisplayItem extends SpecialtyItem {
+  icon: ReactElement;
 }
