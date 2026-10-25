@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { FaCircleCheck } from "react-icons/fa6";
 import { LuCalendarCheck } from "react-icons/lu";
+import { HeroSearchBar } from "./HeroSearchBar";
 import type { HeroFeatureItem } from "@/types";
 
 const HERO_FEATURES: readonly HeroFeatureItem[] = [
@@ -12,7 +13,7 @@ const HERO_FEATURES: readonly HeroFeatureItem[] = [
 export const HeroSection = () => {
   return (
     <section className="w-full py-10 lg:py-16 overflow-hidden" dir="rtl">
-      <div className="container mx-auto">
+      <div className="container mx-auto flex flex-col gap-10 lg:gap-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           <div className="lg:col-span-7 flex flex-col items-start text-right gap-5">
             <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-sky-100/80 text-[#0284c7] text-xs sm:text-sm font-semibold tracking-wide">
@@ -68,6 +69,8 @@ export const HeroSection = () => {
             </div>
           </div>
         </div>
+
+        <HeroSearchBar />
       </div>
     </section>
   );
