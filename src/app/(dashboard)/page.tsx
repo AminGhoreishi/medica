@@ -1,0 +1,10 @@
+import { DashboardStats } from "@/features/dashboard";
+
+export default function DashboardPage() {
+  return (
+    <main>
+      <h1>Dashboard</h1>
+      <DashboardStats />
+    </main>
+  );
+}
