@@ -17,3 +17,18 @@ export interface WithChildrenProps {
 export interface BaseComponentProps {
   className?: string;
 }
+
+export interface NavigationItem {
+  label: string;
+  href: string;
+  isActive?: boolean;
+}
+
+export interface AuthButtonProps {
+  className?: string;
+  onClick?: () => void;
+}
+
+export interface MobileNavProps {
+  items: readonly NavigationItem[];
+}
