@@ -36,3 +36,43 @@ body {
     max-width: 1440px;
   }
 }
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+@utility animate-accordion-down {
+  animation: accordion-down 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@utility animate-accordion-up {
+  animation: accordion-up 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-state="open"] > .accordion-content,
+.accordion-content[data-state="open"] {
+  animation: accordion-down 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-state="closed"] > .accordion-content,
+.accordion-content[data-state="closed"] {
+  animation: accordion-up 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}

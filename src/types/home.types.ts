@@ -83,3 +83,20 @@ export interface PopularDoctorCardProps {
 export interface PopularDoctorsSliderProps {
   doctors: readonly PopularDoctorItem[];
 }
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export interface FaqAccordionProps {
+  items: readonly FaqItem[];
+}
+
+export interface StatItem {
+  id: string;
+  value: string;
+  label: string;
+  hasStars?: boolean;
+}

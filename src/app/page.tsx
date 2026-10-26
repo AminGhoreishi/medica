@@ -5,6 +5,7 @@ import {
   PopularDoctorsSection,
   BookingStepsSection,
   BlogSection,
+  FaqSection,
 } from "@/features/home";
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
       <PopularDoctorsSection />
       <BookingStepsSection />
       <BlogSection />
+      <FaqSection />
     </main>
   );
 }
