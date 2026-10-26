@@ -2,6 +2,7 @@ import {
   HeroSection,
   SpecialtiesSection,
   BookingStepsSection,
+  BlogSection,
 } from "@/features/home";
 
 export default function Home() {
@@ -10,6 +11,7 @@ export default function Home() {
       <HeroSection />
       <SpecialtiesSection />
       <BookingStepsSection />
+      <BlogSection />
     </main>
   );
 }

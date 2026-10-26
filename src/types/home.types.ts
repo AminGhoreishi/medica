@@ -36,3 +36,12 @@ export interface BookingStepItem {
   description: string;
   badgeColorClass: string;
 }
+
+export interface BlogPostItem {
+  id: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  imageUrl: string;
+  href: string;
+}
