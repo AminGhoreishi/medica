@@ -65,3 +65,21 @@ export interface DoctorCardProps {
 export interface TopDoctorsSliderProps {
   doctors: readonly TopDoctorItem[];
 }
+
+export interface PopularDoctorItem {
+  id: string;
+  name: string;
+  specialty: string;
+  rating: string;
+  location: string;
+  imageUrl: string;
+  href: string;
+}
+
+export interface PopularDoctorCardProps {
+  doctor: PopularDoctorItem;
+}
+
+export interface PopularDoctorsSliderProps {
+  doctors: readonly PopularDoctorItem[];
+}

@@ -1,5 +1,6 @@
 export * from "./hero";
 export * from "./specialties";
 export * from "./top-doctors";
+export * from "./popular-doctors";
 export * from "./booking-steps";
 export * from "./blog";
