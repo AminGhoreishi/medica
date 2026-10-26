@@ -45,3 +45,23 @@ export interface BlogPostItem {
   imageUrl: string;
   href: string;
 }
+
+export interface TopDoctorItem {
+  id: string;
+  name: string;
+  specialty: string;
+  rating: string;
+  reviewCount: string;
+  location: string;
+  firstAvailableDate: string;
+  imageUrl: string;
+  href: string;
+}
+
+export interface DoctorCardProps {
+  doctor: TopDoctorItem;
+}
+
+export interface TopDoctorsSliderProps {
+  doctors: readonly TopDoctorItem[];
+}
