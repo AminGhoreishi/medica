@@ -32,3 +32,14 @@ export interface AuthButtonProps {
 export interface MobileNavProps {
   items: readonly NavigationItem[];
 }
+
+export interface FooterLinkItem {
+  label: string;
+  href: string;
+}
+
+export interface SocialLinkItem {
+  label: string;
+  href: string;
+  platform: "instagram" | "telegram" | "linkedin" | "aparat";
+}
