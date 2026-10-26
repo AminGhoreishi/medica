@@ -1,4 +1,5 @@
 export * from "./hero";
+export * from "./stats";
 export * from "./specialties";
 export * from "./top-doctors";
 export * from "./popular-doctors";

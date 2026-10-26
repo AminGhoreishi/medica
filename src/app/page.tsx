@@ -1,5 +1,6 @@
 import {
   HeroSection,
+  StatsSection,
   SpecialtiesSection,
   TopDoctorsSection,
   PopularDoctorsSection,
@@ -14,8 +15,9 @@ export default function Home() {
       <HeroSection />
       <SpecialtiesSection />
       <TopDoctorsSection />
-      <PopularDoctorsSection />
       <BookingStepsSection />
+      <PopularDoctorsSection />
+      <StatsSection />
       <BlogSection />
       <FaqSection />
     </main>
