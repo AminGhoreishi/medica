@@ -18,3 +18,9 @@ export interface DoctorMainContentProps {
   slug?: string;
   className?: string;
 }
+
+export interface DoctorMainContentProps {
+  slug?: string;
+  className?: string;
+}
+
