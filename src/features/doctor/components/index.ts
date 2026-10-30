@@ -1,4 +1,3 @@
-export * from "./DoctorContainer";
-export * from "./DoctorSidebar";
-export * from "./DoctorMainContent";
-
+export * from "./container";
+export * from "./sidebar";
+export * from "./main-content";

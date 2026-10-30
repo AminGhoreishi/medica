@@ -1,5 +1,5 @@
-import { DoctorMainContent } from "./DoctorMainContent";
-import { DoctorSidebar } from "./DoctorSidebar";
+import { DoctorMainContent } from "../main-content";
+import { DoctorSidebar } from "../sidebar";
 import type { DoctorContainerProps } from "@/types";
 
 export const DoctorContainer = async ({ params }: DoctorContainerProps) => {
