@@ -5,3 +5,5 @@ export * from "./DoctorBioSection";
 export * from "./DoctorServicesHeader";
 export * from "./DoctorServiceCard";
 export * from "./DoctorServicesSelector";
+export * from "./DoctorWorkingHours";
+export * from "./DoctorWorkingHoursCard";

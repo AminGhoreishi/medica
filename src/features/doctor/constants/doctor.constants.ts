@@ -1,4 +1,8 @@
-import type { DoctorDetailData, DoctorProfileData } from "@/types";
+import type {
+  DoctorDetailData,
+  DoctorProfileData,
+  DoctorWorkingDayItem,
+} from "@/types";
 
 export const DEFAULT_DOCTOR_DATA: DoctorProfileData = {
   name: "دکتر پرویز مهدوی",
@@ -51,6 +55,49 @@ export const DEFAULT_DOCTOR_DATA: DoctorProfileData = {
   bookingHref: "#booking",
 };
 
+export const DEFAULT_WORKING_DAYS: readonly DoctorWorkingDayItem[] = [
+  {
+    id: "saturday",
+    day: "شنبه",
+    hours: "۸:۰۰ - ۲۰:۰۰",
+    status: "active",
+  },
+  {
+    id: "sunday",
+    day: "یکشنبه",
+    hours: "۸:۰۰ - ۲۰:۰۰",
+    status: "active",
+  },
+  {
+    id: "monday",
+    day: "دوشنبه",
+    hours: "۸:۰۰ - ۲۰:۰۰",
+    status: "active",
+  },
+  {
+    id: "tuesday",
+    day: "سه‌شنبه",
+    hours: "۸:۰۰ - ۲۰:۰۰",
+    status: "active",
+  },
+  {
+    id: "wednesday",
+    day: "چهارشنبه",
+    hours: "۸:۰۰ - ۲۰:۰۰",
+    status: "active",
+  },
+  {
+    id: "thursday",
+    day: "پنجشنبه",
+    status: "holiday",
+  },
+  {
+    id: "friday",
+    day: "جمعه",
+    status: "holiday",
+  },
+];
+
 export const DEFAULT_DOCTOR_DETAIL: DoctorDetailData = {
   ...DEFAULT_DOCTOR_DATA,
   slug: "dr-parviz-mahdavi",
@@ -69,4 +116,5 @@ export const DEFAULT_DOCTOR_DETAIL: DoctorDetailData = {
     "دکتر پرویز مهدوی با بیش از ۱۵ سال سابقه فعالیت در حوزه روانشناسی و مغز و اعصاب، به درمان اختلالات اضطرابی، افسردگی، مشکلات تمرکز و یادگیری و همچنین مشاوره فردی و خانوادگی می‌پردازد. رویکرد درمانی ایشان بر اساس شواهد علمی و با تکیه بر رفتاردرمانی شناختی می‌باشد.",
   bioFull:
     "ایشان دوره‌های تکمیلی روان‌درمانی و علوم اعصاب بالینی را در مراکز معتبر علمی گذرانده و عضو انجمن‌های تخصصی روانشناسی می‌باشند. همچنین با ارائه راهکارهای نوین در حوزه ارتقای سلامت روان، همواره در جهت ارائه بالاترین سطح خدمات درمانی گام برمی‌دارند.",
+  workingDays: DEFAULT_WORKING_DAYS,
 };

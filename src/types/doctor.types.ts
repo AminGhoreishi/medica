@@ -4,6 +4,10 @@ export type DoctorHighlightIconType =
   | "satisfaction"
   | "appointments";
 
+export type DoctorServiceIconType = "psychology" | "child" | "internal";
+
+export type DoctorWorkingDayStatus = "active" | "holiday";
+
 export interface DoctorPageParams {
   slug: string;
 }
@@ -22,8 +26,6 @@ export interface DoctorHighlightItem {
   iconType: DoctorHighlightIconType;
 }
 
-export type DoctorServiceIconType = "psychology" | "child" | "internal";
-
 export interface DoctorServiceItem {
   id: string;
   title: string;
@@ -40,6 +42,13 @@ export interface DoctorRatingInfo {
 export interface DoctorBreadcrumbItem {
   label: string;
   href?: string;
+}
+
+export interface DoctorWorkingDayItem {
+  id: string;
+  day: string;
+  hours?: string;
+  status: DoctorWorkingDayStatus;
 }
 
 export interface DoctorProfileData {
@@ -60,6 +69,7 @@ export interface DoctorDetailData extends DoctorProfileData {
   bioSummary: string;
   bioFull?: string;
   breadcrumbItems: readonly DoctorBreadcrumbItem[];
+  workingDays?: readonly DoctorWorkingDayItem[];
 }
 
 export interface DoctorSidebarProps {
@@ -106,12 +116,6 @@ export interface DoctorBioSectionProps {
   className?: string;
 }
 
-export interface DoctorMainContentProps {
-  slug?: string;
-  className?: string;
-  doctor?: DoctorDetailData;
-}
-
 export interface DoctorServicesHeaderProps {
   title?: string;
   subtitle?: string;
@@ -130,4 +134,21 @@ export interface DoctorServicesSelectorProps {
   onSelectService?: (id: string) => void;
   doctorName?: string;
   className?: string;
+}
+
+export interface DoctorWorkingHoursCardProps {
+  dayItem: DoctorWorkingDayItem;
+  className?: string;
+}
+
+export interface DoctorWorkingHoursProps {
+  workingDays?: readonly DoctorWorkingDayItem[];
+  title?: string;
+  className?: string;
+}
+
+export interface DoctorMainContentProps {
+  slug?: string;
+  className?: string;
+  doctor?: DoctorDetailData;
 }

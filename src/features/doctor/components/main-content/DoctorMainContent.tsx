@@ -2,6 +2,7 @@ import { DoctorBreadcrumb } from "./DoctorBreadcrumb";
 import { DoctorRatingBadge } from "./DoctorRatingBadge";
 import { DoctorBioSection } from "./DoctorBioSection";
 import { DoctorServicesSelector } from "./DoctorServicesSelector";
+import { DoctorWorkingHours } from "./DoctorWorkingHours";
 import { DEFAULT_DOCTOR_DETAIL } from "../../constants";
 import type { DoctorMainContentProps } from "@/types";
 
@@ -10,7 +11,7 @@ export const DoctorMainContent = ({
   doctor = DEFAULT_DOCTOR_DETAIL,
 }: DoctorMainContentProps) => {
   return (
-    <section className={`flex flex-col gap-4 ${className ?? ""}`}>
+    <section className={`flex flex-col gap-5 ${className ?? ""}`}>
       <DoctorBreadcrumb items={doctor.breadcrumbItems} />
       <DoctorRatingBadge ratingInfo={doctor.ratingInfo} className="mt-1" />
       <DoctorBioSection
@@ -23,6 +24,10 @@ export const DoctorMainContent = ({
       <DoctorServicesSelector
         services={doctor.services}
         doctorName={doctor.name}
+        className="mt-2"
+      />
+      <DoctorWorkingHours
+        workingDays={doctor.workingDays}
         className="mt-2"
       />
     </section>
