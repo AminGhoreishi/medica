@@ -1,6 +1,6 @@
 import { LuClock } from "react-icons/lu";
 import { DoctorWorkingHoursCard } from "./DoctorWorkingHoursCard";
-import { DEFAULT_WORKING_DAYS } from "../../constants";
+import { DEFAULT_WORKING_DAYS } from "../../../constants";
 import type { DoctorWorkingHoursProps } from "@/types";
 
 export const DoctorWorkingHours = ({

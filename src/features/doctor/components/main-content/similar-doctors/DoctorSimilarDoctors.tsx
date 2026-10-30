@@ -1,6 +1,6 @@
 import { LuUsers } from "react-icons/lu";
 import { DoctorSimilarCard } from "./DoctorSimilarCard";
-import { DEFAULT_SIMILAR_DOCTORS } from "../../constants";
+import { DEFAULT_SIMILAR_DOCTORS } from "../../../constants";
 import type { DoctorSimilarDoctorsProps } from "@/types";
 
 export const DoctorSimilarDoctors = ({

@@ -1,9 +1,11 @@
-import { DoctorBreadcrumb } from "./DoctorBreadcrumb";
-import { DoctorRatingBadge } from "./DoctorRatingBadge";
-import { DoctorBioSection } from "./DoctorBioSection";
-import { DoctorServicesSelector } from "./DoctorServicesSelector";
-import { DoctorWorkingHours } from "./DoctorWorkingHours";
-import { DoctorSimilarDoctors } from "./DoctorSimilarDoctors";
+import {
+  DoctorBreadcrumb,
+  DoctorRatingBadge,
+  DoctorBioSection,
+} from "./bio";
+import { DoctorServicesSelector } from "./services";
+import { DoctorWorkingHours } from "./working-hours";
+import { DoctorSimilarDoctors } from "./similar-doctors";
 import { DEFAULT_DOCTOR_DETAIL } from "../../constants";
 import type { DoctorMainContentProps } from "@/types";
 

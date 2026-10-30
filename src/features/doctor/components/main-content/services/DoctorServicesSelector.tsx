@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { DoctorServicesHeader } from "./DoctorServicesHeader";
 import { DoctorServiceCard } from "./DoctorServiceCard";
-import { DEFAULT_DOCTOR_DATA } from "../../constants";
+import { DEFAULT_DOCTOR_DATA } from "../../../constants";
 import type { DoctorServicesSelectorProps } from "@/types";
 
 export const DoctorServicesSelector = ({
