@@ -22,10 +22,24 @@ export interface DoctorHighlightItem {
   iconType: DoctorHighlightIconType;
 }
 
+export type DoctorServiceIconType = "psychology" | "child" | "internal";
+
 export interface DoctorServiceItem {
   id: string;
   title: string;
   price: string;
+  iconType?: DoctorServiceIconType;
+}
+
+export interface DoctorRatingInfo {
+  rating: number;
+  maxRating?: number;
+  reviewsCount: number;
+}
+
+export interface DoctorBreadcrumbItem {
+  label: string;
+  href?: string;
 }
 
 export interface DoctorProfileData {
@@ -38,6 +52,14 @@ export interface DoctorProfileData {
   highlights: readonly DoctorHighlightItem[];
   services: readonly DoctorServiceItem[];
   bookingHref?: string;
+}
+
+export interface DoctorDetailData extends DoctorProfileData {
+  slug: string;
+  ratingInfo: DoctorRatingInfo;
+  bioSummary: string;
+  bioFull?: string;
+  breadcrumbItems: readonly DoctorBreadcrumbItem[];
 }
 
 export interface DoctorSidebarProps {
@@ -66,7 +88,46 @@ export interface DoctorSidebarBookingButtonProps {
   href?: string;
 }
 
+export interface DoctorBreadcrumbProps {
+  items: readonly DoctorBreadcrumbItem[];
+  className?: string;
+}
+
+export interface DoctorRatingBadgeProps {
+  ratingInfo: DoctorRatingInfo;
+  className?: string;
+}
+
+export interface DoctorBioSectionProps {
+  name: string;
+  specialty: string;
+  bioSummary: string;
+  bioFull?: string;
+  className?: string;
+}
+
 export interface DoctorMainContentProps {
   slug?: string;
+  className?: string;
+  doctor?: DoctorDetailData;
+}
+
+export interface DoctorServicesHeaderProps {
+  title?: string;
+  subtitle?: string;
+  className?: string;
+}
+
+export interface DoctorServiceCardProps {
+  service: DoctorServiceItem;
+  isSelected: boolean;
+  onSelect: (id: string) => void;
+}
+
+export interface DoctorServicesSelectorProps {
+  services?: readonly DoctorServiceItem[];
+  selectedId?: string;
+  onSelectService?: (id: string) => void;
+  doctorName?: string;
   className?: string;
 }

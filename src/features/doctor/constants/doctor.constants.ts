@@ -1,4 +1,4 @@
-import type { DoctorProfileData } from "@/types";
+import type { DoctorDetailData, DoctorProfileData } from "@/types";
 
 export const DEFAULT_DOCTOR_DATA: DoctorProfileData = {
   name: "دکتر پرویز مهدوی",
@@ -33,18 +33,40 @@ export const DEFAULT_DOCTOR_DATA: DoctorProfileData = {
       id: "psychology",
       title: "روانشناسی",
       price: "۵۰۰,۰۰۰ تومان",
+      iconType: "psychology",
     },
     {
       id: "child",
       title: "کودک",
-      price: "۲۰۰,۰۰۰ تومان",
+      price: "۴۰۰,۰۰۰ تومان",
+      iconType: "child",
     },
     {
       id: "internal",
       title: "داخلی",
-      price: "۴۰۰,۰۰۰ تومان",
+      price: "۵۰۰,۰۰۰ تومان",
+      iconType: "internal",
     },
   ],
   bookingHref: "#booking",
 };
 
+export const DEFAULT_DOCTOR_DETAIL: DoctorDetailData = {
+  ...DEFAULT_DOCTOR_DATA,
+  slug: "dr-parviz-mahdavi",
+  specialty: "روانشناس، مغز و اعصاب",
+  ratingInfo: {
+    rating: 4.9,
+    maxRating: 5,
+    reviewsCount: 125,
+  },
+  breadcrumbItems: [
+    { label: "خانه", href: "/" },
+    { label: "پزشکان", href: "/doctors" },
+    { label: "دکتر پرویز مهدوی" },
+  ],
+  bioSummary:
+    "دکتر پرویز مهدوی با بیش از ۱۵ سال سابقه فعالیت در حوزه روانشناسی و مغز و اعصاب، به درمان اختلالات اضطرابی، افسردگی، مشکلات تمرکز و یادگیری و همچنین مشاوره فردی و خانوادگی می‌پردازد. رویکرد درمانی ایشان بر اساس شواهد علمی و با تکیه بر رفتاردرمانی شناختی می‌باشد.",
+  bioFull:
+    "ایشان دوره‌های تکمیلی روان‌درمانی و علوم اعصاب بالینی را در مراکز معتبر علمی گذرانده و عضو انجمن‌های تخصصی روانشناسی می‌باشند. همچنین با ارائه راهکارهای نوین در حوزه ارتقای سلامت روان، همواره در جهت ارائه بالاترین سطح خدمات درمانی گام برمی‌دارند.",
+};
