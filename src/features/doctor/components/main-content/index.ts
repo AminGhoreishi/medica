@@ -7,3 +7,5 @@ export * from "./DoctorServiceCard";
 export * from "./DoctorServicesSelector";
 export * from "./DoctorWorkingHours";
 export * from "./DoctorWorkingHoursCard";
+export * from "./DoctorSimilarDoctors";
+export * from "./DoctorSimilarCard";

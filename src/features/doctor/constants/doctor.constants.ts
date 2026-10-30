@@ -2,6 +2,7 @@ import type {
   DoctorDetailData,
   DoctorProfileData,
   DoctorWorkingDayItem,
+  SimilarDoctorItem,
 } from "@/types";
 
 export const DEFAULT_DOCTOR_DATA: DoctorProfileData = {
@@ -98,6 +99,36 @@ export const DEFAULT_WORKING_DAYS: readonly DoctorWorkingDayItem[] = [
   },
 ];
 
+export const DEFAULT_SIMILAR_DOCTORS: readonly SimilarDoctorItem[] = [
+  {
+    id: "narges-mohammadi",
+    name: "دکتر نرگس محمدی",
+    specialty: "روانشناس",
+    rating: 4.6,
+    reviewsCount: 87,
+    imageUrl: "/images/doctor-mohammadi.jpg",
+    href: "/doctor/narges-mohammadi",
+  },
+  {
+    id: "ali-rezaei",
+    name: "دکتر علی رضایی",
+    specialty: "مغز و اعصاب",
+    rating: 4.7,
+    reviewsCount: 98,
+    imageUrl: "/images/doctor-rezaei.jpg",
+    href: "/doctor/ali-rezaei",
+  },
+  {
+    id: "samira-ahmadi",
+    name: "دکتر سمیرا احمدی",
+    specialty: "روانشناس",
+    rating: 4.8,
+    reviewsCount: 120,
+    imageUrl: "/images/doctor-ahmadi.jpg",
+    href: "/doctor/samira-ahmadi",
+  },
+];
+
 export const DEFAULT_DOCTOR_DETAIL: DoctorDetailData = {
   ...DEFAULT_DOCTOR_DATA,
   slug: "dr-parviz-mahdavi",
@@ -117,4 +148,5 @@ export const DEFAULT_DOCTOR_DETAIL: DoctorDetailData = {
   bioFull:
     "ایشان دوره‌های تکمیلی روان‌درمانی و علوم اعصاب بالینی را در مراکز معتبر علمی گذرانده و عضو انجمن‌های تخصصی روانشناسی می‌باشند. همچنین با ارائه راهکارهای نوین در حوزه ارتقای سلامت روان، همواره در جهت ارائه بالاترین سطح خدمات درمانی گام برمی‌دارند.",
   workingDays: DEFAULT_WORKING_DAYS,
+  similarDoctors: DEFAULT_SIMILAR_DOCTORS,
 };

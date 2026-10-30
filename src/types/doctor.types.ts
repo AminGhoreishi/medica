@@ -51,6 +51,16 @@ export interface DoctorWorkingDayItem {
   status: DoctorWorkingDayStatus;
 }
 
+export interface SimilarDoctorItem {
+  id: string;
+  name: string;
+  specialty: string;
+  rating: number;
+  reviewsCount: number;
+  imageUrl: string;
+  href: string;
+}
+
 export interface DoctorProfileData {
   name: string;
   specialty: string;
@@ -70,6 +80,7 @@ export interface DoctorDetailData extends DoctorProfileData {
   bioFull?: string;
   breadcrumbItems: readonly DoctorBreadcrumbItem[];
   workingDays?: readonly DoctorWorkingDayItem[];
+  similarDoctors?: readonly SimilarDoctorItem[];
 }
 
 export interface DoctorSidebarProps {
@@ -143,6 +154,17 @@ export interface DoctorWorkingHoursCardProps {
 
 export interface DoctorWorkingHoursProps {
   workingDays?: readonly DoctorWorkingDayItem[];
+  title?: string;
+  className?: string;
+}
+
+export interface DoctorSimilarCardProps {
+  doctor: SimilarDoctorItem;
+  className?: string;
+}
+
+export interface DoctorSimilarDoctorsProps {
+  doctors?: readonly SimilarDoctorItem[];
   title?: string;
   className?: string;
 }
