@@ -28,8 +28,7 @@ export const DoctorBookingContainer = ({
   );
 
   const activeMonthTitle = getJalaaliMonthTitle(currentYear, currentMonth);
-  const currentDaySlots =
-    slotsMap[selectedDate] ?? DEFAULT_BOOKING_SLOTS_MAP["1404-08-15"] ?? [];
+  const currentDaySlots = slotsMap[selectedDate] ?? DEFAULT_BOOKING_SLOTS_MAP["1404-08-15"] ?? [];
 
   const selectedDayItem = monthDays.find((day) => day.date === selectedDate);
   const selectedDateTitle = selectedDayItem

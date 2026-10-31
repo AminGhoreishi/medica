@@ -3,10 +3,7 @@ import Link from "next/link";
 import { FaStar } from "react-icons/fa6";
 import type { DoctorSimilarCardProps } from "@/types";
 
-export const DoctorSimilarCard = ({
-  doctor,
-  className,
-}: DoctorSimilarCardProps) => {
+export const DoctorSimilarCard = ({ doctor, className }: DoctorSimilarCardProps) => {
   const { name, specialty, rating, reviewsCount, imageUrl, href } = doctor;
 
   return (
@@ -28,9 +25,7 @@ export const DoctorSimilarCard = ({
           {name}
         </h3>
 
-        <p className="text-xs text-slate-500 font-medium text-center mt-1">
-          {specialty}
-        </p>
+        <p className="text-xs text-slate-500 font-medium text-center mt-1">{specialty}</p>
 
         <div className="flex items-center justify-center gap-1.5 text-xs text-slate-500 font-dana mt-2.5">
           <FaStar className="w-3.5 h-3.5 text-amber-400 fill-amber-400 shrink-0" />
@@ -49,4 +44,3 @@ export const DoctorSimilarCard = ({
     </div>
   );
 };
-

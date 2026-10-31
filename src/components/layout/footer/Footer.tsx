@@ -46,11 +46,10 @@ export const Footer = () => {
       <div className="container mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
           <div className="lg:col-span-4 flex flex-col items-start text-right gap-4">
-            <h3 className="text-white text-base sm:text-lg font-bold">
-              درباره ما
-            </h3>
+            <h3 className="text-white text-base sm:text-lg font-bold">درباره ما</h3>
             <p className="text-xs sm:text-sm text-slate-300/80 leading-relaxed max-w-sm">
-              پزشک‌یاب با هدف تسهیل دسترسی به خدمات پزشکی با کیفیت، در سراسر کشور راه‌اندازی شده است. ما به سلامت شما اهمیت می‌دهیم.
+              پزشک‌یاب با هدف تسهیل دسترسی به خدمات پزشکی با کیفیت، در سراسر کشور راه‌اندازی شده
+              است. ما به سلامت شما اهمیت می‌دهیم.
             </p>
 
             <div className="flex items-center gap-3 pt-2">
@@ -74,9 +73,7 @@ export const Footer = () => {
           </div>
 
           <div className="lg:col-span-2 flex flex-col items-start text-right gap-4">
-            <h3 className="text-white text-base sm:text-lg font-bold">
-              تخصص‌ها
-            </h3>
+            <h3 className="text-white text-base sm:text-lg font-bold">تخصص‌ها</h3>
             <ul className="flex flex-col gap-2.5 text-xs sm:text-sm text-slate-300/80">
               {SPECIALTY_LINKS.map((link) => (
                 <li key={link.href}>
@@ -89,9 +86,7 @@ export const Footer = () => {
           </div>
 
           <div className="lg:col-span-2 flex flex-col items-start text-right gap-4">
-            <h3 className="text-white text-base sm:text-lg font-bold">
-              لینک‌های سریع
-            </h3>
+            <h3 className="text-white text-base sm:text-lg font-bold">لینک‌های سریع</h3>
             <ul className="flex flex-col gap-2.5 text-xs sm:text-sm text-slate-300/80">
               {QUICK_LINKS.map((link) => (
                 <li key={link.href}>
@@ -104,9 +99,7 @@ export const Footer = () => {
           </div>
 
           <div className="lg:col-span-4 flex flex-col items-center text-center gap-4">
-            <h3 className="text-white text-base sm:text-lg font-bold">
-              نماد اعتماد الکترونیک
-            </h3>
+            <h3 className="text-white text-base sm:text-lg font-bold">نماد اعتماد الکترونیک</h3>
             <TrustBadges />
             <div className="flex flex-col items-center gap-1 text-xs text-slate-300/80 pt-1">
               <span>دارای مجوز رسمی از وزارت بهداشت</span>

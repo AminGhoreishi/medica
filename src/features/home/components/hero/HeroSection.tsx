@@ -22,12 +22,12 @@ export const HeroSection = () => {
 
             <h1 className="text-3xl sm:text-4xl lg:text-[42px] xl:text-5xl font-black text-[#163a50] leading-[1.3] lg:leading-[1.25]">
               نوبت ویزیت خود را آنلاین
-              <br />
-              و در کمتر از چند دقیقه رزرو کنید
+              <br />و در کمتر از چند دقیقه رزرو کنید
             </h1>
 
             <p className="text-slate-500 text-sm sm:text-base leading-relaxed lg:leading-loose max-w-xl">
-              با دسترسی به بهترین پزشکان متخصص در سراسر کشور، می‌توانید به راحتی نوبت خود را رزرو کرده و از خدمات پزشکی با کیفیت بهره‌مند شوید.
+              با دسترسی به بهترین پزشکان متخصص در سراسر کشور، می‌توانید به راحتی نوبت خود را رزرو
+              کرده و از خدمات پزشکی با کیفیت بهره‌مند شوید.
             </p>
 
             <div className="flex flex-wrap items-center gap-6 sm:gap-8 pt-4">
@@ -58,9 +58,7 @@ export const HeroSection = () => {
                   <LuCalendarCheck className="w-6 h-6" />
                 </div>
                 <div className="flex flex-col text-right">
-                  <span className="text-xs sm:text-sm font-bold text-slate-800">
-                    نوبت‌دهی آسان
-                  </span>
+                  <span className="text-xs sm:text-sm font-bold text-slate-800">نوبت‌دهی آسان</span>
                   <span className="text-[11px] sm:text-xs text-slate-400 font-medium">
                     در کمتر از ۲ دقیقه
                   </span>

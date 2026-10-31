@@ -54,9 +54,7 @@ export const AccordionContent = React.forwardRef<
     )}
     {...props}
   >
-    <div className="px-5 pb-5 pt-1 border-t border-slate-100/70 mt-0.5">
-      {children}
-    </div>
+    <div className="px-5 pb-5 pt-1 border-t border-slate-100/70 mt-0.5">{children}</div>
   </AccordionPrimitive.Content>
 ));
 AccordionContent.displayName = AccordionPrimitive.Content.displayName;

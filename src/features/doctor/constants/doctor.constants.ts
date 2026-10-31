@@ -193,10 +193,7 @@ export const DEFAULT_BOOKING_DAYS: readonly DoctorBookingDayItem[] = [
   { date: "1404-08-30", dayNumber: 30, persianDayNumber: "۳۰", status: "available" },
 ];
 
-export const DEFAULT_BOOKING_SLOTS_MAP: Record<
-  string,
-  readonly DoctorBookingTimeSlot[]
-> = {
+export const DEFAULT_BOOKING_SLOTS_MAP: Record<string, readonly DoctorBookingTimeSlot[]> = {
   "1404-08-15": DEFAULT_BOOKING_SLOTS,
   "1404-08-14": DEFAULT_BOOKING_SLOTS.slice(0, 5),
   "1404-08-13": DEFAULT_BOOKING_SLOTS.slice(2, 6),

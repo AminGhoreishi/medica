@@ -18,10 +18,7 @@ export const PERSIAN_MONTH_NAMES = [
 
 export const toPersianDigits = (value: number | string): string => {
   const persianDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
-  return String(value).replace(
-    /\d/g,
-    (match) => persianDigits[Number(match)] ?? match
-  );
+  return String(value).replace(/\d/g, (match) => persianDigits[Number(match)] ?? match);
 };
 
 export const getJalaaliMonthTitle = (year: number, month: number): string => {
@@ -29,10 +26,7 @@ export const getJalaaliMonthTitle = (year: number, month: number): string => {
   return `${monthName} ${toPersianDigits(year)}`;
 };
 
-export const generateJalaaliMonthDays = (
-  year: number,
-  month: number
-): DoctorBookingDayItem[] => {
+export const generateJalaaliMonthDays = (year: number, month: number): DoctorBookingDayItem[] => {
   const daysInMonth = jalaaliMonthLength(year, month);
   const { gy, gm, gd } = toGregorian(year, month, 1);
   const startDayGregorian = new Date(gy, gm - 1, gd).getDay();

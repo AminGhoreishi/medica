@@ -16,19 +16,13 @@ export const DoctorBioSection = ({
   return (
     <div className={`flex flex-col gap-3 ${className ?? ""}`}>
       <div>
-        <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-800">
-          {name}
-        </h1>
-        <p className="text-sm sm:text-base text-slate-500 font-medium mt-1">
-          {specialty}
-        </p>
+        <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-800">{name}</h1>
+        <p className="text-sm sm:text-base text-slate-500 font-medium mt-1">{specialty}</p>
       </div>
 
       <div className="text-slate-600 text-xs sm:text-sm leading-relaxed space-y-2">
         <p>{bioSummary}</p>
-        {isExpanded && bioFull && (
-          <p className="animate-fadeIn">{bioFull}</p>
-        )}
+        {isExpanded && bioFull && <p className="animate-fadeIn">{bioFull}</p>}
       </div>
 
       {bioFull && (
@@ -53,4 +47,3 @@ export const DoctorBioSection = ({
     </div>
   );
 };
-

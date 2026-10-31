@@ -35,12 +35,7 @@ export const DoctorGallery = ({
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
         {visibleImages.map((image, index) => (
-          <DoctorGalleryItem
-            key={image.id}
-            image={image}
-            index={index}
-            onOpen={handleOpen}
-          />
+          <DoctorGalleryItem key={image.id} image={image} index={index} onOpen={handleOpen} />
         ))}
 
         {moreImage && (
@@ -62,4 +57,3 @@ export const DoctorGallery = ({
     </div>
   );
 };
-

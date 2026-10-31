@@ -1,8 +1,4 @@
-export type DoctorHighlightIconType =
-  | "clock"
-  | "specialist"
-  | "satisfaction"
-  | "appointments";
+export type DoctorHighlightIconType = "clock" | "specialist" | "satisfaction" | "appointments";
 
 export type DoctorServiceIconType = "psychology" | "child" | "internal";
 

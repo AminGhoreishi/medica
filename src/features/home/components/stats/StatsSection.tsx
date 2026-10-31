@@ -35,9 +35,7 @@ export const StatsSection = () => {
               <div
                 key={stat.id}
                 className={`flex flex-col items-center justify-center text-center px-2 sm:px-4 ${
-                  index < STATS_DATA.length - 1
-                    ? "md:border-l md:border-white/15"
-                    : ""
+                  index < STATS_DATA.length - 1 ? "md:border-l md:border-white/15" : ""
                 }`}
               >
                 <span className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white font-dana tracking-tight">

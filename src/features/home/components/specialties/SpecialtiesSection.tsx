@@ -91,9 +91,7 @@ export const SpecialtiesSection = () => {
                 <span className="text-sm sm:text-base font-bold text-slate-800 group-hover:text-[#0096a6] transition-colors">
                   {item.title}
                 </span>
-                <span className="text-xs text-slate-400 font-medium">
-                  {item.doctorCount}
-                </span>
+                <span className="text-xs text-slate-400 font-medium">{item.doctorCount}</span>
               </div>
             </Link>
           ))}

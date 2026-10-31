@@ -21,11 +21,7 @@ export const DoctorBookingDaysGrid = ({
         ))}
       </div>
 
-      <div
-        className="grid grid-cols-7 gap-2 sm:gap-2.5"
-        role="grid"
-        aria-label="تقویم نوبت‌دهی"
-      >
+      <div className="grid grid-cols-7 gap-2 sm:gap-2.5" role="grid" aria-label="تقویم نوبت‌دهی">
         {days.map((day) => (
           <DoctorBookingDayCell
             key={day.date}

@@ -41,4 +41,3 @@ export const DoctorSidebarProfile = ({
     </div>
   );
 };
-

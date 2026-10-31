@@ -28,11 +28,8 @@ export const DoctorGalleryMoreCard = ({
         <span className="text-xl sm:text-2xl font-bold font-dana tracking-wider">
           +{toPersianDigits(remainingCount)}
         </span>
-        <span className="text-xs sm:text-sm font-medium text-white/90 mt-1">
-          مشاهده همه
-        </span>
+        <span className="text-xs sm:text-sm font-medium text-white/90 mt-1">مشاهده همه</span>
       </div>
     </button>
   );
 };
-

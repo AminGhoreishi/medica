@@ -3,10 +3,7 @@ import type { DoctorRatingBadgeProps } from "@/types";
 
 const STAR_INDICES = [0, 1, 2, 3, 4] as const;
 
-export const DoctorRatingBadge = ({
-  ratingInfo,
-  className,
-}: DoctorRatingBadgeProps) => {
+export const DoctorRatingBadge = ({ ratingInfo, className }: DoctorRatingBadgeProps) => {
   const { rating, maxRating = 5, reviewsCount } = ratingInfo;
 
   return (
@@ -17,10 +14,7 @@ export const DoctorRatingBadge = ({
 
       <div className="flex items-center gap-0.5">
         {STAR_INDICES.map((index) => (
-          <FaStar
-            key={index}
-            className="w-3.5 h-3.5 text-amber-400 fill-amber-400"
-          />
+          <FaStar key={index} className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
         ))}
       </div>
 
@@ -32,4 +26,3 @@ export const DoctorRatingBadge = ({
     </div>
   );
 };
-

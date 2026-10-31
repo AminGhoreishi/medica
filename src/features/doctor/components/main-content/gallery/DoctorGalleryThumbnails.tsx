@@ -26,16 +26,9 @@ export const DoctorGalleryThumbnails = ({
               : "border-transparent opacity-60 hover:opacity-100"
           }`}
         >
-          <Image
-            src={item.url}
-            alt={item.alt}
-            fill
-            sizes="56px"
-            className="object-cover"
-          />
+          <Image src={item.url} alt={item.alt} fill sizes="56px" className="object-cover" />
         </button>
       ))}
     </div>
   );
 };
-

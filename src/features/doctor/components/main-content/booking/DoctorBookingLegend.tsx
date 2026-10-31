@@ -18,9 +18,7 @@ export const DoctorBookingLegend = ({
             className={`w-2.5 h-2.5 rounded-full shrink-0 ${item.colorClass}`}
             aria-hidden="true"
           />
-          <span className="text-xs sm:text-sm text-slate-600 font-medium">
-            {item.label}
-          </span>
+          <span className="text-xs sm:text-sm text-slate-600 font-medium">{item.label}</span>
         </div>
       ))}
     </div>

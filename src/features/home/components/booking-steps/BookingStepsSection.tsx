@@ -40,8 +40,8 @@ export const BookingStepsSection = () => {
                 نوبت ویزیت خود را آنلاین
               </h2>
               <p className="text-slate-500 text-sm sm:text-base leading-relaxed max-w-xl">
-                با چند کلیک ساده، نوبت خود را رزرو کنید و در زمان و مکان مناسب
-                خدمات پزشکی مورد نیاز خود را دریافت کنید.
+                با چند کلیک ساده، نوبت خود را رزرو کنید و در زمان و مکان مناسب خدمات پزشکی مورد نیاز
+                خود را دریافت کنید.
               </p>
             </div>
 
@@ -56,9 +56,7 @@ export const BookingStepsSection = () => {
                   >
                     {step.stepNumber}
                   </div>
-                  <h3 className="text-base sm:text-lg font-bold text-[#163a50]">
-                    {step.title}
-                  </h3>
+                  <h3 className="text-base sm:text-lg font-bold text-[#163a50]">{step.title}</h3>
                   <p className="text-xs sm:text-sm text-slate-400 font-medium leading-normal">
                     {step.description}
                   </p>
@@ -82,9 +80,7 @@ export const BookingStepsSection = () => {
                   <LuCalendarCheck className="w-8 h-8 stroke-[1.8]" />
                 </div>
                 <div className="flex flex-col gap-0.5">
-                  <span className="text-sm font-bold text-slate-800">
-                    نوبت آنلاین
-                  </span>
+                  <span className="text-sm font-bold text-slate-800">نوبت آنلاین</span>
                   <span className="text-[11px] text-slate-400 font-medium">
                     سریع ، آسان ، مطمئن
                   </span>

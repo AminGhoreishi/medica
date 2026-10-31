@@ -40,9 +40,7 @@ export const DoctorCard = ({ doctor }: DoctorCardProps) => {
           {doctor.name}
         </h3>
 
-        <p className="text-[#0096a6] font-semibold text-xs text-center mt-1">
-          {doctor.specialty}
-        </p>
+        <p className="text-[#0096a6] font-semibold text-xs text-center mt-1">{doctor.specialty}</p>
 
         <div className="flex items-center justify-center gap-1.5 text-xs text-slate-500 mt-2 font-dana">
           <span className="text-slate-400 text-[11px]">({doctor.reviewCount} نظر)</span>
@@ -59,9 +57,7 @@ export const DoctorCard = ({ doctor }: DoctorCardProps) => {
 
         <div className="flex items-center justify-center gap-1 text-xs text-slate-500 mt-1.5 font-dana">
           <LuCalendar className="w-3.5 h-3.5 text-[#0096a6] shrink-0" />
-          <span className="text-[11px] sm:text-xs text-slate-500">
-            {doctor.firstAvailableDate}
-          </span>
+          <span className="text-[11px] sm:text-xs text-slate-500">{doctor.firstAvailableDate}</span>
         </div>
       </div>
 

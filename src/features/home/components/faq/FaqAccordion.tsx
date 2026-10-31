@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  Accordion,
-  AccordionItem,
-  AccordionTrigger,
-  AccordionContent,
-} from "@/components/ui";
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui";
 import type { FaqAccordionProps } from "@/types";
 
 export const FaqAccordion = ({ items }: FaqAccordionProps) => {

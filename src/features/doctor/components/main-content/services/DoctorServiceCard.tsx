@@ -12,11 +12,7 @@ const renderServiceIcon = (iconType?: DoctorServiceIconType, id?: string) => {
   return <LuBrain className="w-5 h-5 text-blue-600" />;
 };
 
-export const DoctorServiceCard = ({
-  service,
-  isSelected,
-  onSelect,
-}: DoctorServiceCardProps) => {
+export const DoctorServiceCard = ({ service, isSelected, onSelect }: DoctorServiceCardProps) => {
   const { id, title, price, iconType } = service;
 
   return (
@@ -26,9 +22,7 @@ export const DoctorServiceCard = ({
       aria-checked={isSelected}
       onClick={() => onSelect(id)}
       className={`relative flex flex-col justify-between p-4 rounded-2xl bg-white text-right cursor-pointer transition-all duration-200 border-2 ${
-        isSelected
-          ? "border-blue-400 shadow-sm"
-          : "border-slate-200/80 hover:border-slate-300"
+        isSelected ? "border-blue-400 shadow-sm" : "border-slate-200/80 hover:border-slate-300"
       }`}
     >
       <div className="flex items-center justify-between w-full">
@@ -40,16 +34,12 @@ export const DoctorServiceCard = ({
             isSelected ? "border-blue-500" : "border-slate-300"
           }`}
         >
-          {isSelected && (
-            <span className="w-2 h-2 rounded-full bg-blue-500" />
-          )}
+          {isSelected && <span className="w-2 h-2 rounded-full bg-blue-500" />}
         </div>
       </div>
 
       <div className="my-3">
-        <span className="text-sm sm:text-base font-bold text-slate-800">
-          {title}
-        </span>
+        <span className="text-sm sm:text-base font-bold text-slate-800">{title}</span>
       </div>
 
       <div className="flex items-center gap-1.5 w-full">
@@ -58,9 +48,7 @@ export const DoctorServiceCard = ({
             isSelected ? "bg-blue-500" : "border border-slate-300"
           }`}
         />
-        <span className="text-xs sm:text-sm font-semibold text-slate-700 font-dana">
-          {price}
-        </span>
+        <span className="text-xs sm:text-sm font-semibold text-slate-700 font-dana">{price}</span>
       </div>
     </button>
   );

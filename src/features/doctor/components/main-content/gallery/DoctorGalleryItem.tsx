@@ -1,12 +1,7 @@
 import Image from "next/image";
 import type { DoctorGalleryItemProps } from "@/types";
 
-export const DoctorGalleryItem = ({
-  image,
-  index,
-  onOpen,
-  className,
-}: DoctorGalleryItemProps) => {
+export const DoctorGalleryItem = ({ image, index, onOpen, className }: DoctorGalleryItemProps) => {
   return (
     <button
       type="button"
@@ -27,4 +22,3 @@ export const DoctorGalleryItem = ({
     </button>
   );
 };
-

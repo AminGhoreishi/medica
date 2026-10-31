@@ -8,10 +8,7 @@ export const DoctorGalleryHeader = ({
   return (
     <div className={`flex items-center gap-2 ${className ?? ""}`}>
       <LuImage className="w-5 h-5 text-blue-500 shrink-0" />
-      <h2 className="text-base sm:text-lg font-bold text-slate-800">
-        {title}
-      </h2>
+      <h2 className="text-base sm:text-lg font-bold text-slate-800">{title}</h2>
     </div>
   );
 };
-

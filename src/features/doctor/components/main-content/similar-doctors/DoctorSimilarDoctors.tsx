@@ -12,9 +12,7 @@ export const DoctorSimilarDoctors = ({
     <div className={`flex flex-col gap-3.5 ${className ?? ""}`}>
       <div className="flex items-center gap-2">
         <LuUsers className="w-5 h-5 text-blue-500 shrink-0" />
-        <h2 className="text-base sm:text-lg font-bold text-slate-800">
-          {title}
-        </h2>
+        <h2 className="text-base sm:text-lg font-bold text-slate-800">{title}</h2>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -25,4 +23,3 @@ export const DoctorSimilarDoctors = ({
     </div>
   );
 };
-

@@ -1,8 +1,5 @@
 import { LuClock, LuUser, LuShieldCheck, LuUsers } from "react-icons/lu";
-import type {
-  DoctorHighlightIconType,
-  DoctorSidebarHighlightsProps,
-} from "@/types";
+import type { DoctorHighlightIconType, DoctorSidebarHighlightsProps } from "@/types";
 
 const renderHighlightIcon = (iconType: DoctorHighlightIconType) => {
   switch (iconType) {
@@ -17,16 +14,11 @@ const renderHighlightIcon = (iconType: DoctorHighlightIconType) => {
   }
 };
 
-export const DoctorSidebarHighlights = ({
-  highlights,
-}: DoctorSidebarHighlightsProps) => {
+export const DoctorSidebarHighlights = ({ highlights }: DoctorSidebarHighlightsProps) => {
   return (
     <div className="flex flex-col gap-2.5 pt-4 border-t border-slate-100">
       {highlights.map((item) => (
-        <div
-          key={item.id}
-          className="flex items-center gap-2 text-xs text-slate-600 font-dana"
-        >
+        <div key={item.id} className="flex items-center gap-2 text-xs text-slate-600 font-dana">
           {renderHighlightIcon(item.iconType)}
           <span className="text-slate-600 font-medium">{item.label}</span>
         </div>
@@ -34,4 +26,3 @@ export const DoctorSidebarHighlights = ({
     </div>
   );
 };
-

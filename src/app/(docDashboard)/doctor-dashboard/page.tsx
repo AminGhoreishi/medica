@@ -12,4 +12,3 @@ export default function DoctorDashboardPage() {
     </main>
   );
 }
-

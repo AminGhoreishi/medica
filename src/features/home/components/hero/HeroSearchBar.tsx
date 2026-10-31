@@ -67,9 +67,7 @@ export const HeroSearchBar = () => {
           <input
             type="text"
             value={filters.query}
-            onChange={(e) =>
-              setFilters((prev) => ({ ...prev, query: e.target.value }))
-            }
+            onChange={(e) => setFilters((prev) => ({ ...prev, query: e.target.value }))}
             placeholder="نام پزشک یا مرکز درمانی"
             className="w-full bg-transparent text-sm text-slate-800 placeholder:text-slate-400 outline-none"
           />
@@ -78,9 +76,7 @@ export const HeroSearchBar = () => {
         <div className="lg:col-span-2 relative flex items-center border border-slate-200/90 rounded-xl px-3.5 py-3 bg-white hover:border-slate-300 focus-within:border-[#0096a6] transition-all">
           <select
             value={filters.city}
-            onChange={(e) =>
-              setFilters((prev) => ({ ...prev, city: e.target.value }))
-            }
+            onChange={(e) => setFilters((prev) => ({ ...prev, city: e.target.value }))}
             className="w-full bg-transparent text-sm text-slate-700 outline-none cursor-pointer appearance-none pl-6"
           >
             {CITY_OPTIONS.map((option) => (
@@ -95,9 +91,7 @@ export const HeroSearchBar = () => {
         <div className="lg:col-span-2 relative flex items-center border border-slate-200/90 rounded-xl px-3.5 py-3 bg-white hover:border-slate-300 focus-within:border-[#0096a6] transition-all">
           <select
             value={filters.specialty}
-            onChange={(e) =>
-              setFilters((prev) => ({ ...prev, specialty: e.target.value }))
-            }
+            onChange={(e) => setFilters((prev) => ({ ...prev, specialty: e.target.value }))}
             className="w-full bg-transparent text-sm text-slate-700 outline-none cursor-pointer appearance-none pl-6"
           >
             {SPECIALTY_OPTIONS.map((option) => (
@@ -112,9 +106,7 @@ export const HeroSearchBar = () => {
         <div className="lg:col-span-2 relative flex items-center border border-slate-200/90 rounded-xl px-3.5 py-3 bg-white hover:border-slate-300 focus-within:border-[#0096a6] transition-all">
           <select
             value={filters.insurance}
-            onChange={(e) =>
-              setFilters((prev) => ({ ...prev, insurance: e.target.value }))
-            }
+            onChange={(e) => setFilters((prev) => ({ ...prev, insurance: e.target.value }))}
             className="w-full bg-transparent text-sm text-slate-700 outline-none cursor-pointer appearance-none pl-6"
           >
             {INSURANCE_OPTIONS.map((option) => (

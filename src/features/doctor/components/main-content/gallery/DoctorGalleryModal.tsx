@@ -63,8 +63,7 @@ export const DoctorGalleryModal = ({
         onClick={(e) => e.stopPropagation()}
       >
         <span className="font-dana text-xs sm:text-sm text-slate-300">
-          تصویر {toPersianDigits(activeIndex + 1)} از{" "}
-          {toPersianDigits(images.length)}
+          تصویر {toPersianDigits(activeIndex + 1)} از {toPersianDigits(images.length)}
         </span>
         <button
           type="button"
@@ -108,11 +107,7 @@ export const DoctorGalleryModal = ({
         </button>
       </div>
 
-      <DoctorGalleryThumbnails
-        images={images}
-        activeIndex={activeIndex}
-        onNavigate={onNavigate}
-      />
+      <DoctorGalleryThumbnails images={images} activeIndex={activeIndex} onNavigate={onNavigate} />
     </div>
   );
 };

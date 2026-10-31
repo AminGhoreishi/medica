@@ -1,8 +1,4 @@
-import {
-  DoctorBreadcrumb,
-  DoctorRatingBadge,
-  DoctorBioSection,
-} from "./bio";
+import { DoctorBreadcrumb, DoctorRatingBadge, DoctorBioSection } from "./bio";
 import { DoctorServicesSelector } from "./services";
 import { DoctorBookingContainer } from "./booking";
 import { DoctorWorkingHours } from "./working-hours";
@@ -26,24 +22,15 @@ export const DoctorMainContent = ({
         bioFull={doctor.bioFull}
         className="mt-1"
       />
-      <DoctorGallery
-        images={doctor.galleryImages}
-        className="mt-1"
-      />
+      <DoctorGallery images={doctor.galleryImages} className="mt-1" />
       <DoctorServicesSelector
         services={doctor.services}
         doctorName={doctor.name}
         className="mt-1"
       />
-       <DoctorWorkingHours
-        workingDays={doctor.workingDays}
-        className="mt-1"
-      />
+      <DoctorWorkingHours workingDays={doctor.workingDays} className="mt-1" />
       <DoctorBookingContainer className="mt-1" />
-      <DoctorSimilarDoctors
-        doctors={doctor.similarDoctors}
-        className="mt-1"
-      />
+      <DoctorSimilarDoctors doctors={doctor.similarDoctors} className="mt-1" />
     </section>
   );
 };

@@ -13,4 +13,3 @@ export const DoctorSidebarBookingButton = ({
     </Link>
   );
 };
-
