@@ -4,6 +4,7 @@ import {
   DoctorBioSection,
 } from "./bio";
 import { DoctorServicesSelector } from "./services";
+import { DoctorBookingContainer } from "./booking";
 import { DoctorWorkingHours } from "./working-hours";
 import { DoctorSimilarDoctors } from "./similar-doctors";
 import { DEFAULT_DOCTOR_DETAIL } from "../../constants";
@@ -29,6 +30,7 @@ export const DoctorMainContent = ({
         doctorName={doctor.name}
         className="mt-1"
       />
+      <DoctorBookingContainer className="mt-1" />
       <DoctorWorkingHours
         workingDays={doctor.workingDays}
         className="mt-1"
@@ -40,3 +42,4 @@ export const DoctorMainContent = ({
     </section>
   );
 };
+

@@ -174,3 +174,92 @@ export interface DoctorMainContentProps {
   className?: string;
   doctor?: DoctorDetailData;
 }
+
+export type DoctorBookingDayStatus = "available" | "full" | "holiday";
+
+export interface DoctorBookingDayItem {
+  date: string;
+  dayNumber: number;
+  persianDayNumber: string;
+  status: DoctorBookingDayStatus;
+  isCurrentMonth?: boolean;
+}
+
+export interface DoctorBookingTimeSlot {
+  id: string;
+  time: string;
+  isAvailable?: boolean;
+}
+
+export interface DoctorBookingHeaderProps {
+  title?: string;
+  subtitle?: string;
+  className?: string;
+}
+
+export interface DoctorBookingMonthNavProps {
+  monthTitle: string;
+  onPreviousMonth?: () => void;
+  onNextMonth?: () => void;
+  canGoPrevious?: boolean;
+  canGoNext?: boolean;
+  className?: string;
+}
+
+export interface DoctorBookingDayCellProps {
+  day: DoctorBookingDayItem;
+  isSelected: boolean;
+  onSelectDay: (date: string) => void;
+  className?: string;
+}
+
+export interface DoctorBookingDaysGridProps {
+  days: readonly DoctorBookingDayItem[];
+  selectedDate: string;
+  onSelectDay: (date: string) => void;
+  className?: string;
+}
+
+export interface DoctorBookingLegendItem {
+  id: string;
+  label: string;
+  colorClass: string;
+}
+
+export interface DoctorBookingLegendProps {
+  items?: readonly DoctorBookingLegendItem[];
+  className?: string;
+}
+
+export interface DoctorBookingTimeSlotsProps {
+  selectedDateTitle: string;
+  slots: readonly DoctorBookingTimeSlot[];
+  selectedSlotId?: string;
+  onSelectSlot: (slotId: string) => void;
+  className?: string;
+}
+
+export interface DoctorBookingConfirmButtonProps {
+  isDisabled?: boolean;
+  onConfirm?: () => void;
+  className?: string;
+}
+
+export interface DoctorBookingMonthData {
+  id: string;
+  title: string;
+  days: readonly DoctorBookingDayItem[];
+  slotsMap: Record<string, readonly DoctorBookingTimeSlot[]>;
+}
+
+export interface DoctorBookingContainerProps {
+  initialDate?: string;
+  monthTitle?: string;
+  days?: readonly DoctorBookingDayItem[];
+  slotsMap?: Record<string, readonly DoctorBookingTimeSlot[]>;
+  months?: readonly DoctorBookingMonthData[];
+  onConfirmBooking?: (date: string, slotId: string) => void;
+  className?: string;
+}
+
+
