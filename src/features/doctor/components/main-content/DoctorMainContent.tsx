@@ -6,6 +6,7 @@ import {
 import { DoctorServicesSelector } from "./services";
 import { DoctorBookingContainer } from "./booking";
 import { DoctorWorkingHours } from "./working-hours";
+import { DoctorGallery } from "./gallery";
 import { DoctorSimilarDoctors } from "./similar-doctors";
 import { DEFAULT_DOCTOR_DETAIL } from "../../constants";
 import type { DoctorMainContentProps } from "@/types";
@@ -35,6 +36,10 @@ export const DoctorMainContent = ({
         workingDays={doctor.workingDays}
         className="mt-1"
       />
+      <DoctorGallery
+        images={doctor.galleryImages}
+        className="mt-1"
+      />
       <DoctorSimilarDoctors
         doctors={doctor.similarDoctors}
         className="mt-1"
@@ -42,4 +47,3 @@ export const DoctorMainContent = ({
     </section>
   );
 };
-

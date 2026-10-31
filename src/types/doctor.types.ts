@@ -61,6 +61,13 @@ export interface SimilarDoctorItem {
   href: string;
 }
 
+export interface DoctorGalleryImageItem {
+  id: string;
+  url: string;
+  alt: string;
+  title?: string;
+}
+
 export interface DoctorProfileData {
   name: string;
   specialty: string;
@@ -81,6 +88,7 @@ export interface DoctorDetailData extends DoctorProfileData {
   breadcrumbItems: readonly DoctorBreadcrumbItem[];
   workingDays?: readonly DoctorWorkingDayItem[];
   similarDoctors?: readonly SimilarDoctorItem[];
+  galleryImages?: readonly DoctorGalleryImageItem[];
 }
 
 export interface DoctorSidebarProps {
@@ -169,26 +177,24 @@ export interface DoctorSimilarDoctorsProps {
   className?: string;
 }
 
-export interface DoctorMainContentProps {
-  slug?: string;
-  className?: string;
-  doctor?: DoctorDetailData;
+export interface DoctorBookingDayStatus {
+  available: boolean;
+  isHoliday: boolean;
 }
 
-export type DoctorBookingDayStatus = "available" | "full" | "holiday";
+export type DoctorBookingDayState = "available" | "full" | "holiday";
 
 export interface DoctorBookingDayItem {
   date: string;
   dayNumber: number;
   persianDayNumber: string;
-  status: DoctorBookingDayStatus;
-  isCurrentMonth?: boolean;
+  status: DoctorBookingDayState;
 }
 
 export interface DoctorBookingTimeSlot {
   id: string;
   time: string;
-  isAvailable?: boolean;
+  isAvailable: boolean;
 }
 
 export interface DoctorBookingHeaderProps {
@@ -262,4 +268,48 @@ export interface DoctorBookingContainerProps {
   className?: string;
 }
 
+export interface DoctorGalleryHeaderProps {
+  title?: string;
+  className?: string;
+}
 
+export interface DoctorGalleryItemProps {
+  image: DoctorGalleryImageItem;
+  index: number;
+  onOpen: (index: number) => void;
+  className?: string;
+}
+
+export interface DoctorGalleryMoreCardProps {
+  image: DoctorGalleryImageItem;
+  remainingCount: number;
+  onOpen: () => void;
+  className?: string;
+}
+
+export interface DoctorGalleryModalProps {
+  images: readonly DoctorGalleryImageItem[];
+  activeIndex: number;
+  isOpen: boolean;
+  onClose: () => void;
+  onNavigate: (index: number) => void;
+}
+
+export interface DoctorGalleryThumbnailsProps {
+  images: readonly DoctorGalleryImageItem[];
+  activeIndex: number;
+  onNavigate: (index: number) => void;
+  className?: string;
+}
+
+export interface DoctorGalleryProps {
+  images?: readonly DoctorGalleryImageItem[];
+  title?: string;
+  className?: string;
+}
+
+export interface DoctorMainContentProps {
+  slug?: string;
+  className?: string;
+  doctor?: DoctorDetailData;
+}
