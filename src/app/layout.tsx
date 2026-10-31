@@ -13,7 +13,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="fa"
       dir="rtl"
       className={`${danaFont.variable} ${morabbaFont.variable} h-full antialiased`}
-    > 
+    >
       <body className="min-h-full flex flex-col font-sans">
         <div className="flex-1">{children}</div>
       </body>
