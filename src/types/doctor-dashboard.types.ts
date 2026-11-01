@@ -1,4 +1,4 @@
-import type { BaseComponentProps } from "./common.types";
+import type { BaseComponentProps, WithChildrenProps } from "./common.types";
 
 export type DoctorDashboardNavIconType =
   "appointments" | "financial" | "profile" | "support" | "logout";
@@ -37,4 +37,60 @@ export interface DoctorDashboardSidebarItemProps {
 
 export interface DoctorDashboardSupportCardProps extends BaseComponentProps {
   supportInfo: DoctorDashboardSupportInfo;
+}
+
+export type DoctorDashboardHeaderNavIconType = "home" | "support" | "settings" | "guide";
+
+export interface DoctorDashboardHeaderNavItem {
+  id: string;
+  label: string;
+  href: string;
+  iconName: DoctorDashboardHeaderNavIconType;
+  isActive?: boolean;
+}
+
+export interface DoctorDashboardUser {
+  name: string;
+  title?: string;
+  avatarUrl: string;
+  unreadNotificationsCount?: number;
+}
+
+export interface DoctorDashboardHeaderProps extends BaseComponentProps {
+  user?: DoctorDashboardUser;
+  navItems?: readonly DoctorDashboardHeaderNavItem[];
+}
+
+export interface DoctorDashboardHeaderContainerProps extends BaseComponentProps {
+  user?: DoctorDashboardUser;
+  navItems?: readonly DoctorDashboardHeaderNavItem[];
+}
+
+export interface DoctorDashboardHeaderNavProps extends BaseComponentProps {
+  items: readonly DoctorDashboardHeaderNavItem[];
+}
+
+export interface DoctorDashboardHeaderActionsProps extends BaseComponentProps {
+  user: DoctorDashboardUser;
+}
+
+export interface DoctorDashboardProfileMenuProps extends BaseComponentProps {
+  user: DoctorDashboardUser;
+}
+
+export interface DoctorDashboardNotificationBellProps extends BaseComponentProps {
+  count?: number;
+  onClick?: () => void;
+}
+
+export interface DoctorDashboardContainerProps extends WithChildrenProps {
+  className?: string;
+}
+
+export interface DoctorDashboardMobileNavProps extends BaseComponentProps {
+  isOpen: boolean;
+  onClose: () => void;
+  headerNavItems?: readonly DoctorDashboardHeaderNavItem[];
+  sidebarNavItems?: readonly DoctorDashboardNavItem[];
+  supportInfo?: DoctorDashboardSupportInfo;
 }

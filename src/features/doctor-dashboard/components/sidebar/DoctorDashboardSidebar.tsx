@@ -15,7 +15,7 @@ export const DoctorDashboardSidebar = ({
 }: DoctorDashboardSidebarProps) => {
   return (
     <aside
-      className={`w-64 shrink-0 bg-white border-l border-slate-100 flex flex-col justify-between p-4 sticky top-0 h-screen overflow-y-auto ${
+      className={`hidden md:flex w-64 shrink-0 bg-white border-l border-slate-100 flex-col justify-between p-4 sticky top-0 h-screen overflow-y-auto ${
         className ?? ""
       }`}
       aria-label="نوار کناری پنل پزشک"
@@ -45,4 +45,3 @@ export const DoctorDashboardSidebar = ({
     </aside>
   );
 };
-
