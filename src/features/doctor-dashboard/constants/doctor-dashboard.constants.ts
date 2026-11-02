@@ -3,6 +3,7 @@ import type {
   DoctorDashboardSupportInfo,
   DoctorDashboardUser,
   DoctorDashboardHeaderNavItem,
+  DoctorDashboardProfileBannerData,
 } from "@/types";
 
 export const DEFAULT_DOCTOR_DASHBOARD_NAV_ITEMS: readonly DoctorDashboardNavItem[] = [
@@ -80,3 +81,26 @@ export const DEFAULT_DOCTOR_DASHBOARD_HEADER_NAV_ITEMS: readonly DoctorDashboard
     iconName: "guide",
   },
 ];
+
+export const DEFAULT_DOCTOR_DASHBOARD_PROFILE_BANNER_DATA: DoctorDashboardProfileBannerData = {
+  name: "دکتر امیرحسین فروزان",
+  specialty: "روانشناس، مغز و اعصاب",
+  isVerified: true,
+  rating: 4.5,
+  reviewsCount: 248,
+  profileSlug: "amirhossein-forouzan",
+  avatarUrl: "/images/doctor-rezaei.jpg",
+  isAcceptingAppointments: true,
+};
+
+export const DEFAULT_DOCTOR_DASHBOARD_PROFILE_BANNER_DATA: DoctorDashboardProfileBannerData =
+  {
+    name: "دکتر امیرحسین فروزان",
+    specialty: "روانشناس، مغز و اعصاب",
+    isVerified: true,
+    rating: 4.5,
+    reviewsCount: 248,
+    profileSlug: "amirhossein-forouzan",
+    avatarUrl: "/images/doctor-rezaei.jpg",
+    isAcceptingAppointments: true,
+  };

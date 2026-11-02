@@ -1,3 +1,4 @@
+import { DoctorDashboardProfileBanner } from "@/features/doctor-dashboard";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -7,8 +8,8 @@ export const metadata: Metadata = {
 
 export default function DoctorDashboardPage() {
   return (
-    <main className="container mx-auto p-6">
-      <h1 className="text-2xl font-bold text-slate-800">داشبورد پزشک</h1>
-    </main>
+    <div className="flex flex-col gap-6">
+      <DoctorDashboardProfileBanner />
+    </div>
   );
 }

@@ -94,3 +94,33 @@ export interface DoctorDashboardMobileNavProps extends BaseComponentProps {
   sidebarNavItems?: readonly DoctorDashboardNavItem[];
   supportInfo?: DoctorDashboardSupportInfo;
 }
+
+export interface DoctorDashboardProfileBannerData {
+  name: string;
+  specialty: string;
+  isVerified?: boolean;
+  rating: number;
+  reviewsCount: number;
+  profileSlug: string;
+  avatarUrl: string;
+  isAcceptingAppointments?: boolean;
+}
+
+export interface DoctorDashboardProfileBannerProps extends BaseComponentProps {
+  doctor?: DoctorDashboardProfileBannerData;
+  onToggleAcceptingAppointments?: (status: boolean) => void;
+}
+
+export interface DoctorDashboardAppointmentToggleProps extends BaseComponentProps {
+  isAccepting: boolean;
+  onToggle: (status: boolean) => void;
+}
+
+export interface DoctorDashboardProfileInfoProps extends BaseComponentProps {
+  name: string;
+  specialty: string;
+  isVerified?: boolean;
+  rating: number;
+  reviewsCount: number;
+  profileSlug: string;
+}
