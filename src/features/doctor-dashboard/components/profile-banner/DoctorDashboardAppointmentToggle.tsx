@@ -53,4 +53,3 @@ export const DoctorDashboardAppointmentToggle = ({
     </div>
   );
 };
-

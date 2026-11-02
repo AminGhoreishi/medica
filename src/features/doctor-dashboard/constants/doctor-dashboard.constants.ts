@@ -4,6 +4,7 @@ import type {
   DoctorDashboardUser,
   DoctorDashboardHeaderNavItem,
   DoctorDashboardProfileBannerData,
+  DoctorDashboardFinancialStatItem,
 } from "@/types";
 
 export const DEFAULT_DOCTOR_DASHBOARD_NAV_ITEMS: readonly DoctorDashboardNavItem[] = [
@@ -93,14 +94,35 @@ export const DEFAULT_DOCTOR_DASHBOARD_PROFILE_BANNER_DATA: DoctorDashboardProfil
   isAcceptingAppointments: true,
 };
 
-export const DEFAULT_DOCTOR_DASHBOARD_PROFILE_BANNER_DATA: DoctorDashboardProfileBannerData =
-  {
-    name: "دکتر امیرحسین فروزان",
-    specialty: "روانشناس، مغز و اعصاب",
-    isVerified: true,
-    rating: 4.5,
-    reviewsCount: 248,
-    profileSlug: "amirhossein-forouzan",
-    avatarUrl: "/images/doctor-rezaei.jpg",
-    isAcceptingAppointments: true,
-  };
+export const DEFAULT_DOCTOR_DASHBOARD_FINANCIAL_STATS: readonly DoctorDashboardFinancialStatItem[] =
+  [
+    {
+      id: "total-revenue",
+      title: "درآمد کل",
+      value: "۴,۵۰۰,۰۰۰",
+      unit: "تومان",
+      theme: "blue",
+    },
+    {
+      id: "current-balance",
+      title: "موجودی فعلی (تسویه نشده)",
+      value: "۴۵۰,۰۰۰",
+      unit: "تومان",
+      actionLabel: "ثبت درخواست تسویه",
+      theme: "emerald",
+    },
+    {
+      id: "pending-balance",
+      title: "موجودی در انتظار تسویه",
+      value: "۴۵۰,۰۰۰",
+      unit: "تومان",
+      theme: "amber",
+    },
+    {
+      id: "last-settlement",
+      title: "آخرین تسویه حساب",
+      value: "—",
+      subtitle: "تاریخ: ۱۴۰۴/۰۷/۰۱",
+      theme: "purple",
+    },
+  ];

@@ -1,4 +1,7 @@
-import { DoctorDashboardProfileBanner } from "@/features/doctor-dashboard";
+import {
+  DoctorDashboardProfileBanner,
+  DoctorDashboardFinancialStats,
+} from "@/features/doctor-dashboard";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -10,6 +13,7 @@ export default function DoctorDashboardPage() {
   return (
     <div className="flex flex-col gap-6">
       <DoctorDashboardProfileBanner />
+      <DoctorDashboardFinancialStats />
     </div>
   );
 }

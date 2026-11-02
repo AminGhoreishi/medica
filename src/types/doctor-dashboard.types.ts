@@ -124,3 +124,25 @@ export interface DoctorDashboardProfileInfoProps extends BaseComponentProps {
   reviewsCount: number;
   profileSlug: string;
 }
+
+export type DoctorDashboardFinancialStatTheme = "blue" | "emerald" | "amber" | "purple";
+
+export interface DoctorDashboardFinancialStatItem {
+  id: string;
+  title: string;
+  value: string;
+  unit?: string;
+  subtitle?: string;
+  actionLabel?: string;
+  theme: DoctorDashboardFinancialStatTheme;
+}
+
+export interface DoctorDashboardFinancialStatsProps extends BaseComponentProps {
+  stats?: readonly DoctorDashboardFinancialStatItem[];
+  onRequestSettlement?: () => void;
+}
+
+export interface DoctorDashboardFinancialStatCardProps extends BaseComponentProps {
+  item: DoctorDashboardFinancialStatItem;
+  onActionClick?: (item: DoctorDashboardFinancialStatItem) => void;
+}
