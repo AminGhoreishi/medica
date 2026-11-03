@@ -1,4 +1,5 @@
 import type { BaseEntity } from "./common.types";
+import type { UseFormRegister, FieldErrors } from "react-hook-form";
 
 export interface User extends BaseEntity {
   email: string;
@@ -20,4 +21,35 @@ export interface LoginCredentials {
 export interface AuthResponse {
   user: User;
   token: string;
+}
+
+export type RegisterRole = "doctor" | "patient";
+
+export interface RegisterFormData {
+  role: RegisterRole;
+  firstName: string;
+  lastName: string;
+  phone: string;
+  email?: string;
+  password: string;
+  acceptTerms: boolean;
+}
+
+export interface RegisterFormProps {
+  className?: string;
+  onSubmitSuccess?: (data: RegisterFormData) => void;
+}
+
+export interface RegisterRoleToggleProps {
+  selectedRole: RegisterRole;
+  onRoleChange: (role: RegisterRole) => void;
+  className?: string;
+}
+
+export interface RegisterFormFieldsProps {
+  register: UseFormRegister<RegisterFormData>;
+  errors: FieldErrors<RegisterFormData>;
+  showPassword: boolean;
+  onTogglePassword: () => void;
+  className?: string;
 }

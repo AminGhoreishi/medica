@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, ComponentProps } from "react";
 
 export type Nullable<T> = T | null;
 
@@ -43,3 +43,5 @@ export interface SocialLinkItem {
   href: string;
   platform: "instagram" | "telegram" | "linkedin" | "aparat";
 }
+
+export type InputProps = ComponentProps<"input">;
