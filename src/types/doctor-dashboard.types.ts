@@ -146,3 +146,75 @@ export interface DoctorDashboardFinancialStatCardProps extends BaseComponentProp
   item: DoctorDashboardFinancialStatItem;
   onActionClick?: (item: DoctorDashboardFinancialStatItem) => void;
 }
+
+export type DoctorAppointmentStatus =
+  "pending" | "confirmed" | "cancelled" | "cancel-request" | "no-show";
+
+export interface DoctorAppointmentItem {
+  id: string;
+  patientName: string;
+  serviceType: string;
+  avatarUrl?: string;
+  capacity: number;
+  date: string;
+  time: string;
+  phone: string;
+  status: DoctorAppointmentStatus;
+  trackingCode: string;
+}
+
+export interface DoctorAppointmentStatusTab {
+  id: DoctorAppointmentStatus | "all";
+  label: string;
+  count: number;
+}
+
+export interface DoctorAppointmentCardProps extends BaseComponentProps {
+  appointment: DoctorAppointmentItem;
+}
+
+export interface DoctorAppointmentCardActionsProps extends BaseComponentProps {
+  appointmentId: string;
+  status: DoctorAppointmentStatus;
+}
+
+export interface DoctorAppointmentStatusBadgeProps extends BaseComponentProps {
+  status: DoctorAppointmentStatus;
+}
+
+export interface DoctorAppointmentCardInfoProps extends BaseComponentProps {
+  capacity: number;
+  date: string;
+  time: string;
+  phone: string;
+}
+
+export interface DoctorAppointmentsFilterBarProps extends BaseComponentProps {
+  tabs: readonly DoctorAppointmentStatusTab[];
+  activeStatus: string;
+  searchQuery: string;
+}
+
+export interface DoctorAppointmentsListProps extends BaseComponentProps {
+  appointments: readonly DoctorAppointmentItem[];
+}
+
+export interface DoctorAppointmentsPaginationProps extends BaseComponentProps {
+  currentPage: number;
+  totalPages: number;
+  totalResults: number;
+  resultsPerPage: number;
+}
+
+export interface DoctorAppointmentsSectionProps extends BaseComponentProps {
+  searchParams?: Promise<DoctorDashboardPageSearchParams>;
+  activeStatus?: string;
+  currentPage?: string;
+  searchQuery?: string;
+}
+
+export interface DoctorDashboardPageSearchParams {
+  status?: string;
+  page?: string;
+  search?: string;
+}
