@@ -1,10 +1,25 @@
 import type { BaseEntity } from "./common.types";
 import type { UseFormRegister, FieldErrors } from "react-hook-form";
 
-export interface User extends BaseEntity {
-  email: string;
+export type UserRole = "user" | "doctor" | "admin";
+
+export interface IUser {
   name: string;
-  role: string;
+  lastName: string;
+  phone: string;
+  email: string;
+  password: string;
+  role: UserRole;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+export interface User extends BaseEntity {
+  name: string;
+  lastName?: string;
+  phone?: string;
+  email: string;
+  role: UserRole;
 }
 
 export interface AuthSession {

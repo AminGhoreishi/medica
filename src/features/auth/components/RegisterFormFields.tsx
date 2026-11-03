@@ -24,7 +24,9 @@ export const RegisterFormFields = ({
             />
           </div>
           {errors.firstName?.message && (
-            <span className="text-[11px] text-red-500 mt-1 pe-1 block">{errors.firstName.message}</span>
+            <span className="text-[11px] text-red-500 mt-1 pe-1 block">
+              {errors.firstName.message}
+            </span>
           )}
         </div>
 
@@ -39,7 +41,9 @@ export const RegisterFormFields = ({
             />
           </div>
           {errors.lastName?.message && (
-            <span className="text-[11px] text-red-500 mt-1 pe-1 block">{errors.lastName.message}</span>
+            <span className="text-[11px] text-red-500 mt-1 pe-1 block">
+              {errors.lastName.message}
+            </span>
           )}
         </div>
       </div>
@@ -94,7 +98,9 @@ export const RegisterFormFields = ({
           </button>
         </div>
         {errors.password?.message && (
-          <span className="text-[11px] text-red-500 mt-1 pe-1 block">{errors.password.message}</span>
+          <span className="text-[11px] text-red-500 mt-1 pe-1 block">
+            {errors.password.message}
+          </span>
         )}
       </div>
 
@@ -106,11 +112,17 @@ export const RegisterFormFields = ({
             className="w-4 h-4 rounded border-slate-300 text-blue-600 accent-blue-600 cursor-pointer"
           />
           <span className="text-xs text-slate-600">
-            من با <Link href="/terms" className="text-blue-600 hover:text-blue-700 font-medium">قوانین و مقررات</Link> موافقم
+            من با{" "}
+            <Link href="/terms" className="text-blue-600 hover:text-blue-700 font-medium">
+              قوانین و مقررات
+            </Link>{" "}
+            موافقم
           </span>
         </label>
         {errors.acceptTerms?.message && (
-          <span className="text-[11px] text-red-500 mt-1 pe-1 block">{errors.acceptTerms.message}</span>
+          <span className="text-[11px] text-red-500 mt-1 pe-1 block">
+            {errors.acceptTerms.message}
+          </span>
         )}
       </div>
     </div>
