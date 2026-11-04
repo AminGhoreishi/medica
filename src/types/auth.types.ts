@@ -73,3 +73,14 @@ export interface RegisterFormFieldsProps {
   onTogglePassword: () => void;
   className?: string;
 }
+
+export interface RateLimitOptions {
+  limit: number;
+  windowMs: number;
+}
+
+export interface RateLimitResult {
+  isAllowed: boolean;
+  remaining: number;
+  retryAfterSeconds: number;
+}

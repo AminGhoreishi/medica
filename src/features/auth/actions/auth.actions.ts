@@ -1,8 +1,9 @@
 "use server";
 
 import bcrypt from "bcryptjs";
-import { connectToDatabase } from "@/lib/db";
+import { connectToDatabase, checkRateLimit, getClientIp } from "@/lib";
 import { User } from "@/models/User";
+import { registerSchema } from "../schemas/auth.schema";
 import type {
   ApiResponse,
   AuthResponse,
@@ -25,29 +26,38 @@ export const loginAction = async (
 export const registerAction = async (
   formData: RegisterFormData
 ): Promise<ApiResponse<RegisterActionResult | null>> => {
-  if (!formData.firstName || !formData.lastName || !formData.phone || !formData.password) {
+  const clientIp = await getClientIp();
+  const rateLimitResult = checkRateLimit(`register:${clientIp}`, {
+    limit: 5,
+    windowMs: 10 * 60 * 1000,
+  });
+
+  if (!rateLimitResult.isAllowed) {
     return {
       success: false,
-      message: "لطفاً تمام فیلدهای الزامی را تکمیل کنید.",
+      message: `تعداد تلاش‌های شما بیش از حد مجاز است. لطفاً ${rateLimitResult.retryAfterSeconds} ثانیه دیگر دوباره امتحان کنید.`,
       data: null,
     };
   }
 
-  if (!formData.acceptTerms) {
+  const validationResult = registerSchema.safeParse(formData);
+  if (!validationResult.success) {
+    const firstIssueMessage =
+      validationResult.error.issues[0]?.message || "اطلاعات ارسالی نامعتبر است.";
     return {
       success: false,
-      message: "پذیرش قوانین و مقررات برای ثبت‌نام الزامی است.",
+      message: firstIssueMessage,
       data: null,
     };
   }
 
-  const phone = formData.phone.trim();
-  const email = formData.email?.trim().toLowerCase() || undefined;
+  const validatedData = validationResult.data;
+  const email = validatedData.email?.trim().toLowerCase() || undefined;
 
   try {
     await connectToDatabase();
 
-    const existingUser = await User.findOne({ phone });
+    const existingUser = await User.findOne({ phone: validatedData.phone });
     if (existingUser) {
       return {
         success: false,
@@ -68,13 +78,13 @@ export const registerAction = async (
     }
 
     const salt = await bcrypt.genSalt(10);
-    const hashedPassword = await bcrypt.hash(formData.password, salt);
-    const role: UserRole = formData.role === "doctor" ? "doctor" : "user";
+    const hashedPassword = await bcrypt.hash(validatedData.password, salt);
+    const role: UserRole = validatedData.role === "doctor" ? "doctor" : "user";
 
     const newUser = await User.create({
-      name: formData.firstName.trim(),
-      lastName: formData.lastName.trim(),
-      phone,
+      name: validatedData.firstName.trim(),
+      lastName: validatedData.lastName.trim(),
+      phone: validatedData.phone,
       email,
       password: hashedPassword,
       role,
@@ -90,9 +100,10 @@ export const registerAction = async (
       },
     };
   } catch (error) {
+    console.error("Registration error:", error);
     return {
       success: false,
-      message: error instanceof Error ? error.message : "خطایی در ثبت‌نام رخ داد.",
+      message: "خطایی در فرآیند ثبت‌نام رخ داده است. لطفاً مجدداً تلاش کنید.",
       data: null,
     };
   }

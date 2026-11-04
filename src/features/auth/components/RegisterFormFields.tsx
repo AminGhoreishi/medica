@@ -20,7 +20,7 @@ export const RegisterFormFields = ({
               type="text"
               placeholder="نام"
               className="pr-10 pl-3"
-              {...register("firstName", { required: "نام الزامی است" })}
+              {...register("firstName")}
             />
           </div>
           {errors.firstName?.message && (
@@ -37,7 +37,7 @@ export const RegisterFormFields = ({
               type="text"
               placeholder="نام خانوادگی"
               className="pr-10 pl-3"
-              {...register("lastName", { required: "نام خانوادگی الزامی است" })}
+              {...register("lastName")}
             />
           </div>
           {errors.lastName?.message && (
@@ -55,25 +55,31 @@ export const RegisterFormFields = ({
             type="tel"
             placeholder="شماره موبایل"
             className="pr-10 pl-3"
-            {...register("phone", {
-              required: "شماره موبایل الزامی است",
-              pattern: { value: /^09\d{9}$/, message: "شماره موبایل نامعتبر است" },
-            })}
+            {...register("phone")}
           />
         </div>
         {errors.phone?.message && (
-          <span className="text-[11px] text-red-500 mt-1 pe-1 block">{errors.phone.message}</span>
+          <span className="text-[11px] text-red-500 mt-1 pe-1 block">
+            {errors.phone.message}
+          </span>
         )}
       </div>
 
-      <div className="relative">
-        <LuMail className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
-        <Input
-          type="email"
-          placeholder="ایمیل (اختیاری)"
-          className="pr-10 pl-3"
-          {...register("email")}
-        />
+      <div>
+        <div className="relative">
+          <LuMail className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+          <Input
+            type="email"
+            placeholder="ایمیل (اختیاری)"
+            className="pr-10 pl-3"
+            {...register("email")}
+          />
+        </div>
+        {errors.email?.message && (
+          <span className="text-[11px] text-red-500 mt-1 pe-1 block">
+            {errors.email.message}
+          </span>
+        )}
       </div>
 
       <div>
@@ -83,10 +89,7 @@ export const RegisterFormFields = ({
             type={showPassword ? "text" : "password"}
             placeholder="رمز عبور"
             className="pr-10 pl-10"
-            {...register("password", {
-              required: "رمز عبور الزامی است",
-              minLength: { value: 6, message: "رمز عبور باید حداقل ۶ کاراکتر باشد" },
-            })}
+            {...register("password")}
           />
           <button
             type="button"
@@ -97,9 +100,13 @@ export const RegisterFormFields = ({
             {showPassword ? <LuEyeOff className="w-4 h-4" /> : <LuEye className="w-4 h-4" />}
           </button>
         </div>
-        {errors.password?.message && (
+        {errors.password?.message ? (
           <span className="text-[11px] text-red-500 mt-1 pe-1 block">
             {errors.password.message}
+          </span>
+        ) : (
+          <span className="text-[10px] text-slate-400 mt-1 pe-1 block">
+            حداقل ۸ کاراکتر شامل حروف انگلیسی و عدد
           </span>
         )}
       </div>
@@ -108,7 +115,7 @@ export const RegisterFormFields = ({
         <label className="flex items-center gap-2 cursor-pointer select-none">
           <input
             type="checkbox"
-            {...register("acceptTerms", { required: "پذیرش قوانین و مقررات الزامی است" })}
+            {...register("acceptTerms")}
             className="w-4 h-4 rounded border-slate-300 text-blue-600 accent-blue-600 cursor-pointer"
           />
           <span className="text-xs text-slate-600">
