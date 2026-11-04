@@ -47,7 +47,7 @@ export interface AuthResponse {
 export type RegisterRole = "doctor" | "patient";
 
 export interface RegisterFormData {
-  role: RegisterRole;
+  role?: RegisterRole;
   firstName: string;
   lastName: string;
   phone: string;

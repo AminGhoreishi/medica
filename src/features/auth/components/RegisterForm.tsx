@@ -8,15 +8,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { signIn } from "next-auth/react";
 import { LuUserPlus } from "react-icons/lu";
 import { FcGoogle } from "react-icons/fc";
-import { RegisterRoleToggle } from "./RegisterRoleToggle";
 import { RegisterFormFields } from "./RegisterFormFields";
 import { registerAction } from "../actions/auth.actions";
 import { registerSchema } from "../schemas/auth.schema";
-import type { RegisterFormData, RegisterFormProps, RegisterRole } from "@/types";
+import type { RegisterFormData, RegisterFormProps } from "@/types";
 
 export const RegisterForm = ({ className }: RegisterFormProps) => {
   const router = useRouter();
-  const [selectedRole, setSelectedRole] = useState<RegisterRole>("doctor");
   const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
 
@@ -26,12 +24,10 @@ export const RegisterForm = ({ className }: RegisterFormProps) => {
   const {
     register,
     handleSubmit,
-    setValue,
     formState: { errors, isSubmitting },
   } = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
-      role: "doctor",
       firstName: "",
       lastName: "",
       phone: "",
@@ -40,11 +36,6 @@ export const RegisterForm = ({ className }: RegisterFormProps) => {
       acceptTerms: false,
     },
   });
-
-  const handleRoleChange = (role: RegisterRole) => {
-    setSelectedRole(role);
-    setValue("role", role, { shouldValidate: true });
-  };
 
   const handleFormSubmit = async (data: RegisterFormData) => {
     setServerError(null);
@@ -85,8 +76,6 @@ export const RegisterForm = ({ className }: RegisterFormProps) => {
           برای دسترسی به امکانات کامل سایت، ثبت نام کنید
         </p>
       </div>
-
-      <RegisterRoleToggle selectedRole={selectedRole} onRoleChange={handleRoleChange} />
 
       {serverError && (
         <div className="rounded-xl border border-red-200 bg-red-50 p-2.5 text-xs text-red-600 text-center font-medium">

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "ثبت نام | مدیکتو",
-  description: "ثبت نام پزشک و بیمار در سامانه نوبت‌دهی مدیکتو",
+  description: "ثبت نام در سامانه نوبت‌دهی مدیکتو",
 };
 
 export default function RegisterPage() {

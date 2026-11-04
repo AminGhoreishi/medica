@@ -5,7 +5,7 @@ const passwordRegex = /^(?=.*[a-zA-Z])(?=.*\d)/;
 const phoneRegex = /^09\d{9}$/;
 
 export const registerSchema = z.object({
-  role: z.enum(["doctor", "patient"]),
+  role: z.enum(["doctor", "patient"]).optional(),
   firstName: z
     .string()
     .trim()

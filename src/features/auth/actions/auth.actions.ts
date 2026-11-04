@@ -57,24 +57,21 @@ export const registerAction = async (
   try {
     await connectToDatabase();
 
-    const existingUser = await User.findOne({ phone: validatedData.phone });
-    if (existingUser) {
+    const duplicateCheckConditions = email
+      ? [{ phone: validatedData.phone }, { email }]
+      : [{ phone: validatedData.phone }];
+
+    const existingAccount = await User.findOne({
+      $or: duplicateCheckConditions,
+    });
+
+    if (existingAccount) {
       return {
         success: false,
-        message: "کاربری با این شماره موبایل قبلاً ثبت‌نام کرده است.",
+        message:
+          "حساب کاربری با این اطلاعات از قبل وجود دارد. لطفاً وارد حساب خود شوید.",
         data: null,
       };
-    }
-
-    if (email) {
-      const existingEmail = await User.findOne({ email });
-      if (existingEmail) {
-        return {
-          success: false,
-          message: "کاربری با این ایمیل قبلاً ثبت‌نام کرده است.",
-          data: null,
-        };
-      }
     }
 
     const salt = await bcrypt.genSalt(10);
@@ -111,7 +108,8 @@ export const registerAction = async (
     if (isDuplicateKeyError) {
       return {
         success: false,
-        message: "کاربری با این اطلاعات قبلاً در سامانه ثبت شده است.",
+        message:
+          "حساب کاربری با این اطلاعات از قبل وجود دارد. لطفاً وارد حساب خود شوید.",
         data: null,
       };
     }
