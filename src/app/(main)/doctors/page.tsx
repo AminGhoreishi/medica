@@ -1,5 +1,8 @@
 import { Suspense } from "react";
-import { DoctorsSearchBanner } from "@/features/doctors";
+import {
+  DoctorsSearchBanner,
+  DoctorsSearchBannerSkeleton,
+} from "@/features/doctors";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -10,7 +13,7 @@ export const metadata: Metadata = {
 export default function DoctorsPage() {
   return (
     <main className="container mx-auto py-8 lg:py-12 flex flex-col gap-10">
-      <Suspense fallback={null}>
+      <Suspense fallback={<DoctorsSearchBannerSkeleton />}>
         <DoctorsSearchBanner />
       </Suspense>
     </main>
