@@ -24,13 +24,23 @@ export interface NavigationItem {
   isActive?: boolean;
 }
 
+export interface SessionUser {
+  id?: string;
+  name?: string | null;
+  email?: string | null;
+  image?: string | null;
+  role?: string;
+}
+
 export interface AuthButtonProps {
   className?: string;
   onClick?: () => void;
+  user?: SessionUser | null;
 }
 
 export interface MobileNavProps {
   items: readonly NavigationItem[];
+  user?: SessionUser | null;
 }
 
 export interface FooterLinkItem {

@@ -1,8 +1,11 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { LuHeartPulse } from "react-icons/lu";
+import { auth } from "@/auth";
 import { AuthButton } from "./AuthButton";
+import { AuthButtonSkeleton } from "./AuthButtonSkeleton";
 import { MobileNav } from "./MobileNav";
-import type { NavigationItem } from "@/types";
+import type { NavigationItem, MobileNavProps } from "@/types";
 
 const NAVIGATION_ITEMS: readonly NavigationItem[] = [
   { label: "خانه", href: "/", isActive: true },
@@ -13,6 +16,18 @@ const NAVIGATION_ITEMS: readonly NavigationItem[] = [
   { label: "درباره ما", href: "/about" },
   { label: "تماس با ما", href: "/contact" },
 ];
+
+const HeaderAuth = async () => {
+  const session = await auth();
+  const user = session?.user ?? null;
+  return <AuthButton user={user} />;
+};
+
+const HeaderMobileNav = async ({ items }: MobileNavProps) => {
+  const session = await auth();
+  const user = session?.user ?? null;
+  return <MobileNav items={items} user={user} />;
+};
 
 export const Header = () => {
   return (
@@ -45,10 +60,14 @@ export const Header = () => {
         </nav>
 
         <div className="hidden lg:flex items-center">
-          <AuthButton />
+          <Suspense fallback={<AuthButtonSkeleton />}>
+            <HeaderAuth />
+          </Suspense>
         </div>
 
-        <MobileNav items={NAVIGATION_ITEMS} />
+        <Suspense fallback={<MobileNav items={NAVIGATION_ITEMS} />}>
+          <HeaderMobileNav items={NAVIGATION_ITEMS} />
+        </Suspense>
       </div>
     </header>
   );

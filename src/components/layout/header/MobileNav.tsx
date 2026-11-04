@@ -6,7 +6,7 @@ import { LuMenu, LuX } from "react-icons/lu";
 import { AuthButton } from "./AuthButton";
 import type { MobileNavProps } from "@/types";
 
-export const MobileNav = ({ items }: MobileNavProps) => {
+export const MobileNav = ({ items, user }: MobileNavProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleOpen = () => {
@@ -19,7 +19,7 @@ export const MobileNav = ({ items }: MobileNavProps) => {
 
   return (
     <div className="flex items-center gap-3 lg:hidden">
-      <AuthButton className="hidden sm:inline-flex" />
+      <AuthButton user={user} className="hidden sm:inline-flex" />
 
       <button
         type="button"
@@ -50,7 +50,7 @@ export const MobileNav = ({ items }: MobileNavProps) => {
             ))}
           </nav>
           <div className="pt-3 border-t border-slate-100 sm:hidden">
-            <AuthButton className="w-full justify-center" onClick={closeMenu} />
+            <AuthButton user={user} className="w-full justify-center" onClick={closeMenu} />
           </div>
         </div>
       )}
