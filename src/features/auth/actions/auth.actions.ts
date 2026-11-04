@@ -79,7 +79,7 @@ export const registerAction = async (
 
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(validatedData.password, salt);
-    const role: UserRole = validatedData.role === "doctor" ? "doctor" : "user";
+    const assignedRole: UserRole = "user";
 
     const newUser = await User.create({
       name: validatedData.firstName.trim(),
@@ -87,7 +87,7 @@ export const registerAction = async (
       phone: validatedData.phone,
       email,
       password: hashedPassword,
-      role,
+      role: assignedRole,
     });
 
     return {
@@ -101,6 +101,21 @@ export const registerAction = async (
     };
   } catch (error) {
     console.error("Registration error:", error);
+
+    const isDuplicateKeyError =
+      typeof error === "object" &&
+      error !== null &&
+      "code" in error &&
+      error.code === 11000;
+
+    if (isDuplicateKeyError) {
+      return {
+        success: false,
+        message: "کاربری با این اطلاعات قبلاً در سامانه ثبت شده است.",
+        data: null,
+      };
+    }
+
     return {
       success: false,
       message: "خطایی در فرآیند ثبت‌نام رخ داده است. لطفاً مجدداً تلاش کنید.",

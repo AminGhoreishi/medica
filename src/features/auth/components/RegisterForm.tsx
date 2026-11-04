@@ -54,7 +54,7 @@ export const RegisterForm = ({ className }: RegisterFormProps) => {
       return;
     }
     const redirectPath =
-      data.role === "doctor" ? "/doctor-dashboard" : "/dashboard";
+      result.data?.role === "doctor" ? "/doctor-dashboard" : "/dashboard";
     const signInResult = await signIn("credentials", {
       email: data.phone,
       password: data.password,

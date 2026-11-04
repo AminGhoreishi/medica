@@ -24,27 +24,32 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const email = String(credentials.email).trim();
         const password = String(credentials.password);
 
-        await connectToDatabase();
+        try {
+          await connectToDatabase();
 
-        const user = await User.findOne({
-          $or: [{ email: email.toLowerCase() }, { phone: email }],
-        });
+          const user = await User.findOne({
+            $or: [{ email: email.toLowerCase() }, { phone: email }],
+          });
 
-        if (!user || !user.password) {
+          if (!user || !user.password) {
+            return null;
+          }
+
+          const isValid = await bcrypt.compare(password, user.password);
+          if (!isValid) {
+            return null;
+          }
+
+          return {
+            id: user._id.toString(),
+            name: user.name,
+            email: user.email,
+            role: user.role,
+          };
+        } catch (error) {
+          console.error("Authorization error:", error);
           return null;
         }
-
-        const isValid = await bcrypt.compare(password, user.password);
-        if (!isValid) {
-          return null;
-        }
-
-        return {
-          id: user._id.toString(),
-          name: user.name,
-          email: user.email,
-          role: user.role,
-        };
       },
     }),
     ...(googleClientId && googleClientSecret
