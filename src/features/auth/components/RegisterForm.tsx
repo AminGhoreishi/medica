@@ -2,16 +2,21 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
+import { signIn } from "next-auth/react";
 import { LuUserPlus } from "react-icons/lu";
 import { FcGoogle } from "react-icons/fc";
 import { RegisterRoleToggle } from "./RegisterRoleToggle";
 import { RegisterFormFields } from "./RegisterFormFields";
+import { registerAction } from "../actions/auth.actions";
 import type { RegisterFormData, RegisterFormProps, RegisterRole } from "@/types";
 
-export const RegisterForm = ({ className, onSubmitSuccess }: RegisterFormProps) => {
+export const RegisterForm = ({ className }: RegisterFormProps) => {
+  const router = useRouter();
   const [selectedRole, setSelectedRole] = useState<RegisterRole>("doctor");
   const [showPassword, setShowPassword] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
 
   const {
     register,
@@ -35,8 +40,24 @@ export const RegisterForm = ({ className, onSubmitSuccess }: RegisterFormProps) 
     setValue("role", role);
   };
 
-  const handleFormSubmit = (data: RegisterFormData) => {
-    onSubmitSuccess?.(data);
+  const handleFormSubmit = async (data: RegisterFormData) => {
+    setServerError(null);
+    const result = await registerAction(data);
+    if (!result.success) {
+      setServerError(result.message || "خطایی در ثبت‌نام رخ داد.");
+      return;
+    }
+    const redirectPath = data.role === "doctor" ? "/doctor-dashboard" : "/dashboard";
+    const signInResult = await signIn("credentials", {
+      email: data.phone,
+      password: data.password,
+      redirect: false,
+    });
+    if (signInResult?.ok) {
+      router.push(redirectPath);
+      return;
+    }
+    router.push("/login");
   };
 
   return (
@@ -57,6 +78,12 @@ export const RegisterForm = ({ className, onSubmitSuccess }: RegisterFormProps) 
       </div>
 
       <RegisterRoleToggle selectedRole={selectedRole} onRoleChange={handleRoleChange} />
+
+      {serverError && (
+        <div className="rounded-xl border border-red-200 bg-red-50 p-2.5 text-xs text-red-600 text-center font-medium">
+          {serverError}
+        </div>
+      )}
 
       <form onSubmit={handleSubmit(handleFormSubmit)} className="flex flex-col gap-4" noValidate>
         <RegisterFormFields
@@ -82,6 +109,7 @@ export const RegisterForm = ({ className, onSubmitSuccess }: RegisterFormProps) 
 
       <button
         type="button"
+        onClick={() => signIn("google")}
         className="w-full py-2.5 px-4 bg-white border border-slate-200 hover:bg-slate-50 active:bg-slate-100 rounded-xl text-slate-700 text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition-colors duration-150 cursor-pointer shadow-2xs"
       >
         <FcGoogle className="w-4 h-4 shrink-0" />

@@ -7,7 +7,7 @@ export interface IUser {
   name: string;
   lastName: string;
   phone: string;
-  email: string;
+  email?: string;
   password: string;
   role: UserRole;
   createdAt?: Date;
@@ -18,7 +18,13 @@ export interface User extends BaseEntity {
   name: string;
   lastName?: string;
   phone?: string;
-  email: string;
+  email?: string;
+  role: UserRole;
+}
+
+export interface RegisterActionResult {
+  userId: string;
+  phone: string;
   role: UserRole;
 }
 
@@ -52,7 +58,6 @@ export interface RegisterFormData {
 
 export interface RegisterFormProps {
   className?: string;
-  onSubmitSuccess?: (data: RegisterFormData) => void;
 }
 
 export interface RegisterRoleToggleProps {

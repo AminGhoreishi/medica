@@ -68,4 +68,3 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   },
   secret: process.env.AUTH_SECRET || "default_auth_secret_for_development",
 });
-
