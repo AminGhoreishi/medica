@@ -1,56 +1,65 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { LuUserSearch } from "react-icons/lu";
 import { DoctorsCard } from "./DoctorsCard";
+import { DoctorsCardSkeleton } from "./DoctorsCardSkeleton";
 import { DoctorsSortCombobox } from "./DoctorsSortCombobox";
-import {
-  MOCK_DOCTORS_LIST,
-  DOCTORS_SPECIALTIES,
-} from "../../constants/doctors.constants";
-import type { DoctorsListProps } from "@/types";
+import { DOCTORS_SPECIALTIES } from "../../constants/doctors.constants";
+import type {
+  DoctorsListProps,
+  DoctorListingItem,
+  DoctorsApiResponse,
+} from "@/types";
 
 export const DoctorsList = ({ className }: DoctorsListProps) => {
   const searchParams = useSearchParams();
   const specialtySlug = searchParams.get("specialty") ?? "";
-  const query = (searchParams.get("q") ?? "").trim().toLowerCase();
-  const sort = searchParams.get("sort") ?? "most-visited";
+
+  const [doctors, setDoctors] = useState<DoctorListingItem[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   const currentSpecialty = DOCTORS_SPECIALTIES.find(
     (item) => item.slug === specialtySlug
   );
 
-  const filteredDoctors = MOCK_DOCTORS_LIST.filter((doctor) => {
-    const matchesSpecialty =
-      !specialtySlug ||
-      specialtySlug === "all" ||
-      doctor.specialtySlug === specialtySlug;
+  useEffect(() => {
+    const controller = new AbortController();
 
-    const matchesQuery =
-      !query ||
-      doctor.name.toLowerCase().includes(query) ||
-      doctor.specialty.toLowerCase().includes(query) ||
-      doctor.location.toLowerCase().includes(query);
+    const fetchDoctors = async () => {
+      try {
+        setIsLoading(true);
+        setError(null);
 
-    return matchesSpecialty && matchesQuery;
-  });
+        const response = await fetch(`/api/doctors?${searchParams.toString()}`, {
+          signal: controller.signal,
+        });
 
-  const sortedDoctors = [...filteredDoctors].sort((a, b) => {
-    if (sort === "highest-rated") {
-      return parseFloat(b.rating) - parseFloat(a.rating);
-    }
-    if (sort === "most-reviews") {
-      return parseInt(b.reviewCount) - parseInt(a.reviewCount);
-    }
-    if (sort === "earliest") {
-      const aIsToday = a.firstAvailableDate.includes("امروز");
-      const bIsToday = b.firstAvailableDate.includes("امروز");
-      if (aIsToday && !bIsToday) return -1;
-      if (!aIsToday && bIsToday) return 1;
-      return 0;
-    }
-    return 0;
-  });
+        if (!response.ok) {
+          throw new Error("خطا در دریافت لیست پزشکان");
+        }
+
+        const json: DoctorsApiResponse = await response.json();
+        if (json.success) {
+          setDoctors(json.data);
+        }
+      } catch (err) {
+        if ((err as Error).name !== "AbortError") {
+          setError("خطایی در بارگذاری اطلاعات رخ داد.");
+        }
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchDoctors();
+
+    return () => {
+      controller.abort();
+    };
+  }, [searchParams]);
 
   return (
     <div className={`flex flex-col gap-5 w-full ${className ?? ""}`} dir="rtl">
@@ -62,14 +71,24 @@ export const DoctorsList = ({ className }: DoctorsListProps) => {
               : "لیست تمام پزشکان"}
           </h2>
           <span className="text-xs bg-blue-50 text-blue-600 font-bold px-2.5 py-0.5 rounded-full">
-            {sortedDoctors.length} پزشک
+            {isLoading ? "..." : `${doctors.length} پزشک`}
           </span>
         </div>
 
         <DoctorsSortCombobox />
       </div>
 
-      {sortedDoctors.length === 0 ? (
+      {isLoading ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+          {Array.from({ length: 6 }).map((_, index) => (
+            <DoctorsCardSkeleton key={index} />
+          ))}
+        </div>
+      ) : error ? (
+        <div className="bg-white rounded-3xl border border-red-100 p-12 text-center flex flex-col items-center justify-center gap-3">
+          <span className="text-red-500 font-bold text-base">{error}</span>
+        </div>
+      ) : doctors.length === 0 ? (
         <div className="bg-white rounded-3xl border border-slate-100 p-12 text-center flex flex-col items-center justify-center gap-3">
           <div className="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center">
             <LuUserSearch className="w-8 h-8" />
@@ -84,8 +103,11 @@ export const DoctorsList = ({ className }: DoctorsListProps) => {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-          {sortedDoctors.map((doctor) => (
-            <DoctorsCard key={doctor.id} doctor={doctor} />
+          {doctors.map((doctor) => (
+            <DoctorsCard
+              key={doctor._id ?? doctor.id ?? doctor.slug}
+              doctor={doctor}
+            />
           ))}
         </div>
       )}

@@ -16,7 +16,8 @@ export interface DoctorSpecialtyItem {
 }
 
 export interface DoctorListingItem {
-  id: string;
+  _id?: string;
+  id?: string;
   name: string;
   specialty: string;
   specialtySlug: string;
@@ -26,6 +27,34 @@ export interface DoctorListingItem {
   firstAvailableDate: string;
   imageUrl: string;
   slug: string;
+}
+
+export interface IDoctor {
+  name: string;
+  specialty: string;
+  specialtySlug: string;
+  rating: string;
+  ratingValue: number;
+  reviewCount: string;
+  reviewCountValue: number;
+  location: string;
+  firstAvailableDate: string;
+  imageUrl: string;
+  slug: string;
+  medicalCouncilCode?: string;
+  bioSummary?: string;
+  bioFull?: string;
+  isVerified?: boolean;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+export interface DoctorsFilterParams {
+  q?: string;
+  specialty?: string;
+  sort?: string;
+  page?: number;
+  limit?: number;
 }
 
 export interface DoctorsSearchBannerProps {
@@ -65,5 +94,15 @@ export interface DoctorSortOption {
 }
 
 export interface DoctorsSortComboboxProps {
+  className?: string;
+}
+
+export interface DoctorsApiResponse {
+  success: boolean;
+  data: DoctorListingItem[];
+  total: number;
+}
+
+export interface DoctorsCardSkeletonProps {
   className?: string;
 }
