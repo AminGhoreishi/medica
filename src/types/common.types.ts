@@ -55,3 +55,8 @@ export interface SocialLinkItem {
 }
 
 export type InputProps = ComponentProps<"input">;
+
+export interface PopoverContentProps extends ComponentProps<"div"> {
+  align?: "start" | "center" | "end";
+  sideOffset?: number;
+}
