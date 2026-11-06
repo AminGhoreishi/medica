@@ -27,4 +27,3 @@ export const DoctorsContainer = ({ className }: DoctorsContainerProps) => {
     </div>
   );
 };
-

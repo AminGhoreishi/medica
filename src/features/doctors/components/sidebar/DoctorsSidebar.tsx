@@ -10,4 +10,3 @@ export const DoctorsSidebar = ({ className }: DoctorsSidebarProps) => {
     </div>
   );
 };
-

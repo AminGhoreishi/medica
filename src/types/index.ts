@@ -6,3 +6,4 @@ export * from "./home.types";
 export * from "./doctor.types";
 export * from "./doctors.types";
 export * from "./doctor-dashboard.types";
+export * from "./pagination.types";

@@ -29,4 +29,3 @@ export const DoctorsCardSkeleton = ({ className }: DoctorsCardSkeletonProps) => 
     </div>
   );
 };
-

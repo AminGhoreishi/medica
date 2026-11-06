@@ -7,10 +7,7 @@ import { LuSearch, LuPlus } from "react-icons/lu";
 import type { FormEvent } from "react";
 import type { DoctorsSearchBannerProps } from "@/types";
 
-export const DoctorsSearchBanner = ({
-  className,
-  defaultQuery = "",
-}: DoctorsSearchBannerProps) => {
+export const DoctorsSearchBanner = ({ className, defaultQuery = "" }: DoctorsSearchBannerProps) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const initialQuery = searchParams.get("q") ?? defaultQuery;
@@ -19,6 +16,7 @@ export const DoctorsSearchBanner = ({
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const params = new URLSearchParams(searchParams.toString());
+    params.delete("page");
     const trimmed = query.trim();
     if (trimmed) {
       params.set("q", trimmed);
@@ -97,4 +95,3 @@ export const DoctorsSearchBanner = ({
     </section>
   );
 };
-

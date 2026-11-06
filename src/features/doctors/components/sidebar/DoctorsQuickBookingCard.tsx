@@ -2,9 +2,7 @@ import Link from "next/link";
 import { LuArrowLeft } from "react-icons/lu";
 import type { DoctorsQuickBookingCardProps } from "@/types";
 
-export const DoctorsQuickBookingCard = ({
-  className,
-}: DoctorsQuickBookingCardProps) => {
+export const DoctorsQuickBookingCard = ({ className }: DoctorsQuickBookingCardProps) => {
   return (
     <div
       className={`w-full bg-gradient-to-b from-[#eaf4fe] via-[#f0f7ff] to-[#e6f1fe] rounded-3xl border border-sky-100/80 p-6 flex flex-col items-center text-center gap-5 shadow-xs ${
@@ -51,14 +49,7 @@ export const DoctorsQuickBookingCard = ({
           <rect x="29" y="64" width="9" height="7" rx="2" fill="#e0f2fe" />
           <rect x="42" y="64" width="9" height="7" rx="2" fill="#e0f2fe" />
 
-          <circle
-            cx="76"
-            cy="68"
-            r="18"
-            fill="white"
-            stroke="#0284c7"
-            strokeWidth="3.5"
-          />
+          <circle cx="76" cy="68" r="18" fill="white" stroke="#0284c7" strokeWidth="3.5" />
           <path
             d="M76 58V68H83"
             stroke="#0284c7"
@@ -88,4 +79,3 @@ export const DoctorsQuickBookingCard = ({
     </div>
   );
 };
-

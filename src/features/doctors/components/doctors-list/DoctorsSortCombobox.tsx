@@ -7,20 +7,18 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui";
 import { DOCTORS_SORT_OPTIONS } from "../../constants/doctors.constants";
 import type { DoctorsSortComboboxProps } from "@/types";
 
-export const DoctorsSortCombobox = ({
-  className,
-}: DoctorsSortComboboxProps) => {
+export const DoctorsSortCombobox = ({ className }: DoctorsSortComboboxProps) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [open, setOpen] = useState(false);
 
   const currentSort = searchParams.get("sort") ?? "most-visited";
   const activeOption =
-    DOCTORS_SORT_OPTIONS.find((option) => option.value === currentSort) ??
-    DOCTORS_SORT_OPTIONS[0];
+    DOCTORS_SORT_OPTIONS.find((option) => option.value === currentSort) ?? DOCTORS_SORT_OPTIONS[0];
 
   const handleSelectOption = (value: string) => {
     const params = new URLSearchParams(searchParams.toString());
+    params.delete("page");
     if (value && value !== "most-visited") {
       params.set("sort", value);
     } else {
@@ -43,9 +41,7 @@ export const DoctorsSortCombobox = ({
         >
           <span className="text-slate-500 font-medium">مرتب‌سازی بر اساس:</span>
           <span className="w-px h-3.5 sm:h-4 bg-slate-200 shrink-0 mx-0.5" />
-          <span className="font-bold text-slate-800">
-            {activeOption?.label}
-          </span>
+          <span className="font-bold text-slate-800">{activeOption?.label}</span>
           <LuArrowLeftRight className="w-4 h-4 text-blue-600 shrink-0 mr-1" />
         </button>
       </PopoverTrigger>
@@ -80,4 +76,3 @@ export const DoctorsSortCombobox = ({
     </Popover>
   );
 };
-

@@ -1,8 +1,4 @@
-import type {
-  DoctorSpecialtyItem,
-  DoctorListingItem,
-  DoctorSortOption,
-} from "@/types";
+import type { DoctorSpecialtyItem, DoctorListingItem, DoctorSortOption } from "@/types";
 
 export const DOCTORS_SORT_OPTIONS: readonly DoctorSortOption[] = [
   { label: "پربازدیدترین", value: "most-visited" },
@@ -96,4 +92,3 @@ export const MOCK_DOCTORS_LIST: readonly DoctorListingItem[] = [
     slug: "mohammadreza-jafari",
   },
 ];
-

@@ -101,8 +101,21 @@ export interface DoctorsApiResponse {
   success: boolean;
   data: DoctorListingItem[];
   total: number;
+  page?: number;
+  totalPages?: number;
+  limit?: number;
+}
+
+export interface DoctorsPaginationProps {
+  currentPage: number;
+  totalPages: number;
+  className?: string;
 }
 
 export interface DoctorsCardSkeletonProps {
+  className?: string;
+}
+
+export interface DoctorsEmptyStateProps {
   className?: string;
 }

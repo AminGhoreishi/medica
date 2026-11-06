@@ -11,6 +11,11 @@ export const GET = async (request: Request) => {
     const query = (searchParams.get("q") ?? "").trim();
     const specialty = (searchParams.get("specialty") ?? "").trim();
     const sort = (searchParams.get("sort") ?? "most-visited").trim();
+    const pageParam = parseInt(searchParams.get("page") ?? "1", 10);
+    const limitParam = parseInt(searchParams.get("limit") ?? "6", 10);
+
+    const page = Number.isInteger(pageParam) && pageParam > 0 ? pageParam : 1;
+    const limit = Number.isInteger(limitParam) && limitParam > 0 ? limitParam : 6;
 
     const filter: Record<string, unknown> = {};
 
@@ -30,13 +35,19 @@ export const GET = async (request: Request) => {
       sort === "highest-rated"
         ? { ratingValue: -1, reviewCountValue: -1 }
         : sort === "most-reviews"
-        ? { reviewCountValue: -1, ratingValue: -1 }
-        : sort === "earliest"
-        ? { createdAt: -1 }
-        : { reviewCountValue: -1, ratingValue: -1 };
+          ? { reviewCountValue: -1, ratingValue: -1 }
+          : sort === "earliest"
+            ? { createdAt: -1 }
+            : { reviewCountValue: -1, ratingValue: -1 };
+
+    const total = await Doctor.countDocuments(filter);
+    const totalPages = Math.ceil(total / limit) || 1;
+    const skip = (page - 1) * limit;
 
     const doctors = await Doctor.find(filter)
       .sort(sortOptions)
+      .skip(skip)
+      .limit(limit)
       .select(
         "name specialty specialtySlug rating reviewCount location firstAvailableDate imageUrl slug"
       )
@@ -45,13 +56,16 @@ export const GET = async (request: Request) => {
     const response: DoctorsApiResponse = {
       success: true,
       data: doctors,
-      total: doctors.length,
+      total,
+      page,
+      totalPages,
+      limit,
     };
 
     return NextResponse.json(response);
   } catch {
     return NextResponse.json(
-      { success: false, data: [], total: 0 },
+      { success: false, data: [], total: 0, page: 1, totalPages: 1, limit: 6 },
       { status: 500 }
     );
   }

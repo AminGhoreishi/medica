@@ -1,8 +1,6 @@
 import type { BaseComponentProps } from "@/types";
 
-export const DoctorsSearchBannerSkeleton = ({
-  className,
-}: BaseComponentProps) => {
+export const DoctorsSearchBannerSkeleton = ({ className }: BaseComponentProps) => {
   return (
     <div
       aria-hidden="true"
@@ -36,4 +34,3 @@ export const DoctorsSearchBannerSkeleton = ({
     </div>
   );
 };
-

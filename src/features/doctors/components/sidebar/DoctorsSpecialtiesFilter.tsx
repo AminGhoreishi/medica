@@ -11,10 +11,7 @@ import {
   LuEllipsis,
 } from "react-icons/lu";
 import { DOCTORS_SPECIALTIES } from "../../constants/doctors.constants";
-import type {
-  DoctorsSpecialtiesFilterProps,
-  DoctorSpecialtyType,
-} from "@/types";
+import type { DoctorsSpecialtiesFilterProps, DoctorSpecialtyType } from "@/types";
 
 const DermatologyIcon = ({ className }: { className?: string }) => (
   <svg
@@ -35,13 +32,7 @@ const DermatologyIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-const SpecialtyIcon = ({
-  type,
-  className,
-}: {
-  type: DoctorSpecialtyType;
-  className?: string;
-}) => {
+const SpecialtyIcon = ({ type, className }: { type: DoctorSpecialtyType; className?: string }) => {
   if (type === "all") return <LuCalendarDays className={className} />;
   if (type === "psychology") return <LuBrain className={className} />;
   if (type === "neurology") return <LuBrainCircuit className={className} />;
@@ -52,15 +43,14 @@ const SpecialtyIcon = ({
   return <LuEllipsis className={className} />;
 };
 
-export const DoctorsSpecialtiesFilter = ({
-  className,
-}: DoctorsSpecialtiesFilterProps) => {
+export const DoctorsSpecialtiesFilter = ({ className }: DoctorsSpecialtiesFilterProps) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const activeSpecialty = searchParams.get("specialty") ?? "";
 
   const handleSelectSpecialty = (slug: string) => {
     const params = new URLSearchParams(searchParams.toString());
+    params.delete("page");
     if (slug && slug !== "more") {
       params.set("specialty", slug);
     } else {
@@ -78,8 +68,7 @@ export const DoctorsSpecialtiesFilter = ({
     >
       {DOCTORS_SPECIALTIES.map((specialty) => {
         const isActive =
-          activeSpecialty === specialty.slug ||
-          (specialty.slug === "" && !activeSpecialty);
+          activeSpecialty === specialty.slug || (specialty.slug === "" && !activeSpecialty);
 
         return (
           <button
@@ -95,9 +84,7 @@ export const DoctorsSpecialtiesFilter = ({
             <span>{specialty.name}</span>
             <SpecialtyIcon
               type={specialty.iconType}
-              className={`w-5 h-5 shrink-0 ${
-                isActive ? "text-white" : "text-blue-500"
-              }`}
+              className={`w-5 h-5 shrink-0 ${isActive ? "text-white" : "text-blue-500"}`}
             />
           </button>
         );
@@ -105,4 +92,3 @@ export const DoctorsSpecialtiesFilter = ({
     </div>
   );
 };
-
