@@ -15,6 +15,12 @@ export const DEFAULT_DOCTOR_DASHBOARD_NAV_ITEMS: readonly DoctorDashboardNavItem
     iconName: "appointments",
   },
   {
+    id: "schedule",
+    label: "برنامه کاری و زمان‌بندی",
+    href: "/doctor-dashboard/schedule",
+    iconName: "schedule",
+  },
+  {
     id: "financial",
     label: "گزارش مالی",
     href: "/doctor-dashboard/financial",

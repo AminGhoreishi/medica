@@ -86,8 +86,6 @@ const DoctorSchema = new Schema<IDoctor>(
 DoctorSchema.index({ name: "text", specialty: "text", location: "text" });
 
 export const DoctorModel: Model<IDoctor> =
-  (mongoose.models.Doctor as Model<IDoctor>) ||
-  mongoose.model<IDoctor>("Doctor", DoctorSchema);
+  (mongoose.models.Doctor as Model<IDoctor>) || mongoose.model<IDoctor>("Doctor", DoctorSchema);
 
 export const Doctor = DoctorModel;
-

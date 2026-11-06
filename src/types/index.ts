@@ -7,3 +7,5 @@ export * from "./doctor.types";
 export * from "./doctors.types";
 export * from "./doctor-dashboard.types";
 export * from "./pagination.types";
+export * from "./appointment.types";
+export * from "./doctor-schedule.types";

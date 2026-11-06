@@ -13,7 +13,7 @@ export const DoctorsContainer = ({ className }: DoctorsContainerProps) => {
       }`}
       dir="rtl"
     >
-      <aside className="lg:col-span-4 xl:col-span-3 w-full sticky top-24">
+      <aside className="lg:col-span-4 xl:col-span-3 w-full lg:sticky lg:top-24">
         <Suspense fallback={null}>
           <DoctorsSidebar />
         </Suspense>

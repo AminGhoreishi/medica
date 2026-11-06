@@ -5,7 +5,7 @@ import type { DoctorsQuickBookingCardProps } from "@/types";
 export const DoctorsQuickBookingCard = ({ className }: DoctorsQuickBookingCardProps) => {
   return (
     <div
-      className={`w-full bg-gradient-to-b from-[#eaf4fe] via-[#f0f7ff] to-[#e6f1fe] rounded-3xl border border-sky-100/80 p-6 flex flex-col items-center text-center gap-5 shadow-xs ${
+      className={`w-full max-sm:hidden bg-gradient-to-b from-[#eaf4fe] via-[#f0f7ff] to-[#e6f1fe] rounded-3xl border border-sky-100/80 p-6 flex flex-col items-center text-center gap-5 shadow-xs ${
         className ?? ""
       }`}
       dir="rtl"

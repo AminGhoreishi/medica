@@ -18,4 +18,3 @@ export type PaginationPreviousProps = PaginationLinkProps;
 export type PaginationNextProps = PaginationLinkProps;
 
 export type PaginationEllipsisProps = ComponentProps<"span">;
-

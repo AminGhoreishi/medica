@@ -1,7 +1,7 @@
 import type { BaseComponentProps, WithChildrenProps } from "./common.types";
 
 export type DoctorDashboardNavIconType =
-  "appointments" | "financial" | "profile" | "support" | "logout";
+  "appointments" | "schedule" | "financial" | "profile" | "support" | "logout";
 
 export interface DoctorDashboardNavItem {
   id: string;

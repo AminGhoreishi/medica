@@ -3,6 +3,7 @@
 import Link from "next/link";
 import {
   LuCalendarDays,
+  LuClock,
   LuChartColumnIncreasing,
   LuSettings,
   LuHeadphones,
@@ -13,6 +14,10 @@ import type { DoctorDashboardNavIconType, DoctorDashboardSidebarItemProps } from
 const renderNavIcon = (name: DoctorDashboardNavIconType, className: string) => {
   if (name === "appointments") {
     return <LuCalendarDays className={className} />;
+  }
+
+  if (name === "schedule") {
+    return <LuClock className={className} />;
   }
 
   if (name === "financial") {

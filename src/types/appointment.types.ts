@@ -1,0 +1,32 @@
+import type { Types } from "mongoose";
+
+export type AppointmentStatus =
+  "pending" | "confirmed" | "cancelled" | "cancel-request" | "completed" | "no-show";
+
+export type AppointmentPaymentStatus = "unpaid" | "paid" | "refunded" | "pay_at_clinic";
+
+export type AppointmentCancelledBy = "patient" | "doctor" | "system";
+
+export interface IAppointment {
+  _id?: Types.ObjectId;
+  doctorId: Types.ObjectId;
+  userId?: Types.ObjectId;
+  patientName: string;
+  patientPhone: string;
+  nationalCode?: string;
+  serviceType: string;
+  appointmentDate: Date;
+  jalaliDate: string;
+  timeSlot: string;
+  status: AppointmentStatus;
+  trackingCode: string;
+  fee: number;
+  paymentStatus: AppointmentPaymentStatus;
+  paymentRefId?: string;
+  notes?: string;
+  cancellationReason?: string;
+  cancelledBy?: AppointmentCancelledBy;
+  cancelledAt?: Date;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
