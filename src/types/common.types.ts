@@ -38,6 +38,12 @@ export interface AuthButtonProps {
   user?: SessionUser | null;
 }
 
+export interface AuthUserMenuProps {
+  user: SessionUser;
+  className?: string;
+  onClick?: () => void;
+}
+
 export interface MobileNavProps {
   items: readonly NavigationItem[];
   user?: SessionUser | null;

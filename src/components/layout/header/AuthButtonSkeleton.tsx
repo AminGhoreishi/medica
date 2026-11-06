@@ -10,4 +10,3 @@ export const AuthButtonSkeleton = ({ className }: BaseComponentProps) => {
     />
   );
 };
-
