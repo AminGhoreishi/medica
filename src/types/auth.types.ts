@@ -74,6 +74,28 @@ export interface RegisterFormFieldsProps {
   className?: string;
 }
 
+export interface LoginFormData {
+  identifier: string;
+  password: string;
+}
+
+export interface LoginFormProps {
+  className?: string;
+}
+
+export interface LoginFormFieldsProps {
+  register: UseFormRegister<LoginFormData>;
+  errors: FieldErrors<LoginFormData>;
+  showPassword: boolean;
+  onTogglePassword: () => void;
+  className?: string;
+}
+
+export interface GoogleAuthButtonProps {
+  label?: string;
+  className?: string;
+}
+
 export interface RateLimitOptions {
   limit: number;
   windowMs: number;

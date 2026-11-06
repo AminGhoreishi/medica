@@ -2,8 +2,8 @@ import { RegisterForm } from "@/features/auth";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "ثبت نام | مدیکتو",
-  description: "ثبت نام در سامانه نوبت‌دهی مدیکتو",
+  title: "ثبت‌نام | پزشک‌یاب",
+  description: "ثبت‌نام در سامانه نوبت‌دهی پزشک‌یاب",
 };
 
 export default function RegisterPage() {

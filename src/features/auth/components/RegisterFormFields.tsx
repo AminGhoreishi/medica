@@ -59,9 +59,7 @@ export const RegisterFormFields = ({
           />
         </div>
         {errors.phone?.message && (
-          <span className="text-[11px] text-red-500 mt-1 pe-1 block">
-            {errors.phone.message}
-          </span>
+          <span className="text-[11px] text-red-500 mt-1 pe-1 block">{errors.phone.message}</span>
         )}
       </div>
 
@@ -76,9 +74,7 @@ export const RegisterFormFields = ({
           />
         </div>
         {errors.email?.message && (
-          <span className="text-[11px] text-red-500 mt-1 pe-1 block">
-            {errors.email.message}
-          </span>
+          <span className="text-[11px] text-red-500 mt-1 pe-1 block">{errors.email.message}</span>
         )}
       </div>
 

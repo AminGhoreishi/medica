@@ -68,8 +68,7 @@ export const registerAction = async (
     if (existingAccount) {
       return {
         success: false,
-        message:
-          "حساب کاربری با این اطلاعات از قبل وجود دارد. لطفاً وارد حساب خود شوید.",
+        message: "حساب کاربری با این اطلاعات از قبل وجود دارد. لطفاً وارد حساب خود شوید.",
         data: null,
       };
     }
@@ -100,16 +99,12 @@ export const registerAction = async (
     console.error("Registration error:", error);
 
     const isDuplicateKeyError =
-      typeof error === "object" &&
-      error !== null &&
-      "code" in error &&
-      error.code === 11000;
+      typeof error === "object" && error !== null && "code" in error && error.code === 11000;
 
     if (isDuplicateKeyError) {
       return {
         success: false,
-        message:
-          "حساب کاربری با این اطلاعات از قبل وجود دارد. لطفاً وارد حساب خود شوید.",
+        message: "حساب کاربری با این اطلاعات از قبل وجود دارد. لطفاً وارد حساب خود شوید.",
         data: null,
       };
     }
