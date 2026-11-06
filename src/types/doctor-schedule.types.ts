@@ -1,3 +1,4 @@
+import type { Types } from "mongoose";
 import type { BaseComponentProps } from "./common.types";
 
 export type DayOfWeekId =
@@ -31,6 +32,17 @@ export interface DoctorWeeklyScheduleData {
   generalSettings: DoctorScheduleGeneralSettings;
   days: DoctorDayScheduleItem[];
   vacations: DoctorVacationDayItem[];
+}
+
+export interface IDoctorSchedule {
+  _id?: Types.ObjectId;
+  doctorId: Types.ObjectId;
+  generalSettings: DoctorScheduleGeneralSettings;
+  days: DoctorDayScheduleItem[];
+  vacations: DoctorVacationDayItem[];
+  isBookingActive: boolean;
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 export interface DoctorDashboardScheduleHeaderProps extends BaseComponentProps {

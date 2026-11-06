@@ -1,7 +1,6 @@
 import type {
   DoctorDashboardNavItem,
   DoctorDashboardSupportInfo,
-  DoctorDashboardUser,
   DoctorDashboardHeaderNavItem,
   DoctorDashboardProfileBannerData,
   DoctorDashboardFinancialStatItem,
@@ -52,13 +51,6 @@ export const DEFAULT_DOCTOR_DASHBOARD_SUPPORT_INFO: DoctorDashboardSupportInfo =
   workingHoursText: "پاسخگویی از ۸ صبح تا ۱۰ شب",
   buttonText: "تماس پشتیبانی",
   phoneNumber: "02191000000",
-};
-
-export const DEFAULT_DOCTOR_DASHBOARD_USER: DoctorDashboardUser = {
-  name: "دکتر امیرحسین فروزان",
-  title: "متخصص قلب و عروق",
-  avatarUrl: "/images/doctor-rezaei.jpg",
-  unreadNotificationsCount: 2,
 };
 
 export const DEFAULT_DOCTOR_DASHBOARD_HEADER_NAV_ITEMS: readonly DoctorDashboardHeaderNavItem[] = [

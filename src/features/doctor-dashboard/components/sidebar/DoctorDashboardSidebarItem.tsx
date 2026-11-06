@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { signOut } from "next-auth/react";
 import {
   LuCalendarDays,
   LuClock,
@@ -61,6 +62,25 @@ export const DoctorDashboardSidebarItem = ({
   }
 
   if (item.isDanger) {
+    if (item.iconName === "logout") {
+      return (
+        <button
+          type="button"
+          onClick={() => {
+            onClick?.();
+            signOut({ callbackUrl: "/login" });
+          }}
+          className={`${baseClasses} text-slate-700 hover:text-red-600 hover:bg-red-50 font-medium w-full text-right cursor-pointer`}
+        >
+          {renderNavIcon(
+            item.iconName,
+            "w-5 h-5 text-slate-500 group-hover:text-red-500 shrink-0 transition-colors"
+          )}
+          <span className="truncate">{item.label}</span>
+        </button>
+      );
+    }
+
     return (
       <Link
         href={item.href}

@@ -49,6 +49,13 @@ export interface DoctorDashboardHeaderNavItem {
   isActive?: boolean;
 }
 
+export interface DoctorDashboardSessionUserParam {
+  id?: string;
+  name?: string | null;
+  email?: string | null;
+  image?: string | null;
+}
+
 export interface DoctorDashboardUser {
   name: string;
   title?: string;
@@ -56,13 +63,7 @@ export interface DoctorDashboardUser {
   unreadNotificationsCount?: number;
 }
 
-export interface DoctorDashboardHeaderProps extends BaseComponentProps {
-  user?: DoctorDashboardUser;
-  navItems?: readonly DoctorDashboardHeaderNavItem[];
-}
-
 export interface DoctorDashboardHeaderContainerProps extends BaseComponentProps {
-  user?: DoctorDashboardUser;
   navItems?: readonly DoctorDashboardHeaderNavItem[];
 }
 
@@ -70,9 +71,7 @@ export interface DoctorDashboardHeaderNavProps extends BaseComponentProps {
   items: readonly DoctorDashboardHeaderNavItem[];
 }
 
-export interface DoctorDashboardHeaderActionsProps extends BaseComponentProps {
-  user: DoctorDashboardUser;
-}
+export type DoctorDashboardHeaderActionsProps = BaseComponentProps;
 
 export interface DoctorDashboardProfileMenuProps extends BaseComponentProps {
   user: DoctorDashboardUser;

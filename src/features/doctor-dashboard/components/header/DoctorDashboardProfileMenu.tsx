@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { signOut } from "next-auth/react";
 import { LuChevronDown, LuUser, LuSettings, LuLogOut } from "react-icons/lu";
 import type { DoctorDashboardProfileMenuProps } from "@/types";
 
@@ -83,14 +84,17 @@ export const DoctorDashboardProfileMenu = ({
 
           <div className="my-1 border-t border-slate-100" />
 
-          <Link
-            href="/login"
-            onClick={() => setIsOpen(false)}
-            className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-red-600 hover:bg-red-50 transition-colors"
+          <button
+            type="button"
+            onClick={() => {
+              setIsOpen(false);
+              signOut({ callbackUrl: "/login" });
+            }}
+            className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-red-600 hover:bg-red-50 transition-colors w-full text-right cursor-pointer"
           >
             <LuLogOut className="w-4 h-4 text-red-500" />
             <span>خروج از حساب</span>
-          </Link>
+          </button>
         </div>
       )}
     </div>

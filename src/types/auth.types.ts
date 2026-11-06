@@ -1,7 +1,21 @@
+import type { DefaultSession } from "next-auth";
 import type { BaseEntity } from "./common.types";
 import type { UseFormRegister, FieldErrors } from "react-hook-form";
 
 export type UserRole = "user" | "doctor" | "admin";
+
+declare module "next-auth" {
+  interface Session {
+    user: {
+      id?: string;
+      role?: UserRole;
+    } & DefaultSession["user"];
+  }
+
+  interface User {
+    role?: UserRole;
+  }
+}
 
 export interface IUser {
   name: string;

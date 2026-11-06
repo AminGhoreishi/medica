@@ -5,14 +5,10 @@ import { LuMenu } from "react-icons/lu";
 import { DoctorDashboardHeaderNav } from "./DoctorDashboardHeaderNav";
 import { DoctorDashboardHeaderActions } from "./DoctorDashboardHeaderActions";
 import { DoctorDashboardMobileNav } from "./DoctorDashboardMobileNav";
-import {
-  DEFAULT_DOCTOR_DASHBOARD_USER,
-  DEFAULT_DOCTOR_DASHBOARD_HEADER_NAV_ITEMS,
-} from "../../constants";
+import { DEFAULT_DOCTOR_DASHBOARD_HEADER_NAV_ITEMS } from "../../constants";
 import type { DoctorDashboardHeaderContainerProps } from "@/types";
 
 export const DoctorDashboardHeaderContainer = ({
-  user = DEFAULT_DOCTOR_DASHBOARD_USER,
   navItems = DEFAULT_DOCTOR_DASHBOARD_HEADER_NAV_ITEMS,
   className,
 }: DoctorDashboardHeaderContainerProps) => {
@@ -30,7 +26,7 @@ export const DoctorDashboardHeaderContainer = ({
           <button
             type="button"
             onClick={() => setIsMobileNavOpen(true)}
-            className="flex md:hidden items-center justify-center w-9 h-9 rounded-xl text-slate-700 hover:text-blue-600 hover:bg-slate-100 transition-colors focus:outline-hidden"
+            className="flex md:hidden items-center justify-center w-9 h-9 rounded-xl text-slate-700 hover:text-blue-600 hover:bg-slate-100 transition-colors focus:outline-hidden cursor-pointer"
             aria-label="باز کردن منو"
           >
             <LuMenu className="w-5 h-5" />
@@ -39,7 +35,7 @@ export const DoctorDashboardHeaderContainer = ({
           <DoctorDashboardHeaderNav items={navItems} className="hidden md:flex" />
         </div>
 
-        <DoctorDashboardHeaderActions user={user} />
+        <DoctorDashboardHeaderActions />
       </header>
 
       <DoctorDashboardMobileNav
