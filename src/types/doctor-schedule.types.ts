@@ -29,6 +29,7 @@ export interface DoctorVacationDayItem {
 }
 
 export interface DoctorWeeklyScheduleData {
+  isBookingActive: boolean;
   generalSettings: DoctorScheduleGeneralSettings;
   days: DoctorDayScheduleItem[];
   vacations: DoctorVacationDayItem[];
@@ -46,6 +47,8 @@ export interface IDoctorSchedule {
 }
 
 export interface DoctorDashboardScheduleHeaderProps extends BaseComponentProps {
+  isBookingActive: boolean;
+  onToggleBookingActive: (active: boolean) => void;
   isSaving: boolean;
   isSaved: boolean;
   onSave: () => void;
@@ -54,6 +57,7 @@ export interface DoctorDashboardScheduleHeaderProps extends BaseComponentProps {
 export interface DoctorDashboardScheduleGeneralSettingsProps extends BaseComponentProps {
   settings: DoctorScheduleGeneralSettings;
   onChangeDuration: (duration: number) => void;
+  onChangeGap: (gap: number) => void;
   onChangeMaxPatients: (maxPatients: number) => void;
 }
 
@@ -66,6 +70,8 @@ export interface DoctorDashboardScheduleDayRowProps extends BaseComponentProps {
     field: "startTime" | "endTime",
     value: string
   ) => void;
+  onAddShift: (dayId: DayOfWeekId) => void;
+  onRemoveShift: (dayId: DayOfWeekId, index: number) => void;
 }
 
 export interface DoctorDashboardWeeklyScheduleListProps extends BaseComponentProps {
@@ -77,6 +83,8 @@ export interface DoctorDashboardWeeklyScheduleListProps extends BaseComponentPro
     field: "startTime" | "endTime",
     value: string
   ) => void;
+  onAddShift: (dayId: DayOfWeekId) => void;
+  onRemoveShift: (dayId: DayOfWeekId, index: number) => void;
 }
 
 export interface DoctorDashboardScheduleVacationsProps extends BaseComponentProps {

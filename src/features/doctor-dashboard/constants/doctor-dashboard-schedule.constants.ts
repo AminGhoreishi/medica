@@ -6,8 +6,8 @@ export const DEFAULT_WEEKLY_SCHEDULE_DAYS: readonly DoctorDayScheduleItem[] = [
     dayName: "شنبه",
     isActive: true,
     shifts: [
-      { startTime: "۰۹:۰۰", endTime: "۱۴:۰۰" },
-      { startTime: "۱۶:۰۰", endTime: "۲۰:۰۰" },
+      { startTime: "09:00", endTime: "14:00" },
+      { startTime: "16:00", endTime: "20:00" },
     ],
   },
   {
@@ -15,8 +15,8 @@ export const DEFAULT_WEEKLY_SCHEDULE_DAYS: readonly DoctorDayScheduleItem[] = [
     dayName: "یکشنبه",
     isActive: true,
     shifts: [
-      { startTime: "۰۹:۰۰", endTime: "۱۴:۰۰" },
-      { startTime: "۱۶:۰۰", endTime: "۲۰:۰۰" },
+      { startTime: "09:00", endTime: "14:00" },
+      { startTime: "16:00", endTime: "20:00" },
     ],
   },
   {
@@ -24,8 +24,8 @@ export const DEFAULT_WEEKLY_SCHEDULE_DAYS: readonly DoctorDayScheduleItem[] = [
     dayName: "دوشنبه",
     isActive: true,
     shifts: [
-      { startTime: "۰۹:۰۰", endTime: "۱۴:۰۰" },
-      { startTime: "۱۶:۰۰", endTime: "۲۰:۰۰" },
+      { startTime: "09:00", endTime: "14:00" },
+      { startTime: "16:00", endTime: "20:00" },
     ],
   },
   {
@@ -33,21 +33,21 @@ export const DEFAULT_WEEKLY_SCHEDULE_DAYS: readonly DoctorDayScheduleItem[] = [
     dayName: "سه‌شنبه",
     isActive: true,
     shifts: [
-      { startTime: "۰۹:۰۰", endTime: "۱۴:۰۰" },
-      { startTime: "۱۶:۰۰", endTime: "۲۰:۰۰" },
+      { startTime: "09:00", endTime: "14:00" },
+      { startTime: "16:00", endTime: "20:00" },
     ],
   },
   {
     id: "wednesday",
     dayName: "چهارشنبه",
     isActive: true,
-    shifts: [{ startTime: "۰۹:۰۰", endTime: "۱۴:۰۰" }],
+    shifts: [{ startTime: "09:00", endTime: "14:00" }],
   },
   {
     id: "thursday",
     dayName: "پنج‌شنبه",
     isActive: false,
-    shifts: [{ startTime: "۰۹:۰۰", endTime: "۱۳:۰۰" }],
+    shifts: [{ startTime: "09:00", endTime: "13:00" }],
   },
   {
     id: "friday",
@@ -58,15 +58,16 @@ export const DEFAULT_WEEKLY_SCHEDULE_DAYS: readonly DoctorDayScheduleItem[] = [
 ];
 
 export const DEFAULT_SCHEDULE_DATA: DoctorWeeklyScheduleData = {
+  isBookingActive: true,
   generalSettings: {
-    visitDurationMinutes: 30,
-    gapMinutes: 0,
+    visitDurationMinutes: 20,
+    gapMinutes: 5,
     maxPatientsPerSlot: 1,
   },
   days: [...DEFAULT_WEEKLY_SCHEDULE_DAYS],
   vacations: [
-    { id: "vac-1", date: "۱۴۰۴/۰۹/۱۰", reason: "شرکت در سمینار پزشکی" },
-    { id: "vac-2", date: "۱۴۰۴/۰۹/۲۵", reason: "تعطیلی سالانه مطب" },
+    { id: "vac-1", date: "1404/09/10", reason: "شرکت در سمینار پزشکی" },
+    { id: "vac-2", date: "1404/09/25", reason: "تعطیلی سالانه مطب" },
   ],
 };
 
@@ -79,6 +80,16 @@ export const VISIT_DURATION_OPTIONS: readonly {
   { label: "۳۰ دقیقه", value: 30 },
   { label: "۴۵ دقیقه", value: 45 },
   { label: "۶۰ دقیقه", value: 60 },
+];
+
+export const GAP_MINUTES_OPTIONS: readonly {
+  label: string;
+  value: number;
+}[] = [
+  { label: "بدون وقفه", value: 0 },
+  { label: "۵ دقیقه", value: 5 },
+  { label: "۱۰ دقیقه", value: 10 },
+  { label: "۱۵ دقیقه", value: 15 },
 ];
 
 export const MAX_PATIENTS_OPTIONS: readonly {

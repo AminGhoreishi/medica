@@ -8,6 +8,8 @@ export const DoctorDashboardWeeklyScheduleList = ({
   days,
   onToggleActive,
   onUpdateShift,
+  onAddShift,
+  onRemoveShift,
   className,
 }: DoctorDashboardWeeklyScheduleListProps) => {
   return (
@@ -28,6 +30,8 @@ export const DoctorDashboardWeeklyScheduleList = ({
             day={day}
             onToggleActive={onToggleActive}
             onUpdateShift={onUpdateShift}
+            onAddShift={onAddShift}
+            onRemoveShift={onRemoveShift}
           />
         ))}
       </div>
