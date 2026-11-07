@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { connectToDatabase } from "@/lib/db";
 import { Doctor } from "@/models/Doctor";
@@ -105,6 +106,12 @@ export const saveDoctorScheduleAction = async (
       },
       { upsert: true, new: true }
     );
+
+    if (doctor.slug) {
+      revalidatePath(`/doctor/${doctor.slug}`);
+    }
+    revalidatePath("/doctor-dashboard/schedule");
+    revalidatePath("/doctors");
 
     return {
       success: true,

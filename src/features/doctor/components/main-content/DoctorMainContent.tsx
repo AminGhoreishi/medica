@@ -10,7 +10,9 @@ import type { DoctorMainContentProps } from "@/types";
 export const DoctorMainContent = ({
   className,
   doctor = DEFAULT_DOCTOR_DETAIL,
+  schedule,
 }: DoctorMainContentProps) => {
+  void schedule;
   return (
     <section className={`flex flex-col gap-6 ${className ?? ""}`}>
       <DoctorBreadcrumb items={doctor.breadcrumbItems} />

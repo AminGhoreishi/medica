@@ -1,3 +1,5 @@
+import type { IDoctorSchedule } from "./doctor-schedule.types";
+
 export type DoctorHighlightIconType = "clock" | "specialist" | "satisfaction" | "appointments";
 
 export type DoctorServiceIconType = "psychology" | "child" | "internal";
@@ -304,8 +306,14 @@ export interface DoctorGalleryProps {
   className?: string;
 }
 
+export interface DoctorDetailResult {
+  doctor: DoctorDetailData;
+  schedule: IDoctorSchedule | null;
+}
+
 export interface DoctorMainContentProps {
   slug?: string;
   className?: string;
   doctor?: DoctorDetailData;
+  schedule?: IDoctorSchedule | null;
 }
