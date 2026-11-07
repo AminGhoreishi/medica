@@ -7,28 +7,41 @@ import { DoctorBookingDaysGrid } from "./DoctorBookingDaysGrid";
 import { DoctorBookingLegend } from "./DoctorBookingLegend";
 import { DoctorBookingTimeSlots } from "./DoctorBookingTimeSlots";
 import { DoctorBookingConfirmButton } from "./DoctorBookingConfirmButton";
-import { DEFAULT_BOOKING_SLOTS_MAP } from "../../../constants";
-import { generateJalaaliMonthDays, getJalaaliMonthTitle } from "@/utils";
+import {
+  generateJalaaliMonthDays,
+  generateSlotsFromSchedule,
+  getCurrentJalaaliDate,
+  getJalaaliMonthTitle,
+} from "@/utils";
 import type { DoctorBookingContainerProps } from "@/types";
 
 export const DoctorBookingContainer = ({
-  initialDate = "1404-08-15",
-  slotsMap = DEFAULT_BOOKING_SLOTS_MAP,
   onConfirmBooking,
+  schedule,
   className,
 }: DoctorBookingContainerProps) => {
-  const [currentYear, setCurrentYear] = useState<number>(1404);
-  const [currentMonth, setCurrentMonth] = useState<number>(8);
-  const [selectedDate, setSelectedDate] = useState<string>(initialDate);
-  const [selectedSlotId, setSelectedSlotId] = useState<string>("slot-5");
+  const today = useMemo(() => getCurrentJalaaliDate(), []);
+  const [currentYear, setCurrentYear] = useState<number>(today.year);
+  const [currentMonth, setCurrentMonth] = useState<number>(today.month);
+  const [selectedDate, setSelectedDate] = useState<string>(today.dateStr);
+  const [selectedSlotId, setSelectedSlotId] = useState<string>(() => {
+    if (schedule) {
+      return generateSlotsFromSchedule(today.dateStr, schedule)[0]?.id ?? "";
+    }
+    return "";
+  });
 
   const monthDays = useMemo(
-    () => generateJalaaliMonthDays(currentYear, currentMonth),
-    [currentYear, currentMonth]
+    () => generateJalaaliMonthDays(currentYear, currentMonth, schedule),
+    [currentYear, currentMonth, schedule]
   );
 
   const activeMonthTitle = getJalaaliMonthTitle(currentYear, currentMonth);
-  const currentDaySlots = slotsMap[selectedDate] ?? DEFAULT_BOOKING_SLOTS_MAP["1404-08-15"] ?? [];
+
+  const currentDaySlots = useMemo(
+    () => generateSlotsFromSchedule(selectedDate, schedule),
+    [schedule, selectedDate]
+  );
 
   const selectedDayItem = monthDays.find((day) => day.date === selectedDate);
   const selectedDateTitle = selectedDayItem
@@ -37,7 +50,7 @@ export const DoctorBookingContainer = ({
 
   const handleSelectDay = (date: string) => {
     setSelectedDate(date);
-    const daySlots = slotsMap[date] ?? DEFAULT_BOOKING_SLOTS_MAP["1404-08-15"] ?? [];
+    const daySlots = generateSlotsFromSchedule(date, schedule);
     setSelectedSlotId(daySlots[0]?.id ?? "");
   };
 
@@ -45,7 +58,14 @@ export const DoctorBookingContainer = ({
     setSelectedSlotId(slotId);
   };
 
+  const canGoPrevious =
+    currentYear > today.year ||
+    (currentYear === today.year && currentMonth > today.month);
+
   const handlePreviousMonth = () => {
+    if (!canGoPrevious) {
+      return;
+    }
     if (currentMonth === 1) {
       setCurrentYear((prev) => prev - 1);
       setCurrentMonth(12);
@@ -70,6 +90,11 @@ export const DoctorBookingContainer = ({
     onConfirmBooking?.(selectedDate, selectedSlotId);
   };
 
+  const isBookingDisabled =
+    Boolean(schedule && !schedule.isBookingActive) ||
+    !selectedSlotId ||
+    currentDaySlots.length === 0;
+
   return (
     <section
       id="booking"
@@ -79,11 +104,17 @@ export const DoctorBookingContainer = ({
     >
       <DoctorBookingHeader />
 
+      {schedule && !schedule.isBookingActive && (
+        <div className="rounded-2xl bg-amber-50 p-4 border border-amber-200 text-xs sm:text-sm text-amber-800 text-center font-medium">
+          در حال حاضر نوبت‌دهی آنلاین برای این پزشک غیرفعال است.
+        </div>
+      )}
+
       <DoctorBookingMonthNav
         monthTitle={activeMonthTitle}
         onPreviousMonth={handlePreviousMonth}
         onNextMonth={handleNextMonth}
-        canGoPrevious={true}
+        canGoPrevious={canGoPrevious}
         canGoNext={true}
       />
 
@@ -103,7 +134,7 @@ export const DoctorBookingContainer = ({
       />
 
       <DoctorBookingConfirmButton
-        isDisabled={!selectedSlotId || currentDaySlots.length === 0}
+        isDisabled={isBookingDisabled}
         onConfirm={handleConfirm}
       />
     </section>

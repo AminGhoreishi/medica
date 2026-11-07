@@ -101,7 +101,7 @@ export const getDoctorWithSchedule = cache(
         similarDoctors,
         galleryImages: DEFAULT_DOCTOR_DETAIL.galleryImages,
       },
-      schedule: scheduleDoc ?? null,
+      schedule: scheduleDoc ? JSON.parse(JSON.stringify(scheduleDoc)) : null,
     };
   } catch (error) {
     console.error("Error fetching doctor with schedule:", error);

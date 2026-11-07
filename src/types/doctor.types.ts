@@ -257,12 +257,11 @@ export interface DoctorBookingMonthData {
 }
 
 export interface DoctorBookingContainerProps {
-  initialDate?: string;
   monthTitle?: string;
   days?: readonly DoctorBookingDayItem[];
-  slotsMap?: Record<string, readonly DoctorBookingTimeSlot[]>;
   months?: readonly DoctorBookingMonthData[];
   onConfirmBooking?: (date: string, slotId: string) => void;
+  schedule?: IDoctorSchedule | null;
   className?: string;
 }
 
@@ -312,8 +311,7 @@ export interface DoctorDetailResult {
 }
 
 export interface DoctorMainContentProps {
-  slug?: string;
   className?: string;
-  doctor?: DoctorDetailData;
+  doctor: DoctorDetailData;
   schedule?: IDoctorSchedule | null;
 }

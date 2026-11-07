@@ -60,6 +60,13 @@ export interface SocialLinkItem {
   platform: "instagram" | "telegram" | "linkedin" | "aparat";
 }
 
+export interface CurrentJalaaliDate {
+  year: number;
+  month: number;
+  day: number;
+  dateStr: string;
+}
+
 export type InputProps = ComponentProps<"input">;
 
 export interface PopoverContentProps extends ComponentProps<"div"> {

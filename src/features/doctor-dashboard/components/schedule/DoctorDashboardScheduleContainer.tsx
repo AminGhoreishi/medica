@@ -28,8 +28,7 @@ export const DoctorDashboardScheduleContainer = ({
     handleSave,
   } = useDoctorSchedule(initialData);
 
-  console.log(schedule);
-  
+
 
   return (
     <div className={`flex flex-col gap-6 ${className ?? ""}`}>
