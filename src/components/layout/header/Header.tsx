@@ -4,11 +4,12 @@ import { LuHeartPulse } from "react-icons/lu";
 import { auth } from "@/auth";
 import { AuthButton } from "./AuthButton";
 import { AuthButtonSkeleton } from "./AuthButtonSkeleton";
+import { DesktopNav } from "./DesktopNav";
 import { MobileNav } from "./MobileNav";
 import type { NavigationItem, MobileNavProps } from "@/types";
 
 const NAVIGATION_ITEMS: readonly NavigationItem[] = [
-  { label: "خانه", href: "/", isActive: true },
+  { label: "خانه", href: "/" },
   { label: "تخصص‌ها", href: "/specialties" },
   { label: "پزشکان", href: "/doctors" },
   { label: "مراکز درمانی", href: "/medical-centers" },
@@ -43,21 +44,7 @@ export const Header = () => {
           <span className="text-2xl font-bold tracking-tight text-[#163a50]">پزشک‌یاب</span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-8 h-full">
-          {NAVIGATION_ITEMS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`relative flex items-center h-full text-[15px]  font-medium transition-colors duration-200 ${
-                item.isActive
-                  ? "text-[#0096a6] font-semibold after:absolute after:bottom-0 after:right-0 after:left-0 after:h-[3px] after:bg-[#0096a6] after:rounded-full"
-                  : "text-slate-600 hover:text-[#0096a6]"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <DesktopNav items={NAVIGATION_ITEMS} />
 
         <div className="hidden lg:flex items-center">
           <Suspense fallback={<AuthButtonSkeleton />}>

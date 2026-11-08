@@ -44,6 +44,19 @@ export interface AuthUserMenuProps {
   onClick?: () => void;
 }
 
+export interface DesktopNavProps {
+  items: readonly NavigationItem[];
+  className?: string;
+}
+
+export interface DesktopNavItemsProps {
+  items: readonly NavigationItem[];
+}
+
+export interface DesktopNavFallbackProps {
+  items: readonly NavigationItem[];
+}
+
 export interface MobileNavProps {
   items: readonly NavigationItem[];
   user?: SessionUser | null;
