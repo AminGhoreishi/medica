@@ -26,6 +26,21 @@ export const DoctorBookingTimeSlots = ({
           aria-label="انتخاب ساعت نوبت"
         >
           {slots.map((slot) => {
+            if (!slot.isAvailable) {
+              return (
+                <button
+                  key={slot.id}
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  title="این نوبت قبلاً رزرو شده است"
+                  className="py-2 px-3.5 sm:px-4 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 bg-slate-100 text-slate-400 line-through cursor-not-allowed select-none opacity-60"
+                >
+                  {slot.time}
+                </button>
+              );
+            }
+
             const isSelected = slot.id === selectedSlotId;
 
             return (

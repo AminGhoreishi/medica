@@ -47,3 +47,8 @@ export interface CreateAppointmentInput extends BookingFormData {
 export interface CreateAppointmentResult {
   trackingCode: string;
 }
+
+export interface BookedSlotItem {
+  jalaliDate: string;
+  timeSlot: string;
+}

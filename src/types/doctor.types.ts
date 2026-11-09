@@ -1,4 +1,5 @@
 import type { IDoctorSchedule } from "./doctor-schedule.types";
+import type { BookedSlotItem } from "./appointment.types";
 
 export type DoctorHighlightIconType = "clock" | "specialist" | "satisfaction" | "appointments";
 
@@ -263,6 +264,7 @@ export interface DoctorBookingContainerProps {
   schedule?: IDoctorSchedule | null;
   doctorName?: string;
   doctorSlug?: string;
+  bookedSlots?: readonly BookedSlotItem[];
   className?: string;
 }
 
@@ -340,10 +342,33 @@ export interface DoctorGalleryProps {
 export interface DoctorDetailResult {
   doctor: DoctorDetailData;
   schedule: IDoctorSchedule | null;
+  bookedSlots?: readonly BookedSlotItem[];
 }
 
 export interface DoctorMainContentProps {
   className?: string;
   doctor: DoctorDetailData;
   schedule?: IDoctorSchedule | null;
+  bookedSlots?: readonly BookedSlotItem[];
+}
+
+export interface UseDoctorBookingCalendarOptions {
+  schedule?: IDoctorSchedule | null;
+  bookedSlots?: readonly BookedSlotItem[];
+}
+
+export interface UseDoctorBookingCalendarReturn {
+  activeMonthTitle: string;
+  monthDays: readonly DoctorBookingDayItem[];
+  selectedDate: string;
+  selectedDateTitle: string;
+  currentDaySlots: readonly DoctorBookingTimeSlot[];
+  selectedSlotId: string;
+  selectedSlot?: DoctorBookingTimeSlot;
+  isBookingDisabled: boolean;
+  canGoPrevious: boolean;
+  handlePreviousMonth: () => void;
+  handleNextMonth: () => void;
+  handleSelectDay: (date: string) => void;
+  handleSelectSlot: (slotId: string) => void;
 }

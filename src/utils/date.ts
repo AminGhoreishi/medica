@@ -1,4 +1,5 @@
 import { jalaaliMonthLength, toGregorian, toJalaali } from "jalaali-js";
+import { toEnglishDigits } from "./format";
 import type {
   DoctorBookingDayItem,
   DoctorBookingDayState,
@@ -6,6 +7,7 @@ import type {
   IDoctorSchedule,
   DayOfWeekId,
   CurrentJalaaliDate,
+  BookedSlotItem,
 } from "@/types";
 
 export const PERSIAN_MONTH_NAMES = [
@@ -64,7 +66,8 @@ export const getDayOfWeekId = (year: number, month: number, day: number): DayOfW
 
 export const generateSlotsFromSchedule = (
   dateStr: string,
-  schedule?: IDoctorSchedule | null
+  schedule?: IDoctorSchedule | null,
+  bookedSlots?: readonly BookedSlotItem[]
 ): DoctorBookingTimeSlot[] => {
   if (!schedule?.days?.length) {
     return [];
@@ -109,10 +112,16 @@ export const generateSlotsFromSchedule = (
       const m = String(current % 60).padStart(2, "0");
       const timeStr = `${h}:${m}`;
 
+      const isBooked = bookedSlots?.some(
+        (booked) =>
+          booked.jalaliDate === dateStr &&
+          toEnglishDigits(booked.timeSlot) === toEnglishDigits(timeStr)
+      );
+
       slots.push({
         id: `slot-${dateStr}-${timeStr}`,
         time: toPersianDigits(timeStr),
-        isAvailable: true,
+        isAvailable: !isBooked,
       });
     }
   }
@@ -123,7 +132,8 @@ export const generateSlotsFromSchedule = (
 export const generateJalaaliMonthDays = (
   year: number,
   month: number,
-  schedule?: IDoctorSchedule | null
+  schedule?: IDoctorSchedule | null,
+  bookedSlots?: readonly BookedSlotItem[]
 ): DoctorBookingDayItem[] => {
   const daysInMonth = jalaaliMonthLength(year, month);
   const { gy, gm, gd } = toGregorian(year, month, 1);
@@ -161,7 +171,10 @@ export const generateJalaaliMonthDays = (
       if (isVacation || !isDayActive) {
         status = "holiday";
       } else {
-        status = "available";
+        const daySlots = generateSlotsFromSchedule(dateStr, schedule, bookedSlots);
+        const hasSlots = daySlots.length > 0;
+        const allBooked = hasSlots && daySlots.every((slot) => !slot.isAvailable);
+        status = allBooked ? "full" : hasSlots ? "available" : "holiday";
       }
     } else {
       const isHoliday = weekDay === 5 || weekDay === 6;

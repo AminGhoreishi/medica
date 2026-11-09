@@ -10,6 +10,7 @@ export const DoctorMainContent = ({
   className,
   doctor,
   schedule,
+  bookedSlots,
 }: DoctorMainContentProps) => {
   return (
     <section className={`flex flex-col gap-6 ${className ?? ""}`}>
@@ -33,6 +34,7 @@ export const DoctorMainContent = ({
         schedule={schedule}
         doctorName={doctor.name}
         doctorSlug={doctor.slug}
+        bookedSlots={bookedSlots}
         className="mt-1"
       />
       <DoctorSimilarDoctors doctors={doctor.similarDoctors} className="mt-1" />

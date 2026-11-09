@@ -2,6 +2,7 @@ import { cache } from "react";
 import { connectToDatabase } from "@/lib/db";
 import { Doctor } from "@/models/Doctor";
 import { DoctorSchedule } from "@/models/DoctorSchedule";
+import { Appointment } from "@/models/Appointment";
 import {
   DEFAULT_DOCTOR_DATA,
   DEFAULT_DOCTOR_DETAIL,
@@ -16,6 +17,7 @@ import type {
   SimilarDoctorItem,
   IDoctor,
   IDoctorSchedule,
+  BookedSlotItem,
 } from "@/types";
 
 export const getDoctorWithSchedule = cache(
@@ -35,6 +37,22 @@ export const getDoctorWithSchedule = cache(
     const scheduleDoc = await DoctorSchedule.findOne({
       doctorId: doctorDoc._id,
     }).lean<IDoctorSchedule>();
+
+    const todayStart = new Date();
+    todayStart.setHours(0, 0, 0, 0);
+
+    const bookedDocs = await Appointment.find({
+      doctorId: doctorDoc._id,
+      appointmentDate: { $gte: todayStart },
+      status: { $in: ["confirmed", "pending"] },
+    })
+      .select("jalaliDate timeSlot")
+      .lean();
+
+    const bookedSlots: BookedSlotItem[] = bookedDocs.map((doc) => ({
+      jalaliDate: doc.jalaliDate,
+      timeSlot: doc.timeSlot,
+    }));
 
     const similarDocs = await Doctor.find({
       specialtySlug: doctorDoc.specialtySlug,
@@ -102,6 +120,7 @@ export const getDoctorWithSchedule = cache(
         galleryImages: DEFAULT_DOCTOR_DETAIL.galleryImages,
       },
       schedule: scheduleDoc ? JSON.parse(JSON.stringify(scheduleDoc)) : null,
+      bookedSlots,
     };
   } catch (error) {
     console.error("Error fetching doctor with schedule:", error);

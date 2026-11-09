@@ -19,7 +19,11 @@ export const DoctorContainer = async ({ params }: DoctorContainerProps) => {
           <DoctorSidebar doctor={result.doctor} />
         </div>
         <div className="col-span-12 lg:col-span-9">
-          <DoctorMainContent doctor={result.doctor} schedule={result.schedule} />
+          <DoctorMainContent
+            doctor={result.doctor}
+            schedule={result.schedule}
+            bookedSlots={result.bookedSlots}
+          />
         </div>
       </div>
     </div>

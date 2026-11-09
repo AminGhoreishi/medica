@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   Dialog,
   DialogContent,
@@ -21,6 +22,7 @@ export const DoctorBookingModal = ({
   selectedDate,
   selectedTime,
 }: DoctorBookingModalProps) => {
+  const router = useRouter();
   const [createdTrackingCode, setCreatedTrackingCode] = useState<string | null>(null);
 
   const handleOpenChange = (open: boolean) => {
@@ -28,6 +30,11 @@ export const DoctorBookingModal = ({
       setCreatedTrackingCode(null);
       onClose();
     }
+  };
+
+  const handleSuccess = (code: string) => {
+    setCreatedTrackingCode(code);
+    router.refresh();
   };
 
   return (
@@ -60,7 +67,7 @@ export const DoctorBookingModal = ({
               doctorSlug={doctorSlug}
               selectedDate={selectedDate}
               selectedTime={selectedTime}
-              onSuccess={setCreatedTrackingCode}
+              onSuccess={handleSuccess}
               onCancel={() => handleOpenChange(false)}
             />
           </>

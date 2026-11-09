@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { DoctorBookingHeader } from "./DoctorBookingHeader";
 import { DoctorBookingMonthNav } from "./DoctorBookingMonthNav";
 import { DoctorBookingDaysGrid } from "./DoctorBookingDaysGrid";
@@ -8,95 +8,43 @@ import { DoctorBookingLegend } from "./DoctorBookingLegend";
 import { DoctorBookingTimeSlots } from "./DoctorBookingTimeSlots";
 import { DoctorBookingConfirmButton } from "./DoctorBookingConfirmButton";
 import { DoctorBookingModal } from "./DoctorBookingModal";
-import {
-  generateJalaaliMonthDays,
-  generateSlotsFromSchedule,
-  getCurrentJalaaliDate,
-  getJalaaliMonthTitle,
-} from "@/utils";
+import { useDoctorBookingCalendar } from "../../../hooks";
 import type { DoctorBookingContainerProps } from "@/types";
 
 export const DoctorBookingContainer = ({
   schedule,
   doctorName,
   doctorSlug,
+  bookedSlots,
   className,
 }: DoctorBookingContainerProps) => {
-  const today = useMemo(() => getCurrentJalaaliDate(), []);
-  const [currentYear, setCurrentYear] = useState<number>(today.year);
-  const [currentMonth, setCurrentMonth] = useState<number>(today.month);
-  const [selectedDate, setSelectedDate] = useState<string>(today.dateStr);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedSlotId, setSelectedSlotId] = useState<string>(() => {
-    if (schedule) {
-      return generateSlotsFromSchedule(today.dateStr, schedule)[0]?.id ?? "";
-    }
-    return "";
-  });
 
-  const monthDays = useMemo(
-    () => generateJalaaliMonthDays(currentYear, currentMonth, schedule),
-    [currentYear, currentMonth, schedule]
-  );
+  console.log("bookedSlots" , bookedSlots);
+  
 
-  const activeMonthTitle = getJalaaliMonthTitle(currentYear, currentMonth);
-
-  const currentDaySlots = useMemo(
-    () => generateSlotsFromSchedule(selectedDate, schedule),
-    [schedule, selectedDate]
-  );
-
-  const selectedDayItem = monthDays.find((day) => day.date === selectedDate);
-  const selectedDateTitle = selectedDayItem
-    ? `${selectedDayItem.persianDayNumber} ${activeMonthTitle}`
-    : activeMonthTitle;
-
-  const handleSelectDay = (date: string) => {
-    setSelectedDate(date);
-    const daySlots = generateSlotsFromSchedule(date, schedule);
-    setSelectedSlotId(daySlots[0]?.id ?? "");
-  };
-
-  const handleSelectSlot = (slotId: string) => {
-    setSelectedSlotId(slotId);
-  };
-
-  const canGoPrevious =
-    currentYear > today.year ||
-    (currentYear === today.year && currentMonth > today.month);
-
-  const handlePreviousMonth = () => {
-    if (!canGoPrevious) {
-      return;
-    }
-    if (currentMonth === 1) {
-      setCurrentYear((prev) => prev - 1);
-      setCurrentMonth(12);
-      return;
-    }
-    setCurrentMonth((prev) => prev - 1);
-  };
-
-  const handleNextMonth = () => {
-    if (currentMonth === 12) {
-      setCurrentYear((prev) => prev + 1);
-      setCurrentMonth(1);
-      return;
-    }
-    setCurrentMonth((prev) => prev + 1);
-  };
+  const {
+    activeMonthTitle,
+    monthDays,
+    selectedDate,
+    selectedDateTitle,
+    currentDaySlots,
+    selectedSlotId,
+    selectedSlot,
+    isBookingDisabled,
+    canGoPrevious,
+    handlePreviousMonth,
+    handleNextMonth,
+    handleSelectDay,
+    handleSelectSlot,
+  } = useDoctorBookingCalendar({ schedule, bookedSlots });
 
   const handleConfirm = () => {
-    if (!selectedSlotId) {
+    if (!selectedSlot?.isAvailable) {
       return;
     }
     setIsModalOpen(true);
   };
-
-  const isBookingDisabled =
-    Boolean(schedule && !schedule.isBookingActive) ||
-    !selectedSlotId ||
-    currentDaySlots.length === 0;
 
   return (
     <section
@@ -147,7 +95,7 @@ export const DoctorBookingContainer = ({
         doctorName={doctorName}
         doctorSlug={doctorSlug}
         selectedDate={selectedDate}
-        selectedTime={currentDaySlots.find((s) => s.id === selectedSlotId)?.time}
+        selectedTime={selectedSlot?.time}
       />
     </section>
   );
