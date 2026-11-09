@@ -6,3 +6,7 @@ export * from "./DoctorBookingDayCell";
 export * from "./DoctorBookingLegend";
 export * from "./DoctorBookingTimeSlots";
 export * from "./DoctorBookingConfirmButton";
+export * from "./DoctorBookingModal";
+export * from "./DoctorBookingModalSummary";
+export * from "./DoctorBookingModalSuccess";
+export * from "./DoctorBookingModalForm";

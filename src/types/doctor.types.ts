@@ -260,9 +260,41 @@ export interface DoctorBookingContainerProps {
   monthTitle?: string;
   days?: readonly DoctorBookingDayItem[];
   months?: readonly DoctorBookingMonthData[];
-  onConfirmBooking?: (date: string, slotId: string) => void;
   schedule?: IDoctorSchedule | null;
+  doctorName?: string;
+  doctorSlug?: string;
   className?: string;
+}
+
+export interface DoctorBookingModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  doctorName?: string;
+  doctorSlug?: string;
+  selectedDate?: string;
+  selectedTime?: string;
+}
+
+export interface DoctorBookingModalSummaryProps {
+  doctorName?: string;
+  selectedDate?: string;
+  selectedTime?: string;
+}
+
+export interface DoctorBookingModalSuccessProps {
+  trackingCode: string;
+  doctorName?: string;
+  selectedDate?: string;
+  selectedTime?: string;
+  onClose: () => void;
+}
+
+export interface DoctorBookingModalFormProps {
+  doctorSlug?: string;
+  selectedDate?: string;
+  selectedTime?: string;
+  onSuccess: (trackingCode: string) => void;
+  onCancel: () => void;
 }
 
 export interface DoctorGalleryHeaderProps {

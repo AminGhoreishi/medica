@@ -30,3 +30,20 @@ export interface IAppointment {
   createdAt?: Date;
   updatedAt?: Date;
 }
+
+export interface BookingFormData {
+  patientName: string;
+  patientPhone: string;
+  nationalCode?: string;
+  notes?: string;
+}
+
+export interface CreateAppointmentInput extends BookingFormData {
+  doctorSlug: string;
+  jalaliDate: string;
+  timeSlot: string;
+}
+
+export interface CreateAppointmentResult {
+  trackingCode: string;
+}

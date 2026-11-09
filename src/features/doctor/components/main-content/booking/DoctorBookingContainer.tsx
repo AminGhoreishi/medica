@@ -7,6 +7,7 @@ import { DoctorBookingDaysGrid } from "./DoctorBookingDaysGrid";
 import { DoctorBookingLegend } from "./DoctorBookingLegend";
 import { DoctorBookingTimeSlots } from "./DoctorBookingTimeSlots";
 import { DoctorBookingConfirmButton } from "./DoctorBookingConfirmButton";
+import { DoctorBookingModal } from "./DoctorBookingModal";
 import {
   generateJalaaliMonthDays,
   generateSlotsFromSchedule,
@@ -16,14 +17,16 @@ import {
 import type { DoctorBookingContainerProps } from "@/types";
 
 export const DoctorBookingContainer = ({
-  onConfirmBooking,
   schedule,
+  doctorName,
+  doctorSlug,
   className,
 }: DoctorBookingContainerProps) => {
   const today = useMemo(() => getCurrentJalaaliDate(), []);
   const [currentYear, setCurrentYear] = useState<number>(today.year);
   const [currentMonth, setCurrentMonth] = useState<number>(today.month);
   const [selectedDate, setSelectedDate] = useState<string>(today.dateStr);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedSlotId, setSelectedSlotId] = useState<string>(() => {
     if (schedule) {
       return generateSlotsFromSchedule(today.dateStr, schedule)[0]?.id ?? "";
@@ -87,7 +90,7 @@ export const DoctorBookingContainer = ({
     if (!selectedSlotId) {
       return;
     }
-    onConfirmBooking?.(selectedDate, selectedSlotId);
+    setIsModalOpen(true);
   };
 
   const isBookingDisabled =
@@ -136,6 +139,15 @@ export const DoctorBookingContainer = ({
       <DoctorBookingConfirmButton
         isDisabled={isBookingDisabled}
         onConfirm={handleConfirm}
+      />
+
+      <DoctorBookingModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        doctorName={doctorName}
+        doctorSlug={doctorSlug}
+        selectedDate={selectedDate}
+        selectedTime={currentDaySlots.find((s) => s.id === selectedSlotId)?.time}
       />
     </section>
   );

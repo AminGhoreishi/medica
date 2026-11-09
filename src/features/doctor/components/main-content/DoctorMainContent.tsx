@@ -29,7 +29,12 @@ export const DoctorMainContent = ({
         className="mt-1"
       />
       <DoctorWorkingHours workingDays={doctor.workingDays} className="mt-1" />
-      <DoctorBookingContainer schedule={schedule} className="mt-1" />
+      <DoctorBookingContainer
+        schedule={schedule}
+        doctorName={doctor.name}
+        doctorSlug={doctor.slug}
+        className="mt-1"
+      />
       <DoctorSimilarDoctors doctors={doctor.similarDoctors} className="mt-1" />
     </section>
   );
