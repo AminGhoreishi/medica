@@ -5,9 +5,16 @@ import { DoctorAppointmentCardInfo } from "./DoctorAppointmentCardInfo";
 import { DoctorAppointmentCardActions } from "./DoctorAppointmentCardActions";
 import type { DoctorAppointmentCardProps } from "@/types";
 
-export const DoctorAppointmentCard = ({ appointment, className }: DoctorAppointmentCardProps) => (
+export const DoctorAppointmentCard = ({
+  appointment,
+  onStatusChange,
+  onOpenDetail,
+  className,
+}: DoctorAppointmentCardProps) => (
   <article
-    className={`flex flex-col gap-4 rounded-2xl border border-slate-100 bg-white p-4 sm:p-5 shadow-[0_1px_8px_rgba(0,0,0,0.04)] transition-shadow hover:shadow-[0_2px_16px_rgba(0,0,0,0.07)] ${className ?? ""}`}
+    className={`flex flex-col gap-4 rounded-2xl border border-slate-100 bg-white p-4 sm:p-5 shadow-[0_1px_8px_rgba(0,0,0,0.04)] transition-shadow hover:shadow-[0_2px_16px_rgba(0,0,0,0.07)] ${
+      className ?? ""
+    }`}
     dir="rtl"
   >
     <div className="flex items-start justify-between gap-3">
@@ -39,15 +46,16 @@ export const DoctorAppointmentCard = ({ appointment, className }: DoctorAppointm
 
     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <DoctorAppointmentCardInfo
-        capacity={appointment.capacity}
         date={appointment.date}
         time={appointment.time}
         phone={appointment.phone}
+        nationalCode={appointment.nationalCode}
         className="flex-1"
       />
       <DoctorAppointmentCardActions
-        appointmentId={appointment.id}
-        status={appointment.status}
+        appointment={appointment}
+        onStatusChange={onStatusChange}
+        onOpenDetail={onOpenDetail}
         className="self-start sm:self-center shrink-0"
       />
     </div>

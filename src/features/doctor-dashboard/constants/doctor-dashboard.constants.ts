@@ -10,7 +10,7 @@ export const DEFAULT_DOCTOR_DASHBOARD_NAV_ITEMS: readonly DoctorDashboardNavItem
   {
     id: "appointments",
     label: "نوبت‌ها",
-    href: "/doctor-dashboard",
+    href: "/doctor-dashboard/appointment",
     iconName: "appointments",
   },
   {

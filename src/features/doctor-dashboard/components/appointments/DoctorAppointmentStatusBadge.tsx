@@ -10,6 +10,11 @@ const STATUS_CONFIG: Record<
     containerClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
     iconType: "check",
   },
+  completed: {
+    label: "ویزیت شده",
+    containerClass: "bg-teal-50 text-teal-700 border-teal-200",
+    iconType: "check",
+  },
   pending: {
     label: "در انتظار تایید",
     containerClass: "bg-blue-50 text-blue-700 border-blue-200",

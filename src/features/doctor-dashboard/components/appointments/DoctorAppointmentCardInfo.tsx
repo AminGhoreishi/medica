@@ -1,4 +1,4 @@
-import { LuUser, LuCalendarDays, LuClock, LuPhone } from "react-icons/lu";
+import { LuIdCard, LuCalendarDays, LuClock, LuPhone } from "react-icons/lu";
 import type { DoctorAppointmentCardInfoProps } from "@/types";
 import type { IconType } from "react-icons";
 
@@ -23,16 +23,16 @@ const InfoItem = ({
 );
 
 export const DoctorAppointmentCardInfo = ({
-  capacity,
   date,
   time,
   phone,
+  nationalCode,
   className,
 }: DoctorAppointmentCardInfoProps) => (
   <div className={`grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 ${className ?? ""}`}>
-    <InfoItem icon={LuUser} value={`${capacity}`} label="ظرفیت" />
+    <InfoItem icon={LuClock} value={time} label="ساعت نوبت" />
     <InfoItem icon={LuCalendarDays} value={date} label="تاریخ" />
-    <InfoItem icon={LuClock} value={time} label="ساعت" />
-    <InfoItem icon={LuPhone} value={phone} label="تلفن" />
+    <InfoItem icon={LuPhone} value={phone} label="شماره تماس" />
+    <InfoItem icon={LuIdCard} value={nationalCode || "ثبت نشده"} label="کد ملی" />
   </div>
 );

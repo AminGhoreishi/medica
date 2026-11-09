@@ -6,3 +6,4 @@ export * from "./DoctorAppointmentsFilterBar";
 export * from "./DoctorAppointmentsList";
 export * from "./DoctorAppointmentsPagination";
 export * from "./DoctorAppointmentsSection";
+export * from "./DoctorAppointmentDetailModal";

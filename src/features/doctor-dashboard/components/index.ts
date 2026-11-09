@@ -5,3 +5,5 @@ export * from "./profile-banner";
 export * from "./financial-stats";
 export * from "./appointments";
 export * from "./schedule";
+export * from "./profile";
+export * from "./appointment-management";

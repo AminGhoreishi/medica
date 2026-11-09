@@ -147,19 +147,24 @@ export interface DoctorDashboardFinancialStatCardProps extends BaseComponentProp
 }
 
 export type DoctorAppointmentStatus =
-  "pending" | "confirmed" | "cancelled" | "cancel-request" | "no-show";
+  "pending" | "confirmed" | "completed" | "cancelled" | "cancel-request" | "no-show";
+
+export type DoctorAppointmentTimeRange = "all" | "today" | "week";
 
 export interface DoctorAppointmentItem {
   id: string;
   patientName: string;
   serviceType: string;
   avatarUrl?: string;
-  capacity: number;
+  capacity?: number;
+  nationalCode?: string;
   date: string;
   time: string;
   phone: string;
   status: DoctorAppointmentStatus;
   trackingCode: string;
+  notes?: string;
+  fee?: number;
 }
 
 export interface DoctorAppointmentStatusTab {
@@ -170,11 +175,14 @@ export interface DoctorAppointmentStatusTab {
 
 export interface DoctorAppointmentCardProps extends BaseComponentProps {
   appointment: DoctorAppointmentItem;
+  onStatusChange?: (id: string, newStatus: DoctorAppointmentStatus) => void;
+  onOpenDetail?: (appointment: DoctorAppointmentItem) => void;
 }
 
 export interface DoctorAppointmentCardActionsProps extends BaseComponentProps {
-  appointmentId: string;
-  status: DoctorAppointmentStatus;
+  appointment: DoctorAppointmentItem;
+  onStatusChange?: (id: string, newStatus: DoctorAppointmentStatus) => void;
+  onOpenDetail?: (appointment: DoctorAppointmentItem) => void;
 }
 
 export interface DoctorAppointmentStatusBadgeProps extends BaseComponentProps {
@@ -182,20 +190,31 @@ export interface DoctorAppointmentStatusBadgeProps extends BaseComponentProps {
 }
 
 export interface DoctorAppointmentCardInfoProps extends BaseComponentProps {
-  capacity: number;
   date: string;
   time: string;
   phone: string;
+  nationalCode?: string;
+  capacity?: number;
 }
 
 export interface DoctorAppointmentsFilterBarProps extends BaseComponentProps {
   tabs: readonly DoctorAppointmentStatusTab[];
   activeStatus: string;
+  activeTimeRange?: DoctorAppointmentTimeRange;
   searchQuery: string;
 }
 
 export interface DoctorAppointmentsListProps extends BaseComponentProps {
   appointments: readonly DoctorAppointmentItem[];
+  onStatusChange?: (id: string, newStatus: DoctorAppointmentStatus) => void;
+  onOpenDetail?: (appointment: DoctorAppointmentItem) => void;
+}
+
+export interface DoctorAppointmentDetailModalProps {
+  appointment: DoctorAppointmentItem | null;
+  isOpen: boolean;
+  onClose: () => void;
+  onStatusChange?: (id: string, newStatus: DoctorAppointmentStatus) => void;
 }
 
 export interface DoctorAppointmentsPaginationProps extends BaseComponentProps {
@@ -208,12 +227,90 @@ export interface DoctorAppointmentsPaginationProps extends BaseComponentProps {
 export interface DoctorAppointmentsSectionProps extends BaseComponentProps {
   searchParams?: Promise<DoctorDashboardPageSearchParams>;
   activeStatus?: string;
+  activeTimeRange?: DoctorAppointmentTimeRange;
   currentPage?: string;
   searchQuery?: string;
 }
 
 export interface DoctorDashboardPageSearchParams {
   status?: string;
+  timeRange?: string;
   page?: string;
   search?: string;
+}
+
+export interface DoctorProfileGalleryItem {
+  id: string;
+  url: string;
+  title?: string;
+}
+
+export interface DoctorProfileFormData {
+  bioSummary: string;
+  bioFull: string;
+  phone: string;
+  address: string;
+  visitFee: number;
+  galleryImages: readonly DoctorProfileGalleryItem[];
+}
+
+export interface DoctorProfileHeaderProps extends BaseComponentProps {
+  isSaving?: boolean;
+  onSave?: () => void;
+}
+
+export interface DoctorProfileBioFormProps extends BaseComponentProps {
+  bioSummary: string;
+  bioFull: string;
+  onChange: (field: "bioSummary" | "bioFull", value: string) => void;
+}
+
+export interface DoctorProfileOfficeFormProps extends BaseComponentProps {
+  phone: string;
+  address: string;
+  visitFee: number;
+  onChange: (field: "phone" | "address" | "visitFee", value: string | number) => void;
+}
+
+export interface DoctorProfileGalleryManagerProps extends BaseComponentProps {
+  images: readonly DoctorProfileGalleryItem[];
+  onAddImage: (url: string, title?: string) => void;
+  onRemoveImage: (id: string) => void;
+}
+
+export interface DoctorProfileFormContainerProps extends BaseComponentProps {
+  initialData?: Partial<DoctorProfileFormData>;
+}
+
+export interface DoctorAppointmentDailyStats {
+  totalToday: number;
+  completedToday: number;
+  pendingToday: number;
+  cancelledToday: number;
+}
+
+export interface DoctorAppointmentsPageHeaderProps extends BaseComponentProps {
+  onOpenNewAppointmentModal?: () => void;
+  onPrintList?: () => void;
+}
+
+export interface DoctorAppointmentsStatsBarProps extends BaseComponentProps {
+  stats?: DoctorAppointmentDailyStats;
+}
+
+export interface DoctorAppointmentsDateNavProps extends BaseComponentProps {
+  currentDateText: string;
+  onPreviousDay?: () => void;
+  onNextDay?: () => void;
+  onToday?: () => void;
+}
+
+export interface DoctorNewAppointmentModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onSuccess?: () => void;
+}
+
+export interface DoctorAppointmentsManagementContainerProps extends BaseComponentProps {
+  searchParams?: Promise<DoctorDashboardPageSearchParams>;
 }
