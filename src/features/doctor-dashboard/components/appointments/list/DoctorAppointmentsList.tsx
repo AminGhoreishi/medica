@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { DoctorAppointmentCard } from "./DoctorAppointmentCard";
-import { DoctorAppointmentDetailModal } from "./DoctorAppointmentDetailModal";
+import { DoctorAppointmentCard } from "../card";
+import { DoctorAppointmentDetailModal } from "../modal";
+import { updateAppointmentStatusAction } from "../../../actions/appointment.actions";
 import type {
   DoctorAppointmentsListProps,
   DoctorAppointmentItem,
@@ -16,11 +17,12 @@ export const DoctorAppointmentsList = ({
   const [statusOverrides, setStatusOverrides] = useState<Record<string, DoctorAppointmentStatus>>({});
   const [selectedAppointment, setSelectedAppointment] = useState<DoctorAppointmentItem | null>(null);
 
-  const handleStatusChange = (id: string, newStatus: DoctorAppointmentStatus) => {
+  const handleStatusChange = async (id: string, newStatus: DoctorAppointmentStatus) => {
     setStatusOverrides((prev) => ({ ...prev, [id]: newStatus }));
     if (selectedAppointment?.id === id) {
       setSelectedAppointment((prev) => (prev ? { ...prev, status: newStatus } : null));
     }
+    await updateAppointmentStatusAction({ appointmentId: id, status: newStatus });
   };
 
   const appointments = initialAppointments.map((item) => ({

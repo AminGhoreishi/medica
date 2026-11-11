@@ -1,15 +1,52 @@
 "use client";
 
+import { useCallback } from "react";
+import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { LuChevronRight, LuChevronLeft, LuCalendar } from "react-icons/lu";
+import { getAdjacentJalaaliDate } from "@/utils";
 import type { DoctorAppointmentsDateNavProps } from "@/types";
 
 export const DoctorAppointmentsDateNav = ({
+  currentDateStr,
   currentDateText,
-  onPreviousDay,
-  onNextDay,
-  onToday,
   className,
 }: DoctorAppointmentsDateNavProps) => {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const createQueryString = useCallback(
+    (updates: Record<string, string | undefined>) => {
+      const params = new URLSearchParams(searchParams.toString());
+      Object.entries(updates).forEach(([key, value]) => {
+        if (value) {
+          params.set(key, value);
+        } else {
+          params.delete(key);
+        }
+      });
+      return params.toString();
+    },
+    [searchParams]
+  );
+
+  const handlePreviousDay = () => {
+    const prevDate = getAdjacentJalaaliDate(currentDateStr, -1);
+    const qs = createQueryString({ date: prevDate, page: undefined });
+    router.push(`${pathname}?${qs}`, { scroll: false });
+  };
+
+  const handleNextDay = () => {
+    const nextDate = getAdjacentJalaaliDate(currentDateStr, 1);
+    const qs = createQueryString({ date: nextDate, page: undefined });
+    router.push(`${pathname}?${qs}`, { scroll: false });
+  };
+
+  const handleToday = () => {
+    const qs = createQueryString({ date: undefined, page: undefined });
+    router.push(`${pathname}${qs ? `?${qs}` : ""}`, { scroll: false });
+  };
+
   return (
     <div
       className={`flex flex-wrap items-center justify-between gap-3 p-2.5 sm:p-3 rounded-2xl bg-white border border-slate-100 shadow-2xs ${
@@ -20,7 +57,7 @@ export const DoctorAppointmentsDateNav = ({
       <div className="flex items-center gap-1.5 sm:gap-2">
         <button
           type="button"
-          onClick={onPreviousDay}
+          onClick={handlePreviousDay}
           className="p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer"
           title="روز قبل"
         >
@@ -34,7 +71,7 @@ export const DoctorAppointmentsDateNav = ({
 
         <button
           type="button"
-          onClick={onNextDay}
+          onClick={handleNextDay}
           className="p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer"
           title="روز بعد"
         >
@@ -44,7 +81,7 @@ export const DoctorAppointmentsDateNav = ({
 
       <button
         type="button"
-        onClick={onToday}
+        onClick={handleToday}
         className="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-blue-600 bg-blue-50 hover:bg-blue-100 transition-colors cursor-pointer"
       >
         برو به امروز
@@ -52,4 +89,3 @@ export const DoctorAppointmentsDateNav = ({
     </div>
   );
 };
-

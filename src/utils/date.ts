@@ -64,6 +64,44 @@ export const getDayOfWeekId = (year: number, month: number, day: number): DayOfW
   return DAY_WEEK_IDS[weekDayIndex] ?? "saturday";
 };
 
+const PERSIAN_DAY_OF_WEEK_NAMES: Record<DayOfWeekId, string> = {
+  saturday: "شنبه",
+  sunday: "یکشنبه",
+  monday: "دوشنبه",
+  tuesday: "سه‌شنبه",
+  wednesday: "چهارشنبه",
+  thursday: "پنج‌شنبه",
+  friday: "جمعه",
+};
+
+export const getAdjacentJalaaliDate = (dateStr: string, offsetDays: number): string => {
+  const parts = dateStr.replace(/\//g, "-").split("-").map(Number);
+  const jy = parts[0] ?? 1404;
+  const jm = parts[1] ?? 1;
+  const jd = parts[2] ?? 1;
+
+  const { gy, gm, gd } = toGregorian(jy, jm, jd);
+  const targetDate = new Date(gy, gm - 1, gd + offsetDays);
+  const j = toJalaali(targetDate);
+
+  const formattedMonth = String(j.jm).padStart(2, "0");
+  const formattedDay = String(j.jd).padStart(2, "0");
+  return `${j.jy}-${formattedMonth}-${formattedDay}`;
+};
+
+export const formatJalaaliFullText = (dateStr: string): string => {
+  const parts = dateStr.replace(/\//g, "-").split("-").map(Number);
+  const jy = parts[0] ?? 1404;
+  const jm = parts[1] ?? 1;
+  const jd = parts[2] ?? 1;
+
+  const dayOfWeekId = getDayOfWeekId(jy, jm, jd);
+  const dayName = PERSIAN_DAY_OF_WEEK_NAMES[dayOfWeekId] ?? "";
+  const monthName = PERSIAN_MONTH_NAMES[jm - 1] ?? "";
+
+  return `${dayName} ${toPersianDigits(jd)} ${monthName} ${toPersianDigits(jy)}`;
+};
+
 export const generateSlotsFromSchedule = (
   dateStr: string,
   schedule?: IDoctorSchedule | null,

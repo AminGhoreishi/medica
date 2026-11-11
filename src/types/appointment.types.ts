@@ -1,5 +1,7 @@
 import type { Types } from "mongoose";
 
+export type AppointmentQueryFilter = Record<string, unknown>;
+
 export type AppointmentStatus =
   "pending" | "confirmed" | "cancelled" | "cancel-request" | "completed" | "no-show";
 

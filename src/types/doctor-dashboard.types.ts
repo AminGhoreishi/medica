@@ -1,3 +1,4 @@
+import type { UseFormRegister, FieldErrors } from "react-hook-form";
 import type { BaseComponentProps, WithChildrenProps } from "./common.types";
 
 export type DoctorDashboardNavIconType =
@@ -197,13 +198,6 @@ export interface DoctorAppointmentCardInfoProps extends BaseComponentProps {
   capacity?: number;
 }
 
-export interface DoctorAppointmentsFilterBarProps extends BaseComponentProps {
-  tabs: readonly DoctorAppointmentStatusTab[];
-  activeStatus: string;
-  activeTimeRange?: DoctorAppointmentTimeRange;
-  searchQuery: string;
-}
-
 export interface DoctorAppointmentsListProps extends BaseComponentProps {
   appointments: readonly DoctorAppointmentItem[];
   onStatusChange?: (id: string, newStatus: DoctorAppointmentStatus) => void;
@@ -215,6 +209,10 @@ export interface DoctorAppointmentDetailModalProps {
   isOpen: boolean;
   onClose: () => void;
   onStatusChange?: (id: string, newStatus: DoctorAppointmentStatus) => void;
+}
+
+export interface DoctorAppointmentDetailInfoProps extends BaseComponentProps {
+  appointment: DoctorAppointmentItem;
 }
 
 export interface DoctorAppointmentsPaginationProps extends BaseComponentProps {
@@ -230,9 +228,11 @@ export interface DoctorAppointmentsSectionProps extends BaseComponentProps {
   activeTimeRange?: DoctorAppointmentTimeRange;
   currentPage?: string;
   searchQuery?: string;
+  initialData?: DoctorAppointmentsResult;
 }
 
 export interface DoctorDashboardPageSearchParams {
+  date?: string;
   status?: string;
   timeRange?: string;
   page?: string;
@@ -294,15 +294,21 @@ export interface DoctorAppointmentsPageHeaderProps extends BaseComponentProps {
   onPrintList?: () => void;
 }
 
+export type DoctorAppointmentsPageHeaderContainerProps = BaseComponentProps;
+
 export interface DoctorAppointmentsStatsBarProps extends BaseComponentProps {
   stats?: DoctorAppointmentDailyStats;
 }
 
+export type DoctorAppointmentsStatsContainerProps = BaseComponentProps;
+
 export interface DoctorAppointmentsDateNavProps extends BaseComponentProps {
+  currentDateStr: string;
   currentDateText: string;
-  onPreviousDay?: () => void;
-  onNextDay?: () => void;
-  onToday?: () => void;
+}
+
+export interface DoctorAppointmentsDateNavContainerProps extends BaseComponentProps {
+  searchParams?: Promise<DoctorDashboardPageSearchParams>;
 }
 
 export interface DoctorNewAppointmentModalProps {
@@ -311,6 +317,54 @@ export interface DoctorNewAppointmentModalProps {
   onSuccess?: () => void;
 }
 
+export interface DoctorNewAppointmentFormData {
+  patientName: string;
+  patientPhone: string;
+  nationalCode?: string;
+  timeSlot: string;
+  serviceType: string;
+  notes?: string;
+}
+
+export interface DoctorNewAppointmentFormFieldsProps extends BaseComponentProps {
+  register: UseFormRegister<DoctorNewAppointmentFormData>;
+  errors: FieldErrors<DoctorNewAppointmentFormData>;
+}
+
 export interface DoctorAppointmentsManagementContainerProps extends BaseComponentProps {
   searchParams?: Promise<DoctorDashboardPageSearchParams>;
+}
+
+export interface DoctorAppointmentsFilterParams {
+  date?: string;
+  timeRange?: string;
+  status?: string;
+  search?: string;
+  page?: string;
+}
+
+export interface DoctorAppointmentsResult {
+  appointments: readonly DoctorAppointmentItem[];
+  tabs: readonly DoctorAppointmentStatusTab[];
+  stats: DoctorAppointmentDailyStats;
+  totalPages: number;
+  totalResults: number;
+  currentPage: number;
+  activeDateStr: string;
+  activeDateText: string;
+}
+
+export interface UpdateAppointmentStatusInput {
+  appointmentId: string;
+  status: DoctorAppointmentStatus;
+}
+
+export interface CreateManualAppointmentInput {
+  patientName: string;
+  patientPhone: string;
+  nationalCode?: string;
+  jalaliDate: string;
+  timeSlot: string;
+  serviceType: string;
+  notes?: string;
 }
