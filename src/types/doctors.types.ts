@@ -30,6 +30,7 @@ export interface DoctorListingItem {
 }
 
 export interface IDoctor {
+  userId?: string;
   name: string;
   specialty: string;
   specialtySlug: string;

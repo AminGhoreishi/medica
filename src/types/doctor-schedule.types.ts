@@ -96,3 +96,7 @@ export interface DoctorDashboardScheduleVacationsProps extends BaseComponentProp
 export interface DoctorDashboardScheduleContainerProps extends BaseComponentProps {
   initialData?: DoctorWeeklyScheduleData;
 }
+
+export interface DoctorDashboardScheduleFormProps extends BaseComponentProps {
+  initialSchedule: DoctorWeeklyScheduleData;
+}

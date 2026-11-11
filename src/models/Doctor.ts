@@ -3,6 +3,11 @@ import type { IDoctor } from "@/types";
 
 const DoctorSchema = new Schema<IDoctor>(
   {
+    userId: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      index: true,
+    },
     name: {
       type: String,
       required: true,

@@ -16,14 +16,9 @@ export const getDoctorDashboardUser = async (
   try {
     await connectToDatabase();
 
-    const nameWithoutPrefix = rawName.replace(/^دکتر\s+/, "");
-    const doctorDoc = await Doctor.findOne({
-      $or: [
-        { name: displayName },
-        { name: rawName },
-        { name: { $regex: new RegExp(nameWithoutPrefix, "i") } },
-      ],
-    }).lean();
+    const doctorDoc = sessionUser.id
+      ? await Doctor.findOne({ userId: sessionUser.id }).lean()
+      : await Doctor.findOne({ name: displayName }).lean();
 
     if (doctorDoc) {
       return {

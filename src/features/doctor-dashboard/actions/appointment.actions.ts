@@ -75,9 +75,10 @@ export const createManualAppointmentAction = async (
     await connectToDatabase();
     const session = await auth();
 
-    const doctorDoc = session?.user?.email
-      ? await Doctor.findOne({ email: session.user.email }).lean()
-      : await Doctor.findOne().lean();
+    const doctorDoc = session?.user?.id
+      ? (await Doctor.findOne({ userId: session.user.id }).lean()) ||
+        (session?.user?.email ? await Doctor.findOne({ email: session.user.email }).lean() : null)
+      : null;
 
     if (!doctorDoc) {
       return {

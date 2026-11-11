@@ -1,65 +1,16 @@
-"use client";
-
-import { DoctorDashboardScheduleHeader } from "./DoctorDashboardScheduleHeader";
-import { DoctorDashboardScheduleGeneralSettings } from "./DoctorDashboardScheduleGeneralSettings";
-import { DoctorDashboardWeeklyScheduleList } from "./DoctorDashboardWeeklyScheduleList";
-import { DoctorDashboardScheduleVacations } from "./DoctorDashboardScheduleVacations";
-import { useDoctorSchedule } from "../../hooks/use-doctor-schedule";
+import { getDoctorSchedule } from "../../services";
+import { DoctorDashboardScheduleForm } from "./DoctorDashboardScheduleForm";
 import type { DoctorDashboardScheduleContainerProps } from "@/types";
 
-export const DoctorDashboardScheduleContainer = ({
+export const DoctorDashboardScheduleContainer = async ({
   initialData,
   className,
 }: DoctorDashboardScheduleContainerProps) => {
-  const {
-    schedule,
-    isSaving,
-    isSaved,
-    handleToggleBookingActive,
-    handleToggleDay,
-    handleUpdateShift,
-    handleAddShift,
-    handleRemoveShift,
-    handleChangeDuration,
-    handleChangeGap,
-    handleChangeMaxPatients,
-    handleAddVacation,
-    handleRemoveVacation,
-    handleSave,
-  } = useDoctorSchedule(initialData);
-
-
+  const schedule = initialData ?? (await getDoctorSchedule());
 
   return (
-    <div className={`flex flex-col gap-6 ${className ?? ""}`}>
-      <DoctorDashboardScheduleHeader
-        isBookingActive={schedule.isBookingActive}
-        onToggleBookingActive={handleToggleBookingActive}
-        isSaving={isSaving}
-        isSaved={isSaved}
-        onSave={handleSave}
-      />
-
-      <DoctorDashboardScheduleGeneralSettings
-        settings={schedule.generalSettings}
-        onChangeDuration={handleChangeDuration}
-        onChangeGap={handleChangeGap}
-        onChangeMaxPatients={handleChangeMaxPatients}
-      />
-
-      <DoctorDashboardWeeklyScheduleList
-        days={schedule.days}
-        onToggleActive={handleToggleDay}
-        onUpdateShift={handleUpdateShift}
-        onAddShift={handleAddShift}
-        onRemoveShift={handleRemoveShift}
-      />
-
-      <DoctorDashboardScheduleVacations
-        vacations={schedule.vacations}
-        onAddVacation={handleAddVacation}
-        onRemoveVacation={handleRemoveVacation}
-      />
+    <div className={className}>
+      <DoctorDashboardScheduleForm initialSchedule={schedule} />
     </div>
   );
 };

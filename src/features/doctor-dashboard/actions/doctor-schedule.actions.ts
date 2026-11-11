@@ -5,6 +5,7 @@ import { auth } from "@/auth";
 import { connectToDatabase } from "@/lib/db";
 import { Doctor } from "@/models/Doctor";
 import { DoctorSchedule } from "@/models/DoctorSchedule";
+import { DEFAULT_SCHEDULE_DATA } from "../constants";
 import type { ApiResponse, DoctorWeeklyScheduleData } from "@/types";
 
 export const getDoctorScheduleAction = async (): Promise<
@@ -12,23 +13,14 @@ export const getDoctorScheduleAction = async (): Promise<
 > => {
   const session = await auth();
 
-  if (!session?.user) {
+  if (!session?.user?.id) {
     return { success: false, data: null };
   }
 
   try {
     await connectToDatabase();
 
-    const rawName = session.user.name?.trim() || "";
-    const nameWithoutPrefix = rawName.replace(/^دکتر\s+/, "");
-
-    const doctor = await Doctor.findOne({
-      $or: [
-        { name: rawName },
-        { name: `دکتر ${rawName}` },
-        { name: { $regex: new RegExp(nameWithoutPrefix, "i") } },
-      ],
-    });
+    const doctor = await Doctor.findOne({ userId: session.user.id });
 
     if (!doctor) {
       return { success: true, data: null };
@@ -37,7 +29,7 @@ export const getDoctorScheduleAction = async (): Promise<
     const scheduleDoc = await DoctorSchedule.findOne({ doctorId: doctor._id }).lean();
 
     if (!scheduleDoc) {
-      return { success: true, data: null };
+      return { success: true, data: DEFAULT_SCHEDULE_DATA };
     }
 
     return {
@@ -60,7 +52,7 @@ export const saveDoctorScheduleAction = async (
 ): Promise<ApiResponse<boolean>> => {
   const session = await auth();
 
-  if (!session?.user) {
+  if (!session?.user?.id) {
     return {
       success: false,
       message: "لطفاً ابتدا وارد حساب کاربری خود شوید.",
@@ -68,23 +60,18 @@ export const saveDoctorScheduleAction = async (
     };
   }
 
+  if (session.user.role !== "doctor") {
+    return {
+      success: false,
+      message: "شما مجوز دسترسی به این بخش را ندارید.",
+      data: false,
+    };
+  }
+
   try {
     await connectToDatabase();
 
-    const rawName = session.user.name?.trim() || "";
-    const nameWithoutPrefix = rawName.replace(/^دکتر\s+/, "");
-
-    let doctor = await Doctor.findOne({
-      $or: [
-        { name: rawName },
-        { name: `دکتر ${rawName}` },
-        { name: { $regex: new RegExp(nameWithoutPrefix, "i") } },
-      ],
-    });
-
-    if (!doctor) {
-      doctor = await Doctor.findOne();
-    }
+    const doctor = await Doctor.findOne({ userId: session.user.id });
 
     if (!doctor) {
       return {
@@ -127,4 +114,3 @@ export const saveDoctorScheduleAction = async (
     };
   }
 };
-

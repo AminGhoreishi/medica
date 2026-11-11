@@ -44,9 +44,10 @@ export const getDoctorAppointments = async (
     await connectToDatabase();
     const session = await auth();
 
-    const doctorDoc = session?.user?.email
-      ? await Doctor.findOne({ email: session.user.email }).lean()
-      : await Doctor.findOne().lean();
+    const doctorDoc = session?.user?.id
+      ? (await Doctor.findOne({ userId: session.user.id }).lean()) ||
+        (session?.user?.email ? await Doctor.findOne({ email: session.user.email }).lean() : null)
+      : null;
 
     const doctorId = doctorDoc?._id;
 
@@ -168,9 +169,10 @@ export const getDoctorAppointmentStats = async (): Promise<DoctorAppointmentDail
     await connectToDatabase();
     const session = await auth();
 
-    const doctorDoc = session?.user?.email
-      ? await Doctor.findOne({ email: session.user.email }).lean()
-      : await Doctor.findOne().lean();
+    const doctorDoc = session?.user?.id
+      ? (await Doctor.findOne({ userId: session.user.id }).lean()) ||
+        (session?.user?.email ? await Doctor.findOne({ email: session.user.email }).lean() : null)
+      : null;
 
     const doctorId = doctorDoc?._id;
 

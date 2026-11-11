@@ -1,25 +1,13 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { DEFAULT_SCHEDULE_DATA } from "../constants/doctor-dashboard-schedule.constants";
-import {
-  getDoctorScheduleAction,
-  saveDoctorScheduleAction,
-} from "../actions/doctor-schedule.actions";
+import { useState } from "react";
+import { saveDoctorScheduleAction } from "../actions/doctor-schedule.actions";
 import type { DayOfWeekId, DoctorWeeklyScheduleData } from "@/types";
 
-export const useDoctorSchedule = (initialData: DoctorWeeklyScheduleData = DEFAULT_SCHEDULE_DATA) => {
-  const [schedule, setSchedule] = useState<DoctorWeeklyScheduleData>(initialData);
+export const useDoctorSchedule = (initialSchedule: DoctorWeeklyScheduleData) => {
+  const [schedule, setSchedule] = useState<DoctorWeeklyScheduleData>(initialSchedule);
   const [isSaving, setIsSaving] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
-
-  useEffect(() => {
-    getDoctorScheduleAction().then((res) => {
-      if (res.success && res.data) {
-        setSchedule(res.data);
-      }
-    });
-  }, []);
 
   const handleToggleBookingActive = (isBookingActive: boolean) => {
     setSchedule((prev) => ({ ...prev, isBookingActive }));
@@ -156,4 +144,3 @@ export const useDoctorSchedule = (initialData: DoctorWeeklyScheduleData = DEFAUL
     handleSave,
   };
 };
-

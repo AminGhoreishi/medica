@@ -1,4 +1,8 @@
-import { DoctorDashboardScheduleContainer } from "@/features/doctor-dashboard";
+import { Suspense } from "react";
+import {
+  DoctorDashboardScheduleContainer,
+  DoctorDashboardScheduleSkeleton,
+} from "@/features/doctor-dashboard";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -7,6 +11,9 @@ export const metadata: Metadata = {
 };
 
 export default function DoctorDashboardSchedulePage() {
-  return <DoctorDashboardScheduleContainer />;
+  return (
+    <Suspense fallback={<DoctorDashboardScheduleSkeleton />}>
+      <DoctorDashboardScheduleContainer />
+    </Suspense>
+  );
 }
-
