@@ -6,6 +6,7 @@ import { connectToDatabase } from "@/lib/db";
 import { Doctor } from "@/models/Doctor";
 import { DoctorSchedule } from "@/models/DoctorSchedule";
 import { DEFAULT_SCHEDULE_DATA } from "../constants";
+import { doctorScheduleSchema } from "../schemas";
 import type { ApiResponse, DoctorWeeklyScheduleData } from "@/types";
 
 export const getDoctorScheduleAction = async (): Promise<
@@ -68,6 +69,19 @@ export const saveDoctorScheduleAction = async (
     };
   }
 
+  const validation = doctorScheduleSchema.safeParse(scheduleData);
+
+  if (!validation.success) {
+    const firstError = validation.error.issues[0]?.message ?? "داده‌های ورودی نامعتبر است.";
+    return {
+      success: false,
+      message: firstError,
+      data: false,
+    };
+  }
+
+  const validatedData = validation.data;
+
   try {
     await connectToDatabase();
 
@@ -85,10 +99,10 @@ export const saveDoctorScheduleAction = async (
       { doctorId: doctor._id },
       {
         $set: {
-          isBookingActive: scheduleData.isBookingActive,
-          generalSettings: scheduleData.generalSettings,
-          days: scheduleData.days,
-          vacations: scheduleData.vacations,
+          isBookingActive: validatedData.isBookingActive,
+          generalSettings: validatedData.generalSettings,
+          days: validatedData.days,
+          vacations: validatedData.vacations,
         },
       },
       { upsert: true, new: true }
