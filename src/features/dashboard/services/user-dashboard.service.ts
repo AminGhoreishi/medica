@@ -2,8 +2,8 @@ import { connection } from "next/server";
 import { auth } from "@/auth";
 import { connectToDatabase } from "@/lib/db";
 import { Appointment } from "@/models/Appointment";
-import { Doctor } from "@/models/Doctor";
 import { User } from "@/models/User";
+import { Bookmark } from "@/models/Bookmark";
 import type {
   IAppointment,
   IDoctor,
@@ -144,24 +144,31 @@ export const getUserDashboardData = async (): Promise<UserDashboardData> => {
       .limit(10)
       .lean();
 
-    const doctorsCount = await Doctor.countDocuments();
-    const topDoctors = await Doctor.find().sort({ ratingValue: -1 }).limit(3).lean();
+    const userBookmarks = await Bookmark.find({ userId: session.user.id })
+      .populate<{ doctorId: IDoctor & { _id: unknown } }>("doctorId")
+      .sort({ createdAt: -1 })
+      .lean();
 
-    const favoriteDoctors: readonly UserDashboardFavoriteDoctorItem[] = topDoctors.map((doc) => ({
-      id: String(doc._id),
-      name: doc.name,
-      specialty: doc.specialty,
-      avatarUrl: doc.imageUrl || "",
-      rating: doc.rating || "۵.۰",
-      location: doc.location || "تهران",
-      nextAvailable: doc.firstAvailableDate || "بررسی در صفحه پزشک",
-      slug: doc.slug,
-    }));
+    const favoriteDoctors: readonly UserDashboardFavoriteDoctorItem[] = userBookmarks
+      .filter((b) => Boolean(b.doctorId))
+      .map((b) => {
+        const doc = b.doctorId;
+        return {
+          id: String(doc._id),
+          name: doc.name,
+          specialty: doc.specialty,
+          avatarUrl: doc.imageUrl || "",
+          rating: doc.rating || "۵.۰",
+          location: doc.location || "تهران",
+          nextAvailable: doc.firstAvailableDate || "بررسی در صفحه پزشک",
+          slug: doc.slug,
+        };
+      });
 
     if (rawAppointments.length === 0) {
       return {
         profile,
-        stats: createDashboardStats(0, 0, doctorsCount),
+        stats: createDashboardStats(0, 0, favoriteDoctors.length),
         upcomingAppointment: null,
         recentAppointments: [],
         favoriteDoctors,
@@ -184,7 +191,7 @@ export const getUserDashboardData = async (): Promise<UserDashboardData> => {
 
     return {
       profile,
-      stats: createDashboardStats(activeCount, completedCount, doctorsCount),
+      stats: createDashboardStats(activeCount, completedCount, favoriteDoctors.length),
       upcomingAppointment: upcoming,
       recentAppointments: recent,
       favoriteDoctors,

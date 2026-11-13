@@ -11,16 +11,19 @@ export const DoctorMainContent = ({
   doctor,
   schedule,
   bookedSlots,
+  isBookmarked,
 }: DoctorMainContentProps) => {
   return (
     <section className={`flex flex-col gap-6 ${className ?? ""}`}>
       <DoctorBreadcrumb items={doctor.breadcrumbItems} />
       <DoctorRatingBadge ratingInfo={doctor.ratingInfo} className="mt-1" />
       <DoctorBioSection
+        doctorId={doctor.id}
         name={doctor.name}
         specialty={doctor.specialty}
         bioSummary={doctor.bioSummary}
         bioFull={doctor.bioFull}
+        isBookmarked={isBookmarked}
         className="mt-1"
       />
       <DoctorGallery images={doctor.galleryImages} className="mt-1" />

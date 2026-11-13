@@ -40,8 +40,16 @@ const UserSchema = new Schema<IUser>(
   },
   {
     timestamps: true,
+    toJSON: { virtuals: true },
+    toObject: { virtuals: true },
   }
 );
+
+UserSchema.virtual("bookmarks", {
+  ref: "Bookmark",
+  localField: "_id",
+  foreignField: "userId",
+});
 
 export const UserModel: Model<IUser> =
   (mongoose.models.User as Model<IUser>) || mongoose.model<IUser>("User", UserSchema);

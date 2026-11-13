@@ -19,6 +19,7 @@ export const DoctorMainContentContainer = async ({
       doctor={result.doctor}
       schedule={result.schedule}
       bookedSlots={result.bookedSlots}
+      isBookmarked={result.isBookmarked}
       className={className}
     />
   );

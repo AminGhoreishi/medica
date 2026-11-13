@@ -1,8 +1,10 @@
 import { cache } from "react";
+import { auth } from "@/auth";
 import { connectToDatabase } from "@/lib/db";
 import { Doctor } from "@/models/Doctor";
 import { DoctorSchedule } from "@/models/DoctorSchedule";
 import { Appointment } from "@/models/Appointment";
+import { Bookmark } from "@/models/Bookmark";
 import {
   DEFAULT_DOCTOR_DATA,
   DEFAULT_DOCTOR_DETAIL,
@@ -37,7 +39,10 @@ export const getDoctorWithSchedule = cache(
     const todayStart = new Date();
     todayStart.setHours(0, 0, 0, 0);
 
-    const [scheduleDoc, bookedDocs, similarDocs] = await Promise.all([
+    const session = await auth();
+    const isUserLoggedIn = Boolean(session?.user?.id);
+
+    const [scheduleDoc, bookedDocs, similarDocs, isBookmarkedDoc] = await Promise.all([
       DoctorSchedule.findOne({
         doctorId: doctorDoc._id,
       }).lean<IDoctorSchedule>(),
@@ -54,7 +59,15 @@ export const getDoctorWithSchedule = cache(
       })
         .limit(3)
         .lean<(IDoctor & { _id: Types.ObjectId })[]>(),
+      isUserLoggedIn
+        ? Bookmark.exists({
+            userId: session!.user!.id,
+            doctorId: doctorDoc._id,
+          })
+        : Promise.resolve(null),
     ]);
+
+    const isBookmarked = Boolean(isBookmarkedDoc);
 
     const bookedSlots: BookedSlotItem[] = bookedDocs.map((doc) => ({
       jalaliDate: doc.jalaliDate,
@@ -93,6 +106,7 @@ export const getDoctorWithSchedule = cache(
 
     return {
       doctor: {
+        id: doctorDoc._id.toString(),
         name: doctorDoc.name,
         specialty: doctorDoc.specialty,
         subSpecialty: DEFAULT_DOCTOR_DATA.subSpecialty,
@@ -121,6 +135,7 @@ export const getDoctorWithSchedule = cache(
       },
       schedule: scheduleDoc ? JSON.parse(JSON.stringify(scheduleDoc)) : null,
       bookedSlots,
+      isBookmarked,
     };
   } catch (error) {
     console.error("Error fetching doctor with schedule:", error);

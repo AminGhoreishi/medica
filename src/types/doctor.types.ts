@@ -68,6 +68,7 @@ export interface DoctorGalleryImageItem {
 }
 
 export interface DoctorProfileData {
+  id?: string;
   name: string;
   specialty: string;
   subSpecialty?: string;
@@ -127,10 +128,12 @@ export interface DoctorRatingBadgeProps {
 }
 
 export interface DoctorBioSectionProps {
+  doctorId?: string;
   name: string;
   specialty: string;
   bioSummary: string;
   bioFull?: string;
+  isBookmarked?: boolean;
   className?: string;
 }
 
@@ -343,6 +346,7 @@ export interface DoctorDetailResult {
   doctor: DoctorDetailData;
   schedule: IDoctorSchedule | null;
   bookedSlots?: readonly BookedSlotItem[];
+  isBookmarked?: boolean;
 }
 
 export interface DoctorMainContentProps {
@@ -350,6 +354,7 @@ export interface DoctorMainContentProps {
   doctor: DoctorDetailData;
   schedule?: IDoctorSchedule | null;
   bookedSlots?: readonly BookedSlotItem[];
+  isBookmarked?: boolean;
 }
 
 export interface UseDoctorBookingCalendarOptions {
