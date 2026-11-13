@@ -1,4 +1,4 @@
-import type { BaseEntity } from "./common.types";
+import type { BaseComponentProps, BaseEntity } from "./common.types";
 
 export interface DashboardMetric extends BaseEntity {
   label: string;
@@ -9,4 +9,111 @@ export interface DashboardMetric extends BaseEntity {
 export interface DashboardSummary {
   metrics: DashboardMetric[];
   lastUpdated: string;
+}
+
+export type UserDashboardNavId =
+  | "overview"
+  | "appointments"
+  | "favorites"
+  | "medical-records"
+  | "profile"
+  | "support";
+
+export interface UserDashboardNavItem {
+  id: UserDashboardNavId;
+  label: string;
+  href: string;
+  badgeCount?: number;
+  isActive?: boolean;
+  isDanger?: boolean;
+}
+
+export type UserDashboardStatVariant = "cyan" | "emerald" | "amber" | "indigo";
+
+export interface UserDashboardStatItem {
+  id: string;
+  label: string;
+  value: string;
+  description: string;
+  variant: UserDashboardStatVariant;
+}
+
+export type UserDashboardAppointmentStatus =
+  | "confirmed"
+  | "completed"
+  | "cancelled"
+  | "pending";
+
+export interface UserDashboardAppointmentItem {
+  id: string;
+  doctorName: string;
+  doctorSpecialty: string;
+  doctorAvatar: string;
+  doctorSlug: string;
+  clinicName: string;
+  clinicAddress: string;
+  jalaliDate: string;
+  timeSlot: string;
+  trackingCode: string;
+  status: UserDashboardAppointmentStatus;
+  statusLabel: string;
+  serviceType: string;
+  fee: number;
+}
+
+export interface UserDashboardFavoriteDoctorItem {
+  id: string;
+  name: string;
+  specialty: string;
+  avatarUrl: string;
+  rating: string;
+  location: string;
+  nextAvailable: string;
+  slug: string;
+}
+
+export interface UserDashboardProfileSummary {
+  name: string;
+  phone: string;
+  nationalCode: string;
+  avatarUrl?: string;
+  isVerified: boolean;
+}
+
+export interface UserDashboardSidebarProps extends BaseComponentProps {
+  profile: UserDashboardProfileSummary;
+  navItems: readonly UserDashboardNavItem[];
+  activeNavId?: UserDashboardNavId;
+}
+
+export interface UserDashboardStatsProps extends BaseComponentProps {
+  stats: readonly UserDashboardStatItem[];
+}
+
+export interface UserDashboardUpcomingAppointmentProps extends BaseComponentProps {
+  appointment: UserDashboardAppointmentItem | null;
+}
+
+export interface UserDashboardRecentAppointmentsProps extends BaseComponentProps {
+  appointments: readonly UserDashboardAppointmentItem[];
+}
+
+export interface UserDashboardFavoriteDoctorsProps extends BaseComponentProps {
+  doctors: readonly UserDashboardFavoriteDoctorItem[];
+}
+
+export interface UserDashboardData {
+  profile: UserDashboardProfileSummary;
+  stats: readonly UserDashboardStatItem[];
+  upcomingAppointment: UserDashboardAppointmentItem | null;
+  recentAppointments: readonly UserDashboardAppointmentItem[];
+  favoriteDoctors: readonly UserDashboardFavoriteDoctorItem[];
+}
+
+export interface UserDashboardWelcomeBannerProps extends BaseComponentProps {
+  userName: string;
+}
+
+export interface UserDashboardContainerProps extends BaseComponentProps {
+  initialData?: UserDashboardData;
 }
