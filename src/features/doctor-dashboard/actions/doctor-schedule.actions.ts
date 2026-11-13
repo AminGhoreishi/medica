@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
-import { connectToDatabase } from "@/lib/db";
+import { connectToDatabase, checkRateLimit } from "@/lib";
 import { Doctor } from "@/models/Doctor";
 import { DoctorSchedule } from "@/models/DoctorSchedule";
 import { DEFAULT_SCHEDULE_DATA } from "../constants";
@@ -14,7 +14,7 @@ export const getDoctorScheduleAction = async (): Promise<
 > => {
   const session = await auth();
 
-  if (!session?.user?.id) {
+  if (!session?.user?.id || session.user.role !== "doctor") {
     return { success: false, data: null };
   }
 
@@ -69,6 +69,19 @@ export const saveDoctorScheduleAction = async (
     };
   }
 
+  const rateLimitResult = checkRateLimit(`schedule:save:${session.user.id}`, {
+    limit: 5,
+    windowMs: 60 * 1000,
+  });
+
+  if (!rateLimitResult.isAllowed) {
+    return {
+      success: false,
+      message: `تعداد درخواست‌های شما بیش از حد مجاز است. لطفاً ${rateLimitResult.retryAfterSeconds} ثانیه دیگر دوباره امتحان کنید.`,
+      data: false,
+    };
+  }
+
   const validation = doctorScheduleSchema.safeParse(scheduleData);
 
   if (!validation.success) {
@@ -112,7 +125,6 @@ export const saveDoctorScheduleAction = async (
       revalidatePath(`/doctor/${doctor.slug}`);
     }
     revalidatePath("/doctor-dashboard/schedule");
-    revalidatePath("/doctors");
 
     return {
       success: true,

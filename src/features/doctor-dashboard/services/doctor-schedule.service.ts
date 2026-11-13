@@ -10,7 +10,7 @@ export const getDoctorSchedule = async (): Promise<DoctorWeeklyScheduleData> => 
   await connection();
   const session = await auth();
 
-  if (!session?.user?.id) {
+  if (!session?.user?.id || session.user.role !== "doctor") {
     return DEFAULT_SCHEDULE_DATA;
   }
 

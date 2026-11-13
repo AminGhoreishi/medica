@@ -32,6 +32,30 @@ const STATUS_KEYS: readonly (DoctorAppointmentStatus | "all")[] = [
   "no-show",
 ];
 
+const createEmptyAppointmentsResult = (
+  pageNumber: number,
+  activeDateStr: string,
+  activeDateText: string
+): DoctorAppointmentsResult => ({
+  appointments: [],
+  tabs: STATUS_KEYS.map((key) => ({
+    id: key,
+    label: DOCTOR_APPOINTMENT_STATUS_LABELS[key],
+    count: 0,
+  })),
+  stats: {
+    totalToday: 0,
+    completedToday: 0,
+    pendingToday: 0,
+    cancelledToday: 0,
+  },
+  totalPages: 1,
+  totalResults: 0,
+  currentPage: pageNumber,
+  activeDateStr,
+  activeDateText,
+});
+
 export const getDoctorAppointments = async (
   params: DoctorAppointmentsFilterParams = {}
 ): Promise<DoctorAppointmentsResult> => {
@@ -44,17 +68,21 @@ export const getDoctorAppointments = async (
     await connectToDatabase();
     const session = await auth();
 
-    const doctorDoc = session?.user?.id
-      ? (await Doctor.findOne({ userId: session.user.id }).lean()) ||
-        (session?.user?.email ? await Doctor.findOne({ email: session.user.email }).lean() : null)
-      : null;
-
-    const doctorId = doctorDoc?._id;
-
-    const baseFilter: AppointmentQueryFilter = {};
-    if (doctorId) {
-      baseFilter.doctorId = doctorId;
+    if (!session?.user?.id || session.user.role !== "doctor") {
+      return createEmptyAppointmentsResult(pageNumber, activeDateStr, activeDateText);
     }
+
+    const doctorDoc = await Doctor.findOne({ userId: session.user.id }).lean();
+
+    if (!doctorDoc) {
+      return createEmptyAppointmentsResult(pageNumber, activeDateStr, activeDateText);
+    }
+
+    const doctorId = doctorDoc._id;
+
+    const baseFilter: AppointmentQueryFilter = {
+      doctorId,
+    };
 
     if (params.timeRange !== "all") {
       baseFilter.jalaliDate = activeDateStr;
@@ -141,25 +169,7 @@ export const getDoctorAppointments = async (
     console.error("Error fetching doctor appointments:", error);
   }
 
-  return {
-    appointments: [],
-    tabs: STATUS_KEYS.map((key) => ({
-      id: key,
-      label: DOCTOR_APPOINTMENT_STATUS_LABELS[key],
-      count: 0,
-    })),
-    stats: {
-      totalToday: 0,
-      completedToday: 0,
-      pendingToday: 0,
-      cancelledToday: 0,
-    },
-    totalPages: 1,
-    totalResults: 0,
-    currentPage: pageNumber,
-    activeDateStr,
-    activeDateText,
-  };
+  return createEmptyAppointmentsResult(pageNumber, activeDateStr, activeDateText);
 };
 
 export const getDoctorAppointmentStats = async (): Promise<DoctorAppointmentDailyStats> => {
@@ -169,15 +179,30 @@ export const getDoctorAppointmentStats = async (): Promise<DoctorAppointmentDail
     await connectToDatabase();
     const session = await auth();
 
-    const doctorDoc = session?.user?.id
-      ? (await Doctor.findOne({ userId: session.user.id }).lean()) ||
-        (session?.user?.email ? await Doctor.findOne({ email: session.user.email }).lean() : null)
-      : null;
+    if (!session?.user?.id || session.user.role !== "doctor") {
+      return {
+        totalToday: 0,
+        completedToday: 0,
+        pendingToday: 0,
+        cancelledToday: 0,
+      };
+    }
 
-    const doctorId = doctorDoc?._id;
+    const doctorDoc = await Doctor.findOne({ userId: session.user.id }).lean();
+
+    if (!doctorDoc) {
+      return {
+        totalToday: 0,
+        completedToday: 0,
+        pendingToday: 0,
+        cancelledToday: 0,
+      };
+    }
+
+    const doctorId = doctorDoc._id;
 
     const todayFilter: AppointmentQueryFilter = {
-      ...(doctorId ? { doctorId } : {}),
+      doctorId,
       jalaliDate: today.dateStr,
     };
 

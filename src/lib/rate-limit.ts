@@ -29,6 +29,17 @@ export const checkRateLimit = (
   const updatedTimestamps = [...activeTimestamps, currentTime];
   rateLimitStore.set(key, updatedTimestamps);
 
+  if (rateLimitStore.size > 1000) {
+    for (const [storeKey, timestamps] of rateLimitStore.entries()) {
+      const valid = timestamps.filter((timestamp) => timestamp > windowStartTime);
+      if (valid.length === 0) {
+        rateLimitStore.delete(storeKey);
+      } else {
+        rateLimitStore.set(storeKey, valid);
+      }
+    }
+  }
+
   return {
     isAllowed: true,
     remaining: options.limit - updatedTimestamps.length,

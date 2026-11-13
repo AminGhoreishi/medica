@@ -3,7 +3,7 @@
 import mongoose from "mongoose";
 import { revalidatePath } from "next/cache";
 import { toGregorian } from "jalaali-js";
-import { connectToDatabase } from "@/lib/db";
+import { connectToDatabase, checkRateLimit } from "@/lib";
 import { Doctor } from "@/models/Doctor";
 import { Appointment } from "@/models/Appointment";
 import { auth } from "@/auth";
@@ -17,6 +17,37 @@ import type {
 export const updateAppointmentStatusAction = async (
   input: UpdateAppointmentStatusInput
 ): Promise<ApiResponse<null>> => {
+  const session = await auth();
+
+  if (!session?.user?.id) {
+    return {
+      success: false,
+      data: null,
+      message: "لطفاً ابتدا وارد حساب کاربری خود شوید.",
+    };
+  }
+
+  if (session.user.role !== "doctor") {
+    return {
+      success: false,
+      data: null,
+      message: "شما مجوز دسترسی به این عملیات را ندارید.",
+    };
+  }
+
+  const rateLimitResult = checkRateLimit(`appointment:status:${session.user.id}`, {
+    limit: 30,
+    windowMs: 60 * 1000,
+  });
+
+  if (!rateLimitResult.isAllowed) {
+    return {
+      success: false,
+      data: null,
+      message: `تعداد درخواست‌های شما بیش از حد مجاز است. لطفاً ${rateLimitResult.retryAfterSeconds} ثانیه دیگر دوباره امتحان کنید.`,
+    };
+  }
+
   if (!input.appointmentId || !mongoose.Types.ObjectId.isValid(input.appointmentId)) {
     return {
       success: false,
@@ -28,8 +59,21 @@ export const updateAppointmentStatusAction = async (
   try {
     await connectToDatabase();
 
-    const updated = await Appointment.findByIdAndUpdate(
-      input.appointmentId,
+    const doctorDoc = await Doctor.findOne({ userId: session.user.id });
+
+    if (!doctorDoc) {
+      return {
+        success: false,
+        data: null,
+        message: "پروفایل پزشک معالج یافت نشد",
+      };
+    }
+
+    const updated = await Appointment.findOneAndUpdate(
+      {
+        _id: input.appointmentId,
+        doctorId: doctorDoc._id,
+      },
       { status: input.status },
       { new: true }
     );
@@ -38,7 +82,7 @@ export const updateAppointmentStatusAction = async (
       return {
         success: false,
         data: null,
-        message: "نوبت مورد نظر یافت نشد",
+        message: "نوبت مورد نظر یافت نشد یا شما دسترسی به آن ندارید",
       };
     }
 
@@ -63,6 +107,37 @@ export const updateAppointmentStatusAction = async (
 export const createManualAppointmentAction = async (
   input: CreateManualAppointmentInput
 ): Promise<ApiResponse<{ trackingCode: string } | null>> => {
+  const session = await auth();
+
+  if (!session?.user?.id) {
+    return {
+      success: false,
+      data: null,
+      message: "لطفاً ابتدا وارد حساب کاربری خود شوید.",
+    };
+  }
+
+  if (session.user.role !== "doctor") {
+    return {
+      success: false,
+      data: null,
+      message: "شما مجوز دسترسی به این عملیات را ندارید.",
+    };
+  }
+
+  const rateLimitResult = checkRateLimit(`appointment:create:${session.user.id}`, {
+    limit: 15,
+    windowMs: 60 * 1000,
+  });
+
+  if (!rateLimitResult.isAllowed) {
+    return {
+      success: false,
+      data: null,
+      message: `تعداد درخواست‌های شما بیش از حد مجاز است. لطفاً ${rateLimitResult.retryAfterSeconds} ثانیه دیگر دوباره امتحان کنید.`,
+    };
+  }
+
   if (!input.patientName.trim() || !input.patientPhone.trim() || !input.jalaliDate) {
     return {
       success: false,
@@ -73,12 +148,8 @@ export const createManualAppointmentAction = async (
 
   try {
     await connectToDatabase();
-    const session = await auth();
 
-    const doctorDoc = session?.user?.id
-      ? (await Doctor.findOne({ userId: session.user.id }).lean()) ||
-        (session?.user?.email ? await Doctor.findOne({ email: session.user.email }).lean() : null)
-      : null;
+    const doctorDoc = await Doctor.findOne({ userId: session.user.id });
 
     if (!doctorDoc) {
       return {
@@ -128,4 +199,3 @@ export const createManualAppointmentAction = async (
     };
   }
 };
-
