@@ -372,3 +372,37 @@ export interface UseDoctorBookingCalendarReturn {
   handleSelectDay: (date: string) => void;
   handleSelectSlot: (slotId: string) => void;
 }
+
+export interface DoctorSidebarContainerProps {
+  params: Promise<DoctorPageParams>;
+  className?: string;
+}
+
+export interface DoctorMainContentContainerProps {
+  params: Promise<DoctorPageParams>;
+  className?: string;
+}
+
+export interface DoctorSidebarSkeletonProps {
+  className?: string;
+}
+
+export interface DoctorMainContentSkeletonProps {
+  className?: string;
+}
+
+export interface DoctorBioSkeletonProps {
+  className?: string;
+}
+
+export interface DoctorWorkingHoursSkeletonProps {
+  className?: string;
+}
+
+export interface DoctorBookingSkeletonProps {
+  className?: string;
+}
+
+export interface DoctorSimilarDoctorsSkeletonProps {
+  className?: string;
+}

@@ -34,32 +34,32 @@ export const getDoctorWithSchedule = cache(
       return null;
     }
 
-    const scheduleDoc = await DoctorSchedule.findOne({
-      doctorId: doctorDoc._id,
-    }).lean<IDoctorSchedule>();
-
     const todayStart = new Date();
     todayStart.setHours(0, 0, 0, 0);
 
-    const bookedDocs = await Appointment.find({
-      doctorId: doctorDoc._id,
-      appointmentDate: { $gte: todayStart },
-      status: { $in: ["confirmed", "pending"] },
-    })
-      .select("jalaliDate timeSlot")
-      .lean();
+    const [scheduleDoc, bookedDocs, similarDocs] = await Promise.all([
+      DoctorSchedule.findOne({
+        doctorId: doctorDoc._id,
+      }).lean<IDoctorSchedule>(),
+      Appointment.find({
+        doctorId: doctorDoc._id,
+        appointmentDate: { $gte: todayStart },
+        status: { $in: ["confirmed", "pending"] },
+      })
+        .select("jalaliDate timeSlot")
+        .lean(),
+      Doctor.find({
+        specialtySlug: doctorDoc.specialtySlug,
+        _id: { $ne: doctorDoc._id },
+      })
+        .limit(3)
+        .lean<(IDoctor & { _id: Types.ObjectId })[]>(),
+    ]);
 
     const bookedSlots: BookedSlotItem[] = bookedDocs.map((doc) => ({
       jalaliDate: doc.jalaliDate,
       timeSlot: doc.timeSlot,
     }));
-
-    const similarDocs = await Doctor.find({
-      specialtySlug: doctorDoc.specialtySlug,
-      _id: { $ne: doctorDoc._id },
-    })
-      .limit(3)
-      .lean<(IDoctor & { _id: Types.ObjectId })[]>();
 
     const workingDays: DoctorWorkingDayItem[] = scheduleDoc?.days?.length
       ? scheduleDoc.days.map((day) => {

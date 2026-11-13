@@ -10,3 +10,4 @@ export * from "./DoctorBookingModal";
 export * from "./DoctorBookingModalSummary";
 export * from "./DoctorBookingModalSuccess";
 export * from "./DoctorBookingModalForm";
+export * from "./DoctorBookingSkeleton";

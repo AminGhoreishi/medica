@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { DoctorContainer, getDoctorWithSchedule } from "@/features/doctor";
 import type { Metadata } from "next";
 import type { DoctorPageProps } from "@/types";
@@ -20,9 +19,5 @@ export async function generateMetadata({ params }: DoctorPageProps): Promise<Met
 }
 
 export default function DoctorPage({ params }: DoctorPageProps) {
-  return (
-    <Suspense fallback={null}>
-      <DoctorContainer params={params} />
-    </Suspense>
-  );
+  return <DoctorContainer params={params} />;
 }

@@ -20,9 +20,6 @@ export const DoctorBookingContainer = ({
 }: DoctorBookingContainerProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  console.log("bookedSlots" , bookedSlots);
-  
-
   const {
     activeMonthTitle,
     monthDays,

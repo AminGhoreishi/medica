@@ -1,4 +1,6 @@
 export * from "./DoctorMainContent";
+export * from "./DoctorMainContentSkeleton";
+export * from "./DoctorMainContentContainer";
 export * from "./bio";
 export * from "./services";
 export * from "./working-hours";

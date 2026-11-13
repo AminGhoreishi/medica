@@ -1,29 +1,21 @@
-import { notFound } from "next/navigation";
-import { DoctorMainContent } from "../main-content";
-import { DoctorSidebar } from "../sidebar";
-import { getDoctorWithSchedule } from "../../services";
+import { Suspense } from "react";
+import { DoctorSidebarContainer, DoctorSidebarSkeleton } from "../sidebar";
+import { DoctorMainContentContainer, DoctorMainContentSkeleton } from "../main-content";
 import type { DoctorContainerProps } from "@/types";
 
-export const DoctorContainer = async ({ params }: DoctorContainerProps) => {
-  const { slug } = await params;
-  const result = await getDoctorWithSchedule(slug);
-
-  if (!result?.doctor) {
-    notFound();
-  }
-
+export const DoctorContainer = ({ params }: DoctorContainerProps) => {
   return (
     <div className="container mx-auto py-8">
       <div className="grid grid-cols-12 gap-6">
         <div className="col-span-12 lg:col-span-3">
-          <DoctorSidebar doctor={result.doctor} />
+          <Suspense fallback={<DoctorSidebarSkeleton />}>
+            <DoctorSidebarContainer params={params} />
+          </Suspense>
         </div>
         <div className="col-span-12 lg:col-span-9">
-          <DoctorMainContent
-            doctor={result.doctor}
-            schedule={result.schedule}
-            bookedSlots={result.bookedSlots}
-          />
+          <Suspense fallback={<DoctorMainContentSkeleton />}>
+            <DoctorMainContentContainer params={params} />
+          </Suspense>
         </div>
       </div>
     </div>
