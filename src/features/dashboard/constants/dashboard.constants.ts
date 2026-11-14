@@ -15,7 +15,7 @@ export const DEFAULT_USER_DASHBOARD_NAV_ITEMS: readonly UserDashboardNavItem[] =
   {
     id: "favorites",
     label: "پزشکان نشان‌شده",
-    href: "/dashboard#favorites",
+    href: "/dashboard/bookmarks",
   },
   {
     id: "medical-records",

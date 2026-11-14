@@ -117,3 +117,27 @@ export interface UserDashboardWelcomeBannerProps extends BaseComponentProps {
 export interface UserDashboardContainerProps extends BaseComponentProps {
   initialData?: UserDashboardData;
 }
+
+export interface UserBookmarksData {
+  profile: UserDashboardProfileSummary;
+  bookmarks: readonly UserDashboardFavoriteDoctorItem[];
+}
+
+export interface UserDashboardBookmarksContainerProps extends BaseComponentProps {
+  initialData?: UserBookmarksData;
+}
+
+export interface UserDashboardBookmarksHeaderProps extends BaseComponentProps {
+  count: number;
+}
+
+export interface UserDashboardBookmarksListProps extends BaseComponentProps {
+  doctors: readonly UserDashboardFavoriteDoctorItem[];
+}
+
+export interface UserDashboardBookmarkCardProps extends BaseComponentProps {
+  doctor: UserDashboardFavoriteDoctorItem;
+}
+
+export type UserDashboardBookmarksSkeletonProps = BaseComponentProps;
+

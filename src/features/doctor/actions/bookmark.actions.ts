@@ -38,6 +38,7 @@ export const setDoctorBookmarkAction = async (
         { upsert: true }
       );
       revalidatePath("/dashboard");
+      revalidatePath("/dashboard/bookmarks");
       return {
         success: true,
         isBookmarked: true,
@@ -51,6 +52,7 @@ export const setDoctorBookmarkAction = async (
     });
 
     revalidatePath("/dashboard");
+    revalidatePath("/dashboard/bookmarks");
     return {
       success: true,
       isBookmarked: false,

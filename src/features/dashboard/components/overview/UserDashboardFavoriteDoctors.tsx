@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { LuStar, LuMapPin, LuCalendar, LuStethoscope, LuChevronLeft, LuHeart } from "react-icons/lu";
+import { LuStar, LuMapPin, LuCalendar, LuStethoscope, LuChevronLeft, LuBookmark } from "react-icons/lu";
 import type { UserDashboardFavoriteDoctorItem, UserDashboardFavoriteDoctorsProps } from "@/types";
 
 export const UserDashboardFavoriteDoctors = ({
@@ -15,19 +15,29 @@ export const UserDashboardFavoriteDoctors = ({
           <p className="text-xs text-slate-400 mt-0.5">پزشکانی که برای دسترسی سریع‌تر ذخیره کرده‌اید</p>
         </div>
 
-        <Link
-          href="/doctors"
-          className="inline-flex items-center gap-1 text-xs font-bold text-[#0096a6] hover:text-[#008394] transition-colors"
-        >
-          <span>جستجوی بیشتر</span>
-          <LuChevronLeft className="w-4 h-4" />
-        </Link>
+        <div className="flex items-center gap-3">
+          {doctors.length > 0 && (
+            <Link
+              href="/dashboard/bookmarks"
+              className="text-xs font-bold text-slate-500 hover:text-slate-800 transition-colors"
+            >
+              مشاهده همه ({doctors.length})
+            </Link>
+          )}
+          <Link
+            href="/doctors"
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#0096a6] hover:text-[#008394] transition-colors"
+          >
+            <span>جستجوی بیشتر</span>
+            <LuChevronLeft className="w-4 h-4" />
+          </Link>
+        </div>
       </div>
 
       {doctors.length === 0 ? (
         <div className="py-10 text-center flex flex-col items-center justify-center">
           <div className="w-12 h-12 rounded-2xl bg-slate-50 text-slate-400 flex items-center justify-center mb-3">
-            <LuHeart className="w-6 h-6" />
+            <LuBookmark className="w-6 h-6" />
           </div>
           <h4 className="text-sm font-bold text-slate-700">پزشکی در لیست نشان‌شده‌ها نیست</h4>
           <p className="text-xs text-slate-400 mt-1 max-w-sm">

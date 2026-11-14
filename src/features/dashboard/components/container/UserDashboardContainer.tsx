@@ -1,12 +1,14 @@
-import { getUserDashboardData } from "../services";
-import { UserDashboardFavoriteDoctors } from "./UserDashboardFavoriteDoctors";
-import { UserDashboardHealthAlert } from "./UserDashboardHealthAlert";
-import { UserDashboardRecentAppointments } from "./UserDashboardRecentAppointments";
-import { UserDashboardSidebar } from "./UserDashboardSidebar";
-import { UserDashboardStats } from "./UserDashboardStats";
-import { UserDashboardUpcomingAppointment } from "./UserDashboardUpcomingAppointment";
-import { UserDashboardWelcomeBanner } from "./UserDashboardWelcomeBanner";
-import { DEFAULT_USER_DASHBOARD_NAV_ITEMS } from "../constants";
+import { getUserDashboardData } from "../../services";
+import { DEFAULT_USER_DASHBOARD_NAV_ITEMS } from "../../constants";
+import { UserDashboardSidebar } from "../sidebar";
+import {
+  UserDashboardFavoriteDoctors,
+  UserDashboardHealthAlert,
+  UserDashboardRecentAppointments,
+  UserDashboardStats,
+  UserDashboardUpcomingAppointment,
+  UserDashboardWelcomeBanner,
+} from "../overview";
 import type { UserDashboardContainerProps } from "@/types";
 
 export const UserDashboardContainer = async ({

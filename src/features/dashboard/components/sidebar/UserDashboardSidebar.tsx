@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {
   LuCalendar,
-  LuHeart,
+  LuBookmark,
   LuFileText,
   LuUser,
   LuHeadphones,
@@ -19,7 +19,7 @@ import type {
 const NAV_ICONS: Record<UserDashboardNavId, React.ComponentType<{ className?: string }>> = {
   overview: LuLayoutDashboard,
   appointments: LuCalendar,
-  favorites: LuHeart,
+  favorites: LuBookmark,
   "medical-records": LuFileText,
   profile: LuUser,
   support: LuHeadphones,
