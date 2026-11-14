@@ -82,7 +82,12 @@ export interface UserDashboardProfileSummary {
 
 export interface UserDashboardSidebarProps extends BaseComponentProps {
   profile: UserDashboardProfileSummary;
-  navItems: readonly UserDashboardNavItem[];
+  navItems?: readonly UserDashboardNavItem[];
+  activeNavId?: UserDashboardNavId;
+}
+
+export interface UserDashboardSidebarNavProps extends BaseComponentProps {
+  navItems?: readonly UserDashboardNavItem[];
   activeNavId?: UserDashboardNavId;
 }
 

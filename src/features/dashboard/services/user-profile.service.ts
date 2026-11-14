@@ -1,0 +1,45 @@
+import { cache } from "react";
+import { connection } from "next/server";
+import { auth } from "@/auth";
+import { connectToDatabase } from "@/lib/db";
+import { User } from "@/models/User";
+import type { UserDashboardProfileSummary } from "@/types";
+
+const emptyProfile: UserDashboardProfileSummary = {
+  name: "کاربر گرامی",
+  phone: "شماره ثبت نشده",
+  nationalCode: "ثبت نشده",
+  isVerified: false,
+};
+
+export const getUserProfileSummary = cache(
+  async (): Promise<UserDashboardProfileSummary> => {
+    await connection();
+    const session = await auth();
+
+    if (!session?.user?.id) {
+      return emptyProfile;
+    }
+
+    try {
+      await connectToDatabase();
+
+      const userDoc = await User.findById(session.user.id).lean();
+
+      const fullName = userDoc
+        ? `${userDoc.name} ${userDoc.lastName || ""}`.trim()
+        : session.user.name || "کاربر گرامی";
+
+      return {
+        name: fullName,
+        phone: userDoc?.phone || session.user.email || "شماره ثبت نشده",
+        nationalCode: "ثبت نشده",
+        avatarUrl: session.user.image || "",
+        isVerified: Boolean(userDoc),
+      };
+    } catch (error) {
+      console.error("Error fetching user profile summary:", error);
+      return emptyProfile;
+    }
+  }
+);
