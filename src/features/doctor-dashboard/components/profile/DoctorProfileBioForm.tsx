@@ -4,9 +4,8 @@ import { LuFileText } from "react-icons/lu";
 import type { DoctorProfileBioFormProps } from "@/types";
 
 export const DoctorProfileBioForm = ({
-  bioSummary,
-  bioFull,
-  onChange,
+  register,
+  errors,
   className,
 }: DoctorProfileBioFormProps) => {
   return (
@@ -27,11 +26,19 @@ export const DoctorProfileBioForm = ({
         </label>
         <textarea
           rows={2}
-          value={bioSummary}
-          onChange={(e) => onChange("bioSummary", e.target.value)}
+          {...register("bioSummary")}
           placeholder="مثال: روانپزشک و متخصص اعصاب و روان با بیش از ۱۰ سال سابقه درمان..."
-          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 leading-relaxed"
+          className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 leading-relaxed ${
+            errors.bioSummary
+              ? "border-rose-400 focus:border-rose-500 focus:ring-rose-100"
+              : "border-slate-200 focus:border-blue-500 focus:ring-blue-100"
+          }`}
         />
+        {errors.bioSummary && (
+          <span className="text-[11px] font-medium text-rose-500">
+            {errors.bioSummary.message}
+          </span>
+        )}
       </div>
 
       <div className="flex flex-col gap-1.5">
@@ -40,13 +47,20 @@ export const DoctorProfileBioForm = ({
         </label>
         <textarea
           rows={5}
-          value={bioFull}
-          onChange={(e) => onChange("bioFull", e.target.value)}
+          {...register("bioFull")}
           placeholder="سوابق تحصیلی، گواهینامه‌ها، دوره‌های تکمیلی، مقالات و حوزه تخصصی..."
-          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 leading-relaxed"
+          className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 leading-relaxed ${
+            errors.bioFull
+              ? "border-rose-400 focus:border-rose-500 focus:ring-rose-100"
+              : "border-slate-200 focus:border-blue-500 focus:ring-blue-100"
+          }`}
         />
+        {errors.bioFull && (
+          <span className="text-[11px] font-medium text-rose-500">
+            {errors.bioFull.message}
+          </span>
+        )}
       </div>
     </div>
   );
 };
-

@@ -251,25 +251,24 @@ export interface DoctorProfileFormData {
   phone: string;
   address: string;
   visitFee: number;
-  galleryImages: readonly DoctorProfileGalleryItem[];
+  galleryImages: DoctorProfileGalleryItem[];
 }
 
 export interface DoctorProfileHeaderProps extends BaseComponentProps {
   isSaving?: boolean;
   onSave?: () => void;
+  formId?: string;
 }
 
 export interface DoctorProfileBioFormProps extends BaseComponentProps {
-  bioSummary: string;
-  bioFull: string;
-  onChange: (field: "bioSummary" | "bioFull", value: string) => void;
+  register: UseFormRegister<DoctorProfileFormData>;
+  errors: FieldErrors<DoctorProfileFormData>;
 }
 
 export interface DoctorProfileOfficeFormProps extends BaseComponentProps {
-  phone: string;
-  address: string;
-  visitFee: number;
-  onChange: (field: "phone" | "address" | "visitFee", value: string | number) => void;
+  register: UseFormRegister<DoctorProfileFormData>;
+  errors: FieldErrors<DoctorProfileFormData>;
+  currentVisitFee?: number;
 }
 
 export interface DoctorProfileGalleryManagerProps extends BaseComponentProps {

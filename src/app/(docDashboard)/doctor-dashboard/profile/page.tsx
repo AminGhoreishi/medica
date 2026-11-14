@@ -1,4 +1,9 @@
-import { DoctorProfileFormContainer } from "@/features/doctor-dashboard";
+import { Suspense } from "react";
+import {
+  DoctorProfileFormContainer,
+  DoctorProfileSkeleton,
+  getDoctorProfileData,
+} from "@/features/doctor-dashboard";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -6,7 +11,15 @@ export const metadata: Metadata = {
   description: "ویرایش بیوگرافی، اطلاعات تماس مطب، هزینه ویزیت و تصاویر گالری",
 };
 
-export default function DoctorDashboardProfilePage() {
-  return <DoctorProfileFormContainer />;
-}
+const DoctorProfileContent = async () => {
+  const profileData = await getDoctorProfileData();
+  return <DoctorProfileFormContainer initialData={profileData ?? undefined} />;
+};
 
+export default function DoctorDashboardProfilePage() {
+  return (
+    <Suspense fallback={<DoctorProfileSkeleton />}>
+      <DoctorProfileContent />
+    </Suspense>
+  );
+}

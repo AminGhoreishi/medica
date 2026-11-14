@@ -78,6 +78,25 @@ const DoctorSchema = new Schema<IDoctor>(
       type: String,
       trim: true,
     },
+    phone: {
+      type: String,
+      trim: true,
+    },
+    address: {
+      type: String,
+      trim: true,
+    },
+    visitFee: {
+      type: Number,
+      default: 0,
+    },
+    galleryImages: [
+      {
+        id: { type: String, required: true },
+        url: { type: String, required: true },
+        title: { type: String },
+      },
+    ],
     isVerified: {
       type: Boolean,
       default: true,

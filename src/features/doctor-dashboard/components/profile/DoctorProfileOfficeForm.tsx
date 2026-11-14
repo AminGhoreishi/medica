@@ -5,10 +5,9 @@ import { formatNumber } from "@/utils";
 import type { DoctorProfileOfficeFormProps } from "@/types";
 
 export const DoctorProfileOfficeForm = ({
-  phone,
-  address,
-  visitFee,
-  onChange,
+  register,
+  errors,
+  currentVisitFee = 0,
   className,
 }: DoctorProfileOfficeFormProps) => {
   return (
@@ -32,11 +31,19 @@ export const DoctorProfileOfficeForm = ({
           <input
             type="text"
             dir="ltr"
-            value={phone}
-            onChange={(e) => onChange("phone", e.target.value)}
+            {...register("phone")}
             placeholder="۰۲۱-۸۸۸۸۸۸۸۸"
-            className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+              errors.phone
+                ? "border-rose-400 focus:border-rose-500 focus:ring-rose-100"
+                : "border-slate-200 focus:border-blue-500 focus:ring-blue-100"
+            }`}
           />
+          {errors.phone && (
+            <span className="text-[11px] font-medium text-rose-500">
+              {errors.phone.message}
+            </span>
+          )}
         </div>
 
         <div className="flex flex-col gap-1.5">
@@ -48,17 +55,25 @@ export const DoctorProfileOfficeForm = ({
             <input
               type="number"
               dir="ltr"
-              value={visitFee || ""}
-              onChange={(e) => onChange("visitFee", Number(e.target.value) || 0)}
+              {...register("visitFee", { valueAsNumber: true })}
               placeholder="مثال: ۵۰۰۰۰۰"
-              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+                errors.visitFee
+                  ? "border-rose-400 focus:border-rose-500 focus:ring-rose-100"
+                  : "border-slate-200 focus:border-blue-500 focus:ring-blue-100"
+              }`}
             />
-            {visitFee > 0 && (
+            {currentVisitFee > 0 && (
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[11px] text-slate-400 font-mono pointer-events-none">
-                {formatNumber(visitFee)} تومان
+                {formatNumber(currentVisitFee)} تومان
               </span>
             )}
           </div>
+          {errors.visitFee && (
+            <span className="text-[11px] font-medium text-rose-500">
+              {errors.visitFee.message}
+            </span>
+          )}
         </div>
       </div>
 
@@ -69,13 +84,20 @@ export const DoctorProfileOfficeForm = ({
         </label>
         <textarea
           rows={2}
-          value={address}
-          onChange={(e) => onChange("address", e.target.value)}
+          {...register("address")}
           placeholder="تهران، خیابان ولیعصر، بالاتر از میدان ونک، کوچه نگار، پلاک ۱۰، واحد ۴"
-          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 leading-relaxed"
+          className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 leading-relaxed ${
+            errors.address
+              ? "border-rose-400 focus:border-rose-500 focus:ring-rose-100"
+              : "border-slate-200 focus:border-blue-500 focus:ring-blue-100"
+          }`}
         />
+        {errors.address && (
+          <span className="text-[11px] font-medium text-rose-500">
+            {errors.address.message}
+          </span>
+        )}
       </div>
     </div>
   );
 };
-

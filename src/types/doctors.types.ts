@@ -45,6 +45,10 @@ export interface IDoctor {
   medicalCouncilCode?: string;
   bioSummary?: string;
   bioFull?: string;
+  phone?: string;
+  address?: string;
+  visitFee?: number;
+  galleryImages?: Array<{ id: string; url: string; title?: string }>;
   isVerified?: boolean;
   createdAt?: Date;
   updatedAt?: Date;

@@ -6,6 +6,7 @@ import type { DoctorProfileHeaderProps } from "@/types";
 export const DoctorProfileHeader = ({
   isSaving,
   onSave,
+  formId,
   className,
 }: DoctorProfileHeaderProps) => {
   return (
@@ -25,7 +26,8 @@ export const DoctorProfileHeader = ({
       </div>
 
       <button
-        type="button"
+        type={formId ? "submit" : "button"}
+        form={formId}
         onClick={onSave}
         disabled={isSaving}
         className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-semibold hover:bg-blue-700 disabled:opacity-50 transition-all cursor-pointer shadow-xs self-start sm:self-auto"
