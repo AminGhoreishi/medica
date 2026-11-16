@@ -6,3 +6,5 @@ export * from "./Popover";
 export * from "./Pagination";
 export * from "./DropdownMenu";
 export * from "./Dialog";
+export * from "./Card";
+export * from "./Textarea";

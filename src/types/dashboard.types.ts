@@ -78,6 +78,7 @@ export interface UserDashboardProfileSummary {
   nationalCode: string;
   avatarUrl?: string;
   isVerified: boolean;
+  role?: string;
 }
 
 export interface UserDashboardSidebarProps extends BaseComponentProps {
@@ -145,4 +146,33 @@ export interface UserDashboardBookmarkCardProps extends BaseComponentProps {
 }
 
 export type UserDashboardBookmarksSkeletonProps = BaseComponentProps;
+
+export interface BecomeDoctorFormData {
+  medicalCouncilCode: string;
+  specialtySlug: string;
+  phone: string;
+  address: string;
+  visitFee: number;
+  bioSummary?: string;
+}
+
+export type BecomeDoctorInput = BecomeDoctorFormData;
+
+export interface BecomeDoctorResult {
+  doctorSlug: string;
+}
+
+export interface UserDashboardBecomeDoctorCardProps extends BaseComponentProps {
+  userRole?: string;
+}
+
+export interface UserDashboardBecomeDoctorFormProps extends BaseComponentProps {
+  userFullName?: string;
+}
+
+export interface UserDashboardSpecialtyComboboxProps extends BaseComponentProps {
+  value: string;
+  onChange: (value: string) => void;
+  error?: string;
+}
 

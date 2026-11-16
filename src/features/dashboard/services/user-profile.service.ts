@@ -36,6 +36,7 @@ export const getUserProfileSummary = cache(
         nationalCode: "ثبت نشده",
         avatarUrl: session.user.image || "",
         isVerified: Boolean(userDoc),
+        role: userDoc?.role || (session.user as { role?: string }).role || "user",
       };
     } catch (error) {
       console.error("Error fetching user profile summary:", error);

@@ -1,3 +1,5 @@
+import type { Types } from "mongoose";
+
 export type DoctorSpecialtyType =
   | "all"
   | "psychology"
@@ -30,7 +32,7 @@ export interface DoctorListingItem {
 }
 
 export interface IDoctor {
-  userId?: string;
+  userId?: Types.ObjectId | string;
   name: string;
   specialty: string;
   specialtySlug: string;

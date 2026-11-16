@@ -1,5 +1,6 @@
 import { LuShieldCheck, LuPhone } from "react-icons/lu";
 import { UserDashboardSidebarNav } from "./UserDashboardSidebarNav";
+import { UserDashboardBecomeDoctorCard } from "./UserDashboardBecomeDoctorCard";
 import { DEFAULT_USER_DASHBOARD_NAV_ITEMS } from "../../constants";
 import type { UserDashboardSidebarProps } from "@/types";
 
@@ -41,6 +42,8 @@ export const UserDashboardSidebar = ({
       </div>
 
       <UserDashboardSidebarNav navItems={navItems} />
+
+      <UserDashboardBecomeDoctorCard userRole={profile.role} />
 
       <div className="bg-linear-to-br from-slate-900 to-slate-800 rounded-2xl p-5 text-white shadow-xs">
         <div className="flex items-center gap-2 mb-2 text-cyan-400">

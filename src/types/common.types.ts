@@ -82,6 +82,15 @@ export interface CurrentJalaaliDate {
 
 export type InputProps = ComponentProps<"input">;
 
+export type ButtonVariant = "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
+export type ButtonSize = "default" | "sm" | "lg" | "icon";
+
+export interface ButtonProps extends ComponentProps<"button"> {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  isLoading?: boolean;
+}
+
 export interface PopoverContentProps extends ComponentProps<"div"> {
   align?: "start" | "center" | "end";
   sideOffset?: number;
