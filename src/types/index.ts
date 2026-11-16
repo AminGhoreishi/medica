@@ -11,3 +11,4 @@ export * from "./appointment.types";
 export * from "./doctor-schedule.types";
 export * from "./dropdown-menu.types";
 export * from "./bookmark.types";
+export * from "./doctor-application.types";

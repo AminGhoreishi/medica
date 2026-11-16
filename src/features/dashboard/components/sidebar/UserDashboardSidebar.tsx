@@ -43,7 +43,10 @@ export const UserDashboardSidebar = ({
 
       <UserDashboardSidebarNav navItems={navItems} />
 
-      <UserDashboardBecomeDoctorCard userRole={profile.role} />
+      <UserDashboardBecomeDoctorCard
+        userRole={profile.role}
+        hasPendingApplication={profile.hasPendingDoctorApplication}
+      />
 
       <div className="bg-linear-to-br from-slate-900 to-slate-800 rounded-2xl p-5 text-white shadow-xs">
         <div className="flex items-center gap-2 mb-2 text-cyan-400">

@@ -5,6 +5,8 @@ import { auth } from "@/auth";
 import { connectToDatabase, checkRateLimit } from "@/lib";
 import { User } from "@/models/User";
 import { Doctor } from "@/models/Doctor";
+import { DoctorApplication } from "@/models/DoctorApplication";
+import { toEnglishDigits } from "@/utils";
 import { becomeDoctorSchema } from "../schemas/become-doctor.schema";
 import type { ApiResponse, BecomeDoctorInput, BecomeDoctorResult, IDoctor } from "@/types";
 
@@ -76,17 +78,27 @@ export const becomeDoctorAction = async (
 
     const existingDoctorByUser = await Doctor.findOne({ userId: user._id }).lean<IDoctor>();
 
-    if (existingDoctorByUser) {
-      user.role = "doctor";
-      await user.save();
-
-      revalidatePath("/dashboard");
-      revalidatePath("/doctor-dashboard");
-
+    if (existingDoctorByUser || user.role === "doctor") {
       return {
         success: true,
-        data: { doctorSlug: existingDoctorByUser.slug },
-        message: "حساب شما از قبل به عنوان پزشک ثبت شده است.",
+        data: {
+          doctorSlug: existingDoctorByUser?.slug,
+          status: "approved",
+        },
+        message: "حساب شما از قبل به عنوان پزشک ثبت و تایید شده است.",
+      };
+    }
+
+    const existingPendingApplication = await DoctorApplication.findOne({
+      userId: user._id,
+      status: "pending",
+    });
+
+    if (existingPendingApplication) {
+      return {
+        success: false,
+        data: null,
+        message: "شما در حال حاضر یک درخواست عضویت در حال بررسی دارید.",
       };
     }
 
@@ -102,54 +114,105 @@ export const becomeDoctorAction = async (
       };
     }
 
-    const specialty = SPECIALTY_NAMES[validated.specialtySlug] ?? "پزشک متخصص";
-    const doctorSlug = `dr-${validated.medicalCouncilCode}-${user._id.toString().slice(-4)}`;
-
-    const fullName = `${user.name} ${user.lastName || ""}`.trim();
-    const formattedDoctorName = fullName.startsWith("دکتر") ? fullName : `دکتر ${fullName}`;
-
-    const newDoctor = new Doctor({
-      userId: user._id,
-      name: formattedDoctorName,
-      specialty,
-      specialtySlug: validated.specialtySlug,
-      rating: "۵.۰",
-      ratingValue: 5.0,
-      reviewCount: "۰",
-      reviewCountValue: 0,
-      location: validated.address,
-      address: validated.address,
-      phone: validated.phone,
-      visitFee: validated.visitFee,
-      imageUrl: session.user.image || "/images/doctor-mahdavi.png",
-      slug: doctorSlug,
+    const duplicatePendingApplication = await DoctorApplication.findOne({
       medicalCouncilCode: validated.medicalCouncilCode,
-      bioSummary: validated.bioSummary || `متخصص ${specialty}، نظام پزشکی: ${validated.medicalCouncilCode}`,
-      bioFull: validated.bioSummary || undefined,
-      isVerified: true,
-      galleryImages: [],
+      userId: { $ne: user._id },
+      status: "pending",
     });
 
-    await newDoctor.save();
+    if (duplicatePendingApplication) {
+      return {
+        success: false,
+        data: null,
+        message: "درخواستی با این کد نظام پزشکی توسط کاربر دیگری در سامانه ثبت شده و در حال بررسی است.",
+      };
+    }
 
-    user.role = "doctor";
-    await user.save();
+    const specialty = SPECIALTY_NAMES[validated.specialtySlug] ?? "پزشک متخصص";
+    const fullName = `${user.name} ${user.lastName || ""}`.trim();
+    const formattedDoctorName = fullName.startsWith("دکتر") ? fullName : `دکتر ${fullName}`;
+    const numericVisitFee = Number(toEnglishDigits(validated.visitFee).replace(/\D/g, "")) || 0;
+
+    const newApplication = new DoctorApplication({
+      userId: user._id,
+      fullName: formattedDoctorName,
+      medicalCouncilCode: validated.medicalCouncilCode,
+      specialty,
+      specialtySlug: validated.specialtySlug,
+      phone: validated.phone,
+      address: validated.address,
+      visitFee: numericVisitFee,
+      bioSummary: validated.bioSummary || `متخصص ${specialty}، نظام پزشکی: ${validated.medicalCouncilCode}`,
+      status: "pending",
+    });
+
+    await newApplication.save();
 
     revalidatePath("/dashboard");
-    revalidatePath("/doctor-dashboard");
-    revalidatePath("/doctors");
+    revalidatePath("/dashboard/become-doctor");
 
     return {
       success: true,
-      data: { doctorSlug: newDoctor.slug },
-      message: "تبریک! حساب کاربری شما با موفقیت به پزشک ارتقا یافت.",
+      data: {
+        applicationId: newApplication._id.toString(),
+        status: "pending",
+      },
+      message: "درخواست عضویت شما با موفقیت ثبت شد و پس از بررسی مدارک توسط کارشناسان تایید خواهد شد.",
     };
   } catch (error) {
     console.error("Become doctor action error:", error);
     return {
       success: false,
       data: null,
-      message: "خطایی در ثبت اطلاعات پزشک رخ داد. لطفاً دوباره تلاش کنید.",
+      message: "خطایی در ثبت اطلاعات درخواست رخ داد. لطفاً دوباره تلاش کنید.",
+    };
+  }
+};
+
+export const cancelDoctorApplicationAction = async (
+  applicationId: string
+): Promise<ApiResponse<null>> => {
+  const session = await auth();
+
+  if (!session?.user?.id) {
+    return {
+      success: false,
+      data: null,
+      message: "لطفاً ابتدا وارد حساب کاربری خود شوید.",
+    };
+  }
+
+  try {
+    await connectToDatabase();
+
+    const deleted = await DoctorApplication.findOneAndDelete({
+      _id: applicationId,
+      userId: session.user.id,
+      status: "pending",
+    });
+
+    if (!deleted) {
+      return {
+        success: false,
+        data: null,
+        message: "درخواست مورد نظر یافت نشد یا امکان لغو آن وجود ندارد.",
+      };
+    }
+
+    revalidatePath("/dashboard");
+    revalidatePath("/dashboard/become-doctor");
+
+    return {
+      success: true,
+      data: null,
+      message: "درخواست عضویت شما با موفقیت لغو شد.",
+    };
+  } catch (error) {
+    console.error("Cancel doctor application error:", error);
+    return {
+      success: false,
+      data: null,
+      message: "خطایی در لغو درخواست رخ داد. لطفاً مجدداً تلاش کنید.",
     };
   }
 };

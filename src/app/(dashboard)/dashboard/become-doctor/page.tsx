@@ -2,12 +2,16 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
-import { UserDashboardBecomeDoctorForm } from "@/features/dashboard";
+import {
+  UserDashboardBecomeDoctorForm,
+  UserDashboardApplicationStatusCard,
+  getUserDoctorApplication,
+} from "@/features/dashboard";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "عضویت و ثبت اطلاعات پزشک | پزشک‌یاب",
-  description: "ارتقای حساب کاربری و فعال‌سازی پنل مدیریت پزشک در سامانه پزشک‌یاب",
+  description: "ثبت درخواست عضویت و فعال‌سازی پنل مدیریت پزشک در سامانه پزشک‌یاب",
 };
 
 const BecomeDoctorContent = async () => {
@@ -21,6 +25,12 @@ const BecomeDoctorContent = async () => {
   const role = (session.user as { role?: string }).role;
   if (role === "doctor") {
     redirect("/doctor-dashboard");
+  }
+
+  const application = await getUserDoctorApplication(session.user.id);
+
+  if (application && (application.status === "pending" || application.status === "rejected")) {
+    return <UserDashboardApplicationStatusCard application={application} />;
   }
 
   return (

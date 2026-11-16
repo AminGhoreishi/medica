@@ -1,4 +1,5 @@
 import type { BaseComponentProps, BaseEntity } from "./common.types";
+import type { DoctorApplicationStatus } from "./doctor-application.types";
 
 export interface DashboardMetric extends BaseEntity {
   label: string;
@@ -79,6 +80,7 @@ export interface UserDashboardProfileSummary {
   avatarUrl?: string;
   isVerified: boolean;
   role?: string;
+  hasPendingDoctorApplication?: boolean;
 }
 
 export interface UserDashboardSidebarProps extends BaseComponentProps {
@@ -152,18 +154,21 @@ export interface BecomeDoctorFormData {
   specialtySlug: string;
   phone: string;
   address: string;
-  visitFee: number;
+  visitFee: string;
   bioSummary?: string;
 }
 
 export type BecomeDoctorInput = BecomeDoctorFormData;
 
 export interface BecomeDoctorResult {
-  doctorSlug: string;
+  applicationId?: string;
+  doctorSlug?: string;
+  status: DoctorApplicationStatus;
 }
 
 export interface UserDashboardBecomeDoctorCardProps extends BaseComponentProps {
   userRole?: string;
+  hasPendingApplication?: boolean;
 }
 
 export interface UserDashboardBecomeDoctorFormProps extends BaseComponentProps {

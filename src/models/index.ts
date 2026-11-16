@@ -3,3 +3,4 @@ export * from "./Doctor";
 export * from "./Appointment";
 export * from "./DoctorSchedule";
 export * from "./Bookmark";
+export * from "./DoctorApplication";

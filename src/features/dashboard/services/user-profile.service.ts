@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { auth } from "@/auth";
 import { connectToDatabase } from "@/lib/db";
 import { User } from "@/models/User";
+import { DoctorApplication } from "@/models/DoctorApplication";
 import type { UserDashboardProfileSummary } from "@/types";
 
 const emptyProfile: UserDashboardProfileSummary = {
@@ -30,13 +31,25 @@ export const getUserProfileSummary = cache(
         ? `${userDoc.name} ${userDoc.lastName || ""}`.trim()
         : session.user.name || "کاربر گرامی";
 
+      const userRole = userDoc?.role || (session.user as { role?: string }).role || "user";
+      const hasPendingDoctorApplication =
+        userRole !== "doctor"
+          ? Boolean(
+              await DoctorApplication.exists({
+                userId: session.user.id,
+                status: "pending",
+              })
+            )
+          : false;
+
       return {
         name: fullName,
         phone: userDoc?.phone || session.user.email || "شماره ثبت نشده",
         nationalCode: "ثبت نشده",
         avatarUrl: session.user.image || "",
         isVerified: Boolean(userDoc),
-        role: userDoc?.role || (session.user as { role?: string }).role || "user",
+        role: userRole,
+        hasPendingDoctorApplication,
       };
     } catch (error) {
       console.error("Error fetching user profile summary:", error);

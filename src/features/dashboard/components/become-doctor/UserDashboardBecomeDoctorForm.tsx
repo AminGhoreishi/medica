@@ -27,7 +27,7 @@ import {
 import { UserDashboardSpecialtyCombobox } from "./UserDashboardSpecialtyCombobox";
 import { becomeDoctorSchema } from "../../schemas";
 import { becomeDoctorAction } from "../../actions";
-import { formatNumber } from "@/utils";
+import { toEnglishDigits } from "@/utils";
 import type {
   BecomeDoctorFormData,
   UserDashboardBecomeDoctorFormProps,
@@ -54,13 +54,26 @@ export const UserDashboardBecomeDoctorForm = ({
       specialtySlug: "cardiology",
       phone: "",
       address: "",
-      visitFee: 500000,
+      visitFee: "500,000",
       bioSummary: "",
     },
   });
 
-  const currentVisitFee = useWatch({ control, name: "visitFee" }) ?? 0;
+  const currentVisitFee = useWatch({ control, name: "visitFee" }) ?? "";
   const currentSpecialty = useWatch({ control, name: "specialtySlug" }) ?? "cardiology";
+
+  const handleVisitFeeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const raw = e.target.value;
+    const cleanDigits = toEnglishDigits(raw).replace(/\D/g, "");
+
+    if (!cleanDigits) {
+      setValue("visitFee", "", { shouldValidate: true, shouldDirty: true });
+      return;
+    }
+
+    const formatted = Number(cleanDigits).toLocaleString("en-US");
+    setValue("visitFee", formatted, { shouldValidate: true, shouldDirty: true });
+  };
 
   const handleFormSubmit = async (data: BecomeDoctorFormData) => {
     setServerError(null);
@@ -73,12 +86,11 @@ export const UserDashboardBecomeDoctorForm = ({
       return;
     }
 
-    setSuccessMessage(result.message || "ارتقا با موفقیت انجام شد.");
+    setSuccessMessage(result.message || "درخواست شما با موفقیت ثبت شد.");
 
     setTimeout(() => {
-      router.push("/doctor-dashboard");
       router.refresh();
-    }, 1500);
+    }, 1200);
   };
 
   return (
@@ -164,21 +176,20 @@ export const UserDashboardBecomeDoctorForm = ({
             <div className="flex flex-col gap-1.5">
               <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
                 <LuCoins className="size-3.5 text-slate-400" />
-                هزینه ویزیت پایه (تومان)
+                هزینه ویزیت پایه
               </label>
               <div className="relative">
                 <Input
-                  type="number"
+                  type="text"
                   dir="ltr"
-                  placeholder="مثال: ۵۰۰۰۰۰"
-                  {...register("visitFee", { valueAsNumber: true })}
-                  className={errors.visitFee ? "border-rose-400 focus-visible:border-rose-500" : ""}
+                  placeholder="مثال: ۵۰۰,۰۰۰"
+                  value={currentVisitFee}
+                  onChange={handleVisitFeeChange}
+                  className={`pl-14 ${errors.visitFee ? "border-rose-400 focus-visible:border-rose-500" : ""}`}
                 />
-                {Number(currentVisitFee) > 0 && (
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[11px] text-slate-400 font-mono pointer-events-none">
-                    {formatNumber(Number(currentVisitFee))} تومان
-                  </span>
-                )}
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 font-medium pointer-events-none select-none">
+                  تومان
+                </span>
               </div>
               {errors.visitFee && (
                 <span className="text-[11px] font-medium text-rose-500">
