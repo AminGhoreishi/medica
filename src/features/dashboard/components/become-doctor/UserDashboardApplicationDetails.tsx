@@ -1,5 +1,5 @@
 import { LuPhone, LuMapPin, LuIdCard, LuStethoscope, LuCoins } from "react-icons/lu";
-import { formatNumber } from "@/utils";
+import { formatNumber, toPersianDigits } from "@/utils";
 import type { UserDashboardApplicationDetailsProps } from "@/types";
 
 export const UserDashboardApplicationDetails = ({
@@ -12,7 +12,9 @@ export const UserDashboardApplicationDetails = ({
         <div className="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-100">
           <LuIdCard className="size-4 text-slate-400 shrink-0" />
           <span className="text-slate-500">شماره نظام پزشکی:</span>
-          <span className="font-bold text-slate-800 font-mono mr-auto">{application.medicalCouncilCode}</span>
+          <span className="font-bold text-slate-800 font-dana ss02 mr-auto">
+            {toPersianDigits(application.medicalCouncilCode)}
+          </span>
         </div>
 
         <div className="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-100">
@@ -24,13 +26,17 @@ export const UserDashboardApplicationDetails = ({
         <div className="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-100">
           <LuCoins className="size-4 text-slate-400 shrink-0" />
           <span className="text-slate-500">تعرفه ویزیت:</span>
-          <span className="font-bold text-slate-800 mr-auto font-mono">{formatNumber(application.visitFee)} تومان</span>
+          <span className="font-bold text-slate-800 mr-auto font-dana ss02">
+            {toPersianDigits(formatNumber(application.visitFee))} تومان
+          </span>
         </div>
 
         <div className="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-100">
           <LuPhone className="size-4 text-slate-400 shrink-0" />
           <span className="text-slate-500">تلفن تماس:</span>
-          <span className="font-bold text-slate-800 font-mono mr-auto" dir="ltr">{application.phone}</span>
+          <span className="font-bold text-slate-800 font-dana ss02 mr-auto" dir="ltr">
+            {toPersianDigits(application.phone)}
+          </span>
         </div>
       </div>
 

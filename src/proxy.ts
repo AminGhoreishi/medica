@@ -9,9 +9,10 @@ export const proxy = async (request: NextRequest) => {
   const isAuthRoute = pathname === "/login" || pathname === "/reg";
   const isDoctorDashboardRoute = pathname.startsWith("/doctor-dashboard");
   const isUserDashboardRoute = pathname.startsWith("/dashboard");
+  const isAdminRoute = pathname.startsWith("/admin");
 
   if (!session?.user) {
-    if (isDoctorDashboardRoute || isUserDashboardRoute) {
+    if (isAdminRoute || isDoctorDashboardRoute || isUserDashboardRoute) {
       const loginUrl = new URL("/login", request.url);
       loginUrl.searchParams.set("callbackUrl", pathname);
       return NextResponse.redirect(loginUrl);
@@ -20,8 +21,17 @@ export const proxy = async (request: NextRequest) => {
   }
 
   if (isAuthRoute) {
-    const targetUrl = session.user.role === "doctor" ? "/doctor-dashboard" : "/dashboard";
+    const targetUrl =
+      session.user.role === "admin"
+        ? "/admin"
+        : session.user.role === "doctor"
+        ? "/doctor-dashboard"
+        : "/dashboard";
     return NextResponse.redirect(new URL(targetUrl, request.url));
+  }
+
+  if (isAdminRoute && session.user.role !== "admin") {
+    return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 
   if (isDoctorDashboardRoute && session.user.role !== "doctor") {
@@ -33,6 +43,7 @@ export const proxy = async (request: NextRequest) => {
 
 export const config = {
   matcher: [
+    "/admin/:path*",
     "/dashboard/:path*",
     "/doctor-dashboard/:path*",
     "/login",

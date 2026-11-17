@@ -94,7 +94,7 @@ export const UserDashboardApplicationStatusCard = ({
         )}
       </CardContent>
 
-      <CardFooter className="flex items-center justify-between border-t border-slate-100 pt-4">
+      <CardFooter className="flex items-center justify-between border-t border-slate-100 pt-4 sm:pt-4">
         <span className="text-[11px] text-slate-400 flex items-center gap-1">
           <LuCircleCheck className="size-3.5 text-teal-600" />
           نتیجه بررسی از طریق پیامک اطلاع‌رسانی می‌شود

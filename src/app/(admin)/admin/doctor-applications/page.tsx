@@ -1,4 +1,5 @@
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui";
+import { Suspense } from "react";
+import { AdminDoctorApplicationsContainer } from "@/features/admin";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -8,18 +9,16 @@ export const metadata: Metadata = {
 
 export default function AdminDoctorApplicationsPage() {
   return (
-    <Card className="border border-slate-100 shadow-xs">
-      <CardHeader>
-        <CardTitle>درخواست‌های عضویت پزشکان</CardTitle>
-        <CardDescription>
-          بررسی مدارک، احراز هویت شماره نظام پزشکی و تأیید یا رد درخواست‌ها
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <p className="text-xs text-slate-500">
-          جدول درخواست‌های در انتظار بررسی و سابقه درخواست‌ها به‌زودی در این بخش قرار می‌گیرد.
-        </p>
-      </CardContent>
-    </Card>
+    <Suspense
+      fallback={
+        <div className="flex flex-col gap-4 animate-pulse">
+          <div className="h-28 rounded-2xl bg-white border border-slate-100" />
+          <div className="h-10 rounded-xl bg-white border border-slate-100" />
+          <div className="h-44 rounded-2xl bg-white border border-slate-100" />
+        </div>
+      }
+    >
+      <AdminDoctorApplicationsContainer />
+    </Suspense>
   );
 }
