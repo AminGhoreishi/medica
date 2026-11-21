@@ -7,7 +7,7 @@ import {
 } from "react-icons/lu";
 import { Button } from "@/components/ui";
 import { UserDashboardAppointmentCardMeta } from "./UserDashboardAppointmentCardMeta";
-import { USER_DASHBOARD_APPOINTMENT_STATUS_CONFIG } from "../../constants";
+import { USER_DASHBOARD_APPOINTMENT_STATUS_CONFIG } from "../../../constants";
 import type { UserDashboardAppointmentCardProps } from "@/types";
 
 export const UserDashboardAppointmentCard = ({

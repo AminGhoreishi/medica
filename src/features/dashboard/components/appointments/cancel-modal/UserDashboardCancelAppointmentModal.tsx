@@ -13,7 +13,7 @@ import {
 } from "@/components/ui";
 import { UserDashboardCancelAppointmentSummary } from "./UserDashboardCancelAppointmentSummary";
 import { UserDashboardCancelAppointmentReasonField } from "./UserDashboardCancelAppointmentReasonField";
-import { cancelAppointmentAction } from "../../actions";
+import { cancelAppointmentAction } from "../../../actions";
 import type { UserDashboardCancelAppointmentModalProps } from "@/types";
 
 const CANCELLATION_REASONS = [

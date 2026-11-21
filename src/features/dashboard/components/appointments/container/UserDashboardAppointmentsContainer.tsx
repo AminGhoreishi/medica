@@ -2,12 +2,16 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { UserDashboardAppointmentsHeader } from "./UserDashboardAppointmentsHeader";
-import { UserDashboardAppointmentsFilterTabs } from "./UserDashboardAppointmentsFilterTabs";
-import { UserDashboardAppointmentsList } from "./UserDashboardAppointmentsList";
-import { UserDashboardAppointmentsPagination } from "./UserDashboardAppointmentsPagination";
-import { UserDashboardCancelAppointmentModal } from "./UserDashboardCancelAppointmentModal";
-import { useUserAppointments } from "../../hooks";
+import {
+  UserDashboardAppointmentsHeader,
+  UserDashboardAppointmentsFilterTabs,
+} from "../header";
+import {
+  UserDashboardAppointmentsList,
+  UserDashboardAppointmentsPagination,
+} from "../list";
+import { UserDashboardCancelAppointmentModal } from "../cancel-modal";
+import { useUserAppointments } from "../../../hooks";
 import type {
   UserDashboardAppointmentItem,
   UserDashboardAppointmentsContainerProps,

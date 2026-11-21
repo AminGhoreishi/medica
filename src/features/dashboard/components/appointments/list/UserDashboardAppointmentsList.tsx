@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LuCalendar, LuSearch } from "react-icons/lu";
-import { UserDashboardAppointmentCard } from "./UserDashboardAppointmentCard";
+import { UserDashboardAppointmentCard } from "../cards";
 import type { UserDashboardAppointmentsListProps } from "@/types";
 
 export const UserDashboardAppointmentsList = ({

@@ -119,3 +119,100 @@ export interface AdminDoctorApplicationsPageSearchParams {
 export interface AdminDoctorApplicationsPageProps {
   searchParams: Promise<AdminDoctorApplicationsPageSearchParams>;
 }
+
+export type AdminDoctorsFilterStatus = "all" | "verified" | "unverified";
+
+export interface AdminDoctorItem {
+  id: string;
+  userId?: string;
+  name: string;
+  specialty: string;
+  specialtySlug: string;
+  medicalCouncilCode?: string;
+  phone?: string;
+  location: string;
+  address?: string;
+  visitFee: number;
+  rating: string;
+  ratingValue: number;
+  reviewCount: string;
+  reviewCountValue: number;
+  imageUrl: string;
+  slug: string;
+  isVerified: boolean;
+  createdAt?: string;
+}
+
+export interface AdminDoctorsCounts {
+  all: number;
+  verified: number;
+  unverified: number;
+}
+
+export interface AdminDoctorsPagination {
+  page: number;
+  limit: number;
+  totalItems: number;
+  totalPages: number;
+}
+
+export interface AdminDoctorsData {
+  items: readonly AdminDoctorItem[];
+  counts: AdminDoctorsCounts;
+  pagination: AdminDoctorsPagination;
+}
+
+export type AdminDoctorsContainerProps = BaseComponentProps;
+
+export interface AdminDoctorsFilterTabsProps extends BaseComponentProps {
+  activeFilter: AdminDoctorsFilterStatus;
+  counts: AdminDoctorsCounts;
+}
+
+export interface AdminDoctorsTabItem {
+  id: AdminDoctorsFilterStatus;
+  label: string;
+  count: number;
+}
+
+export interface AdminDoctorsPaginationProps extends BaseComponentProps {
+  pagination: AdminDoctorsPagination;
+  activeFilter: AdminDoctorsFilterStatus;
+}
+
+export interface AdminDoctorCardProps extends BaseComponentProps {
+  doctor: AdminDoctorItem;
+  onActionSuccess?: () => void;
+}
+
+export interface AdminDoctorDetailsProps extends BaseComponentProps {
+  doctor: AdminDoctorItem;
+}
+
+export interface AdminDoctorActionsProps extends BaseComponentProps {
+  doctorId: string;
+  isVerified: boolean;
+  doctorSlug: string;
+  onSuccess?: () => void;
+}
+
+export type AdminDoctorCardSkeletonProps = BaseComponentProps;
+
+export type AdminDoctorsSkeletonProps = BaseComponentProps;
+
+export interface UseAdminDoctorsReturn {
+  data: AdminDoctorsData | null;
+  isLoading: boolean;
+  error: string | null;
+  activeFilter: AdminDoctorsFilterStatus;
+  refresh: () => void;
+}
+
+export interface AdminDoctorsPageSearchParams {
+  status?: string;
+  page?: string;
+}
+
+export interface AdminDoctorsPageProps {
+  searchParams: Promise<AdminDoctorsPageSearchParams>;
+}
