@@ -13,7 +13,6 @@ import type { AdminDoctorApplicationActionsProps } from "@/types";
 
 export const AdminDoctorApplicationActions = ({
   applicationId,
-  onSuccess,
   className,
 }: AdminDoctorApplicationActionsProps) => {
   const router = useRouter();
@@ -29,7 +28,6 @@ export const AdminDoctorApplicationActions = ({
         return;
       }
       router.refresh();
-      onSuccess?.();
     });
   };
 
@@ -42,7 +40,6 @@ export const AdminDoctorApplicationActions = ({
         return;
       }
       router.refresh();
-      onSuccess?.();
     });
   };
 

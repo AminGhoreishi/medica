@@ -1,75 +1,77 @@
-import { headers } from "next/headers";
+import { connectToDatabase } from "@/lib/db";
+import { DoctorApplication } from "@/models/DoctorApplication";
 import type {
   AdminDoctorApplicationsData,
   AdminDoctorApplicationsFilterStatus,
-  ApiResponse,
+  AdminDoctorApplicationItem,
+  IDoctorApplication,
 } from "@/types";
-
-const fallbackData: AdminDoctorApplicationsData = {
-  items: [],
-  counts: {
-    all: 0,
-    pending: 0,
-    approved: 0,
-    rejected: 0,
-  },
-  pagination: {
-    page: 1,
-    limit: 10,
-    totalItems: 0,
-    totalPages: 1,
-  },
-};
 
 export const getAdminDoctorApplications = async (
   filter: AdminDoctorApplicationsFilterStatus = "all",
   page: number = 1,
   limit: number = 10
 ): Promise<AdminDoctorApplicationsData> => {
-  const params = new URLSearchParams({
-    status: filter,
-    page: page.toString(),
-    limit: limit.toString(),
-  });
+  await connectToDatabase();
 
-  const apiBase =
-    process.env.NEXT_PUBLIC_API_URL ||
-    (process.env.NEXTAUTH_URL
-      ? `${process.env.NEXTAUTH_URL}/api`
-      : "http://localhost:3000/api");
+  const query = filter === "all" ? {} : { status: filter };
+  const skip = (page - 1) * limit;
 
-  const url = `${apiBase}/admin/doctor-applications?${params.toString()}`;
+  const [itemsDocs, allCount, pendingCount, approvedCount, rejectedCount] =
+    await Promise.all([
+      DoctorApplication.find(query)
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .lean<IDoctorApplication[]>(),
+      DoctorApplication.countDocuments({}),
+      DoctorApplication.countDocuments({ status: "pending" }),
+      DoctorApplication.countDocuments({ status: "approved" }),
+      DoctorApplication.countDocuments({ status: "rejected" }),
+    ]);
 
-  let cookieHeader = "";
-  try {
-    const headersList = await headers();
-    cookieHeader = headersList.get("cookie") ?? "";
-  } catch {
-    cookieHeader = "";
-  }
+  const totalFiltered =
+    filter === "all"
+      ? allCount
+      : filter === "pending"
+      ? pendingCount
+      : filter === "approved"
+      ? approvedCount
+      : rejectedCount;
 
-  try {
-    const res = await fetch(url, {
-      cache: "no-store",
-      headers: {
-        ...(cookieHeader ? { cookie: cookieHeader } : {}),
-      },
-    });
+  const totalPages = Math.ceil(totalFiltered / limit) || 1;
 
-    if (!res.ok) {
-      console.error("Failed to fetch doctor applications:", res.status, res.statusText);
-      return fallbackData;
-    }
+  const items: AdminDoctorApplicationItem[] = itemsDocs.map((doc) => ({
+    id: doc._id.toString(),
+    userId: doc.userId.toString(),
+    fullName: doc.fullName,
+    medicalCouncilCode: doc.medicalCouncilCode,
+    specialty: doc.specialty,
+    specialtySlug: doc.specialtySlug,
+    phone: doc.phone,
+    address: doc.address,
+    visitFee: doc.visitFee,
+    bioSummary: doc.bioSummary,
+    status: doc.status,
+    rejectionReason: doc.rejectionReason,
+    createdAt: doc.createdAt
+      ? new Date(doc.createdAt).toISOString()
+      : new Date().toISOString(),
+  }));
 
-    const json: ApiResponse<AdminDoctorApplicationsData> = await res.json();
-
-    if (!json.success || !json.data) {
-      return fallbackData;
-    }
-
-    return json.data;
-  } catch (error) {
-    console.error("Error calling doctor applications API endpoint:", error);
-    return fallbackData;
-  }
+  return {
+    items,
+    counts: {
+      all: allCount,
+      pending: pendingCount,
+      approved: approvedCount,
+      rejected: rejectedCount,
+    },
+    pagination: {
+      page,
+      limit,
+      totalItems: totalFiltered,
+      totalPages,
+    },
+  };
 };

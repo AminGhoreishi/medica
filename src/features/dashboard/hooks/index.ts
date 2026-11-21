@@ -1,2 +1,2 @@
-export * from "./useDashboard";
 export * from "./useUserAppointments";
+export * from "./useBecomeDoctorForm";

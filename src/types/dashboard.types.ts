@@ -1,3 +1,4 @@
+import type { UseFormRegister, FieldErrors } from "react-hook-form";
 import type { BaseComponentProps, BaseEntity } from "./common.types";
 import type { DoctorApplicationStatus } from "./doctor-application.types";
 
@@ -255,3 +256,29 @@ export interface UseUserAppointmentsReturn {
   refresh: () => void;
 }
 
+export interface UseBecomeDoctorFormReturn {
+  register: UseFormRegister<BecomeDoctorFormData>;
+  handleSubmit: (e?: React.BaseSyntheticEvent) => Promise<void>;
+  errors: FieldErrors<BecomeDoctorFormData>;
+  isSubmitting: boolean;
+  serverError: string | null;
+  successMessage: string | null;
+  currentSpecialty: string;
+  currentVisitFee: string;
+  handleSpecialtyChange: (value: string) => void;
+  handleVisitFeeChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+}
+
+export interface UserDashboardBecomeDoctorAlertsProps extends BaseComponentProps {
+  serverError: string | null;
+  successMessage: string | null;
+}
+
+export interface UserDashboardBecomeDoctorFieldsProps extends BaseComponentProps {
+  register: UseFormRegister<BecomeDoctorFormData>;
+  errors: FieldErrors<BecomeDoctorFormData>;
+  currentSpecialty: string;
+  currentVisitFee: string;
+  onSpecialtyChange: (value: string) => void;
+  onVisitFeeChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+}

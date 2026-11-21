@@ -17,7 +17,6 @@ import type { AdminDoctorApplicationCardProps } from "@/types";
 
 export const AdminDoctorApplicationCard = ({
   application,
-  onActionSuccess,
   className,
 }: AdminDoctorApplicationCardProps) => {
   const isApplicationPending = application.status === "pending";
@@ -69,7 +68,6 @@ export const AdminDoctorApplicationCard = ({
         {isApplicationPending && (
           <AdminDoctorApplicationActions
             applicationId={application.id}
-            onSuccess={onActionSuccess}
           />
         )}
       </CardContent>

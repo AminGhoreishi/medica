@@ -1,13 +1,21 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
+import useSWR from "swr";
 import type {
   ApiResponse,
   UseUserAppointmentsReturn,
   UserDashboardAppointmentsData,
   UserDashboardAppointmentsFilter,
 } from "@/types";
+
+const fetcher = async (url: string): Promise<ApiResponse<UserDashboardAppointmentsData>> => {
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error("خطا در دریافت لیست نوبت‌ها");
+  }
+  return res.json();
+};
 
 export const useUserAppointments = (): UseUserAppointmentsReturn => {
   const searchParams = useSearchParams();
@@ -19,61 +27,30 @@ export const useUserAppointments = (): UseUserAppointmentsReturn => {
 
   const currentPage = Math.max(1, parseInt(searchParams.get("page") ?? "1", 10) || 1);
 
-  const [data, setData] = useState<UserDashboardAppointmentsData | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [refreshKey, setRefreshKey] = useState(0);
+  const query = searchParams.toString();
+  const endpoint = query ? `/api/dashboard/appointments?${query}` : "/api/dashboard/appointments";
 
-  const refresh = useCallback(() => {
-    setRefreshKey((prev) => prev + 1);
-  }, []);
+  const { data: response, error: swrError, isLoading, mutate } = useSWR<
+    ApiResponse<UserDashboardAppointmentsData>
+  >(endpoint, fetcher, {
+    revalidateOnFocus: true,
+    keepPreviousData: true,
+  });
 
-  useEffect(() => {
-    const controller = new AbortController();
-
-    const fetchAppointments = async () => {
-      try {
-        setIsLoading(true);
-        setError(null);
-
-        const response = await fetch(
-          `/api/dashboard/appointments?${searchParams.toString()}`,
-          { signal: controller.signal }
-        );
-
-        if (!response.ok) {
-          throw new Error("خطا در دریافت لیست نوبت‌ها");
-        }
-
-        const json: ApiResponse<UserDashboardAppointmentsData> = await response.json();
-
-        if (json.success && json.data) {
-          setData(json.data);
-        } else {
-          setError(json.message ?? "خطایی در دریافت اطلاعات رخ داد.");
-        }
-      } catch (err) {
-        if ((err as Error).name !== "AbortError") {
-          setError("خطا در برقراری ارتباط با سرور");
-        }
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchAppointments();
-
-    return () => {
-      controller.abort();
-    };
-  }, [searchParams, refreshKey]);
+  const errorMessage = swrError
+    ? (swrError as Error).message || "خطا در برقراری ارتباط با سرور"
+    : response && !response.success
+    ? response.message || "خطایی در دریافت اطلاعات رخ داد."
+    : null;
 
   return {
-    data,
+    data: response?.data ?? null,
     isLoading,
-    error,
+    error: errorMessage,
     activeFilter,
     currentPage,
-    refresh,
+    refresh: () => {
+      mutate();
+    },
   };
 };
