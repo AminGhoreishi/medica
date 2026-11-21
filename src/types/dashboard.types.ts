@@ -181,3 +181,77 @@ export interface UserDashboardSpecialtyComboboxProps extends BaseComponentProps 
   error?: string;
 }
 
+export type UserDashboardAppointmentsFilter =
+  | "all"
+  | "confirmed"
+  | "completed"
+  | "cancelled";
+
+export interface UserDashboardAppointmentsContainerProps extends BaseComponentProps {
+  initialAppointments?: readonly UserDashboardAppointmentItem[];
+}
+
+export interface UserDashboardAppointmentsHeaderProps extends BaseComponentProps {
+  count: number;
+}
+
+export interface UserDashboardAppointmentsFilterTabsProps extends BaseComponentProps {
+  activeFilter: UserDashboardAppointmentsFilter;
+  onFilterChange: (filter: UserDashboardAppointmentsFilter) => void;
+  counts: Record<UserDashboardAppointmentsFilter, number>;
+}
+
+export interface UserDashboardAppointmentCardProps extends BaseComponentProps {
+  appointment: UserDashboardAppointmentItem;
+}
+
+export interface UserDashboardAppointmentCardMetaProps extends BaseComponentProps {
+  jalaliDate: string;
+  timeSlot: string;
+  clinicName: string;
+  clinicAddress: string;
+  trackingCode: string;
+  fee: number;
+}
+
+export interface UserDashboardAppointmentsListProps extends BaseComponentProps {
+  appointments: readonly UserDashboardAppointmentItem[];
+  isLoading?: boolean;
+}
+
+export type UserDashboardAppointmentsSkeletonProps = BaseComponentProps;
+
+export interface UserDashboardAppointmentsPagination {
+  page: number;
+  limit: number;
+  totalItems: number;
+  totalPages: number;
+}
+
+export interface UserDashboardAppointmentsCounts {
+  all: number;
+  confirmed: number;
+  completed: number;
+  cancelled: number;
+}
+
+export interface UserDashboardAppointmentsData {
+  items: readonly UserDashboardAppointmentItem[];
+  counts: UserDashboardAppointmentsCounts;
+  pagination: UserDashboardAppointmentsPagination;
+}
+
+export interface UserDashboardAppointmentsPaginationProps extends BaseComponentProps {
+  pagination: UserDashboardAppointmentsPagination;
+  activeFilter: UserDashboardAppointmentsFilter;
+}
+
+export interface UseUserAppointmentsReturn {
+  data: UserDashboardAppointmentsData | null;
+  isLoading: boolean;
+  error: string | null;
+  activeFilter: UserDashboardAppointmentsFilter;
+  currentPage: number;
+  refresh: () => void;
+}
+

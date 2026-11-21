@@ -1,4 +1,5 @@
 import type { Types } from "mongoose";
+import type { IDoctor } from "./doctors.types";
 
 export type AppointmentQueryFilter = Record<string, unknown>;
 
@@ -31,6 +32,11 @@ export interface IAppointment {
   cancelledAt?: Date;
   createdAt?: Date;
   updatedAt?: Date;
+}
+
+export interface PopulatedAppointment extends Omit<IAppointment, "doctorId" | "_id"> {
+  _id: Types.ObjectId | string;
+  doctorId?: IDoctor;
 }
 
 export interface BookingFormData {
