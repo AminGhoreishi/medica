@@ -216,3 +216,6 @@ export interface AdminDoctorsPageSearchParams {
 export interface AdminDoctorsPageProps {
   searchParams: Promise<AdminDoctorsPageSearchParams>;
 }
+
+export type AdminHeaderProps = BaseComponentProps;
+

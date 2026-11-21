@@ -306,3 +306,5 @@ export interface UserDashboardCancelAppointmentReasonFieldProps extends BaseComp
   onSelectedReasonChange: (reason: string) => void;
   onCustomReasonChange: (custom: string) => void;
 }
+
+export type UserDashboardHeaderProps = BaseComponentProps;
