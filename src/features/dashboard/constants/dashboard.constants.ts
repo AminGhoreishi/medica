@@ -1,4 +1,9 @@
-import type { UserDashboardAppointmentItem, UserDashboardNavItem } from "@/types";
+import { LuCircleCheck, LuCircleX, LuClock3 } from "react-icons/lu";
+import type {
+  UserDashboardAppointmentItem,
+  UserDashboardNavItem,
+  UserDashboardAppointmentStatus,
+} from "@/types";
 
 export const DEFAULT_USER_DASHBOARD_NAV_ITEMS: readonly UserDashboardNavItem[] = [
   {
@@ -47,6 +52,36 @@ export const BECOME_DOCTOR_SPECIALTY_OPTIONS: readonly { id: string; name: strin
   { id: "more", name: "سایر تخصص‌های پزشکی و جراحی" },
 ];
 
+export const USER_DASHBOARD_APPOINTMENT_STATUS_CONFIG: Record<
+  UserDashboardAppointmentStatus,
+  { bg: string; text: string; border: string; icon: React.ComponentType<{ className?: string }> }
+> = {
+  confirmed: {
+    bg: "bg-cyan-50",
+    text: "text-[#0096a6]",
+    border: "border-cyan-200/70",
+    icon: LuClock3,
+  },
+  completed: {
+    bg: "bg-emerald-50",
+    text: "text-emerald-700",
+    border: "border-emerald-200/70",
+    icon: LuCircleCheck,
+  },
+  cancelled: {
+    bg: "bg-rose-50",
+    text: "text-rose-700",
+    border: "border-rose-200/70",
+    icon: LuCircleX,
+  },
+  pending: {
+    bg: "bg-amber-50",
+    text: "text-amber-700",
+    border: "border-amber-200/70",
+    icon: LuClock3,
+  },
+};
+
 export const USER_DASHBOARD_STATIC_APPOINTMENTS: readonly UserDashboardAppointmentItem[] = [
   {
     id: "app-1",
@@ -58,43 +93,43 @@ export const USER_DASHBOARD_STATIC_APPOINTMENTS: readonly UserDashboardAppointme
     clinicAddress: "تهران، خیابان ولیعصر، بالاتر از توانیر، کوچه مروارید، پلاک ۱۲",
     jalaliDate: "۱۴۰۳/۰۹/۱۰",
     timeSlot: "۱۶:۳۰ - ۱۷:۰۰",
-    trackingCode: "MED-91024",
+    trackingCode: "MED-84920",
     status: "confirmed",
-    statusLabel: "تأیید شده و فعال",
+    statusLabel: "نوبت تأیید شده",
     serviceType: "ویزیت حضوری",
     fee: 450000,
   },
   {
     id: "app-2",
-    doctorName: "دکتر علی کریمی",
-    doctorSpecialty: "فوق تخصص گوارش و کبد",
+    doctorName: "دکتر رضا کریمی",
+    doctorSpecialty: "متخصص پوست، مو و زیبایی",
     doctorAvatar: "",
-    doctorSlug: "dr-ali-karimi",
-    clinicName: "بیمارستان مهراد",
-    clinicAddress: "تهران، خیابان مطهری، خیابان میرعماد، کوچه دوم",
+    doctorSlug: "dr-reza-karimi",
+    clinicName: "مرکز پوست و لیزر سپید",
+    clinicAddress: "تهران، شهرک غرب، بلوار دادمان، ساختمان پزشکان پارس",
     jalaliDate: "۱۴۰۳/۰۹/۱۴",
-    timeSlot: "۱۱:۰۰ - ۱۱:۳۰",
-    trackingCode: "MED-84210",
-    status: "confirmed",
-    statusLabel: "تأیید شده و فعال",
-    serviceType: "مشاوره آنلاین",
-    fee: 380000,
+    timeSlot: "۱۸:۰۰ - ۱۸:۳۰",
+    trackingCode: "MED-91024",
+    status: "pending",
+    statusLabel: "در انتظار مراجعه",
+    serviceType: "ویزیت حضوری",
+    fee: 500000,
   },
   {
     id: "app-3",
-    doctorName: "دکتر مریم رضایی",
-    doctorSpecialty: "متخصص پوست، مو و زیبایی",
+    doctorName: "دکتر مریم مهدوی",
+    doctorSpecialty: "متخصص زنان، زایمان و نازایی",
     doctorAvatar: "",
-    doctorSlug: "dr-maryam-rezaei",
-    clinicName: "مرکز لیزر و پوست آریا",
-    clinicAddress: "تهران، سعادت‌آباد، میدان کاج، مجتمع ابریشم، طبقه ۴",
+    doctorSlug: "dr-maryam-mahdavi",
+    clinicName: "مطب دکتر مهدوی",
+    clinicAddress: "تهران، خیابان شریعتی، بالاتر از پل رومی، ساختمان پزشکان ۱۰۲",
     jalaliDate: "۱۴۰۳/۰۸/۲۲",
-    timeSlot: "۱۸:۰۰ - ۱۸:۳۰",
+    timeSlot: "۱۱:۰۰ - ۱۱:۳۰",
     trackingCode: "MED-73190",
     status: "completed",
     statusLabel: "ویزیت انجام شده",
     serviceType: "ویزیت حضوری",
-    fee: 500000,
+    fee: 600000,
   },
   {
     id: "app-4",

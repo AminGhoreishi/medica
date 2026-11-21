@@ -3,52 +3,24 @@ import {
   LuStethoscope,
   LuRotateCcw,
   LuExternalLink,
-  LuCircleCheck,
-  LuCircleX,
-  LuClock3,
+  LuBan,
 } from "react-icons/lu";
+import { Button } from "@/components/ui";
 import { UserDashboardAppointmentCardMeta } from "./UserDashboardAppointmentCardMeta";
-import type {
-  UserDashboardAppointmentCardProps,
-  UserDashboardAppointmentStatus,
-} from "@/types";
-
-const STATUS_CONFIG: Record<
-  UserDashboardAppointmentStatus,
-  { bg: string; text: string; border: string; icon: React.ComponentType<{ className?: string }> }
-> = {
-  confirmed: {
-    bg: "bg-cyan-50",
-    text: "text-[#0096a6]",
-    border: "border-cyan-200/70",
-    icon: LuClock3,
-  },
-  completed: {
-    bg: "bg-emerald-50",
-    text: "text-emerald-700",
-    border: "border-emerald-200/70",
-    icon: LuCircleCheck,
-  },
-  cancelled: {
-    bg: "bg-rose-50",
-    text: "text-rose-700",
-    border: "border-rose-200/70",
-    icon: LuCircleX,
-  },
-  pending: {
-    bg: "bg-amber-50",
-    text: "text-amber-700",
-    border: "border-amber-200/70",
-    icon: LuClock3,
-  },
-};
+import { USER_DASHBOARD_APPOINTMENT_STATUS_CONFIG } from "../../constants";
+import type { UserDashboardAppointmentCardProps } from "@/types";
 
 export const UserDashboardAppointmentCard = ({
   appointment,
+  onCancelClick,
   className,
 }: UserDashboardAppointmentCardProps) => {
-  const statusConfig = STATUS_CONFIG[appointment.status] ?? STATUS_CONFIG.confirmed;
+  const statusConfig =
+    USER_DASHBOARD_APPOINTMENT_STATUS_CONFIG[appointment.status] ??
+    USER_DASHBOARD_APPOINTMENT_STATUS_CONFIG.confirmed;
   const StatusIcon = statusConfig.icon;
+  const canCancel =
+    appointment.status === "confirmed" || appointment.status === "pending";
 
   return (
     <div
@@ -95,6 +67,19 @@ export const UserDashboardAppointmentCard = ({
       />
 
       <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 mt-auto">
+        {canCancel && onCancelClick && (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => onCancelClick(appointment)}
+            className="text-rose-600 hover:text-rose-700 hover:bg-rose-50 border-rose-200 text-xs h-8 px-2.5 ml-auto"
+          >
+            <LuBan className="size-3.5 ml-1" />
+            <span>لغو نوبت</span>
+          </Button>
+        )}
+
         <Link
           href={`/doctor/${appointment.doctorSlug}`}
           className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-semibold transition-colors"

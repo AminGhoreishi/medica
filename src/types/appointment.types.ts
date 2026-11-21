@@ -60,3 +60,8 @@ export interface BookedSlotItem {
   jalaliDate: string;
   timeSlot: string;
 }
+
+export interface CancelAppointmentInput {
+  appointmentId: string;
+  reason?: string;
+}

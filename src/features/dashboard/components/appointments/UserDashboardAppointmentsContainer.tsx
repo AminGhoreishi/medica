@@ -1,12 +1,15 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { UserDashboardAppointmentsHeader } from "./UserDashboardAppointmentsHeader";
 import { UserDashboardAppointmentsFilterTabs } from "./UserDashboardAppointmentsFilterTabs";
 import { UserDashboardAppointmentsList } from "./UserDashboardAppointmentsList";
 import { UserDashboardAppointmentsPagination } from "./UserDashboardAppointmentsPagination";
+import { UserDashboardCancelAppointmentModal } from "./UserDashboardCancelAppointmentModal";
 import { useUserAppointments } from "../../hooks";
 import type {
+  UserDashboardAppointmentItem,
   UserDashboardAppointmentsContainerProps,
   UserDashboardAppointmentsFilter,
 } from "@/types";
@@ -15,7 +18,9 @@ export const UserDashboardAppointmentsContainer = ({
   className,
 }: UserDashboardAppointmentsContainerProps) => {
   const router = useRouter();
-  const { data, isLoading, error, activeFilter } = useUserAppointments();
+  const { data, isLoading, error, activeFilter, refresh } = useUserAppointments();
+  const [cancellingAppointment, setCancellingAppointment] =
+    useState<UserDashboardAppointmentItem | null>(null);
 
   const handleFilterChange = (filter: UserDashboardAppointmentsFilter) => {
     const params = new URLSearchParams();
@@ -56,7 +61,10 @@ export const UserDashboardAppointmentsContainer = ({
         </div>
       ) : (
         <>
-          <UserDashboardAppointmentsList appointments={appointments} />
+          <UserDashboardAppointmentsList
+            appointments={appointments}
+            onCancelClick={(app) => setCancellingAppointment(app)}
+          />
 
           {data?.pagination && (
             <UserDashboardAppointmentsPagination
@@ -66,6 +74,13 @@ export const UserDashboardAppointmentsContainer = ({
           )}
         </>
       )}
+
+      <UserDashboardCancelAppointmentModal
+        appointment={cancellingAppointment}
+        isOpen={Boolean(cancellingAppointment)}
+        onClose={() => setCancellingAppointment(null)}
+        onSuccess={refresh}
+      />
     </div>
   );
 };

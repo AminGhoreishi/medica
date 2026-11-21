@@ -204,6 +204,7 @@ export interface UserDashboardAppointmentsFilterTabsProps extends BaseComponentP
 
 export interface UserDashboardAppointmentCardProps extends BaseComponentProps {
   appointment: UserDashboardAppointmentItem;
+  onCancelClick?: (appointment: UserDashboardAppointmentItem) => void;
 }
 
 export interface UserDashboardAppointmentCardMetaProps extends BaseComponentProps {
@@ -218,6 +219,7 @@ export interface UserDashboardAppointmentCardMetaProps extends BaseComponentProp
 export interface UserDashboardAppointmentsListProps extends BaseComponentProps {
   appointments: readonly UserDashboardAppointmentItem[];
   isLoading?: boolean;
+  onCancelClick?: (appointment: UserDashboardAppointmentItem) => void;
 }
 
 export type UserDashboardAppointmentsSkeletonProps = BaseComponentProps;
@@ -281,4 +283,26 @@ export interface UserDashboardBecomeDoctorFieldsProps extends BaseComponentProps
   currentVisitFee: string;
   onSpecialtyChange: (value: string) => void;
   onVisitFeeChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+}
+
+export interface UserDashboardCancelAppointmentModalProps extends BaseComponentProps {
+  appointment: UserDashboardAppointmentItem | null;
+  isOpen: boolean;
+  onClose: () => void;
+  onSuccess: () => void;
+}
+
+export interface UserDashboardCancelAppointmentSummaryProps extends BaseComponentProps {
+  doctorName: string;
+  jalaliDate: string;
+  timeSlot: string;
+  trackingCode: string;
+}
+
+export interface UserDashboardCancelAppointmentReasonFieldProps extends BaseComponentProps {
+  reasons: readonly string[];
+  selectedReason: string;
+  customReason: string;
+  onSelectedReasonChange: (reason: string) => void;
+  onCustomReasonChange: (custom: string) => void;
 }

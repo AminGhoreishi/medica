@@ -5,6 +5,7 @@ import type { UserDashboardAppointmentsListProps } from "@/types";
 
 export const UserDashboardAppointmentsList = ({
   appointments,
+  onCancelClick,
   className,
 }: UserDashboardAppointmentsListProps) => {
   if (appointments.length === 0) {
@@ -44,6 +45,7 @@ export const UserDashboardAppointmentsList = ({
         <UserDashboardAppointmentCard
           key={appointment.id}
           appointment={appointment}
+          onCancelClick={onCancelClick}
         />
       ))}
     </div>
