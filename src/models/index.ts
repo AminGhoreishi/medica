@@ -4,3 +4,4 @@ export * from "./Appointment";
 export * from "./DoctorSchedule";
 export * from "./Bookmark";
 export * from "./DoctorApplication";
+export * from "./ContactMessage";

@@ -13,3 +13,4 @@ export * from "./dropdown-menu.types";
 export * from "./bookmark.types";
 export * from "./doctor-application.types";
 export * from "./admin.types";
+export * from "./contact.types";
