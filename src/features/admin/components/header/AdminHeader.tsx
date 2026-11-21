@@ -3,6 +3,7 @@ import Link from "next/link";
 import { LuShieldCheck, LuGlobe, LuLayoutDashboard } from "react-icons/lu";
 import { auth } from "@/auth";
 import { AuthButton, AuthButtonSkeleton } from "@/components";
+import { AdminMobileNav } from "./AdminMobileNav";
 import { cn } from "@/lib/utils";
 import type { AdminHeaderProps } from "@/types";
 
@@ -27,6 +28,8 @@ export const AdminHeader = ({ className }: AdminHeaderProps) => {
     >
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <div className="flex items-center gap-3">
+          <AdminMobileNav />
+
           <Link href="/admin" className="flex items-center gap-2.5 group">
             <div className="size-9 rounded-xl bg-linear-to-tr from-slate-900 to-indigo-900 text-white flex items-center justify-center font-bold shadow-xs group-hover:scale-105 transition-transform">
               <LuShieldCheck className="size-5" />
@@ -42,15 +45,15 @@ export const AdminHeader = ({ className }: AdminHeaderProps) => {
           <Link
             href="/"
             target="_blank"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 border border-slate-200 transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 border border-slate-200 transition-colors"
           >
             <LuGlobe className="size-3.5 text-slate-400" />
-            <span className="hidden sm:inline">مشاهده وب‌سایت</span>
+            <span>مشاهده وب‌سایت</span>
           </Link>
 
           <Link
             href="/dashboard"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-100 transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-100 transition-colors"
           >
             <LuLayoutDashboard className="size-3.5" />
             <span>داشبورد کاربری</span>

@@ -93,6 +93,7 @@ export interface UserDashboardSidebarProps extends BaseComponentProps {
 export interface UserDashboardSidebarNavProps extends BaseComponentProps {
   navItems?: readonly UserDashboardNavItem[];
   activeNavId?: UserDashboardNavId;
+  onItemClick?: () => void;
 }
 
 export interface UserDashboardStatsProps extends BaseComponentProps {
@@ -308,3 +309,7 @@ export interface UserDashboardCancelAppointmentReasonFieldProps extends BaseComp
 }
 
 export type UserDashboardHeaderProps = BaseComponentProps;
+
+export interface UserDashboardMobileNavProps extends BaseComponentProps {
+  navItems?: readonly UserDashboardNavItem[];
+}

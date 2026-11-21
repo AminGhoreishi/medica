@@ -3,6 +3,7 @@ import Link from "next/link";
 import { LuHeartPulse, LuSearch, LuGlobe } from "react-icons/lu";
 import { auth } from "@/auth";
 import { AuthButton, AuthButtonSkeleton } from "@/components";
+import { UserDashboardMobileNav } from "./UserDashboardMobileNav";
 import { cn } from "@/lib/utils";
 import type { UserDashboardHeaderProps } from "@/types";
 
@@ -24,6 +25,8 @@ export const UserDashboardHeader = ({
     >
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <div className="flex items-center gap-3">
+          <UserDashboardMobileNav />
+
           <Link href="/dashboard" className="flex items-center gap-2.5 group">
             <div className="size-9 rounded-xl bg-cyan-50 text-[#0096a6] flex items-center justify-center font-bold shadow-xs group-hover:scale-105 transition-transform">
               <LuHeartPulse className="size-5" />
@@ -46,10 +49,10 @@ export const UserDashboardHeader = ({
 
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 border border-slate-200 transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 border border-slate-200 transition-colors"
           >
             <LuGlobe className="size-3.5 text-slate-400" />
-            <span className="hidden sm:inline">صفحه اصلی</span>
+            <span>صفحه اصلی</span>
           </Link>
 
           <Suspense fallback={<AuthButtonSkeleton />}>

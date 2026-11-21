@@ -23,6 +23,7 @@ const NAV_ICONS: Record<AdminNavId, React.ComponentType<{ className?: string }>>
 
 export const AdminSidebarNav = ({
   navItems = DEFAULT_ADMIN_NAV_ITEMS,
+  onItemClick,
   className,
 }: AdminSidebarNavProps) => {
   const pathname = usePathname();
@@ -45,6 +46,7 @@ export const AdminSidebarNav = ({
           <Link
             key={item.id}
             href={item.href}
+            onClick={onItemClick}
             className={cn(
               "flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-150",
               isActive

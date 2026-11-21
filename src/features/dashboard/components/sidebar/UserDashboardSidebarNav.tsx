@@ -29,6 +29,7 @@ const NAV_ICONS: Record<UserDashboardNavId, React.ComponentType<{ className?: st
 
 export const UserDashboardSidebarNav = ({
   navItems = DEFAULT_USER_DASHBOARD_NAV_ITEMS,
+  onItemClick,
   className,
 }: UserDashboardSidebarNavProps) => {
   const pathname = usePathname();
@@ -46,6 +47,7 @@ export const UserDashboardSidebarNav = ({
           <Link
             key={item.id}
             href={item.href}
+            onClick={onItemClick}
             className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-150 ${
               isActive
                 ? "bg-[#0096a6] text-white shadow-xs"

@@ -29,6 +29,7 @@ export interface AdminSidebarProps extends BaseComponentProps {
 
 export interface AdminSidebarNavProps extends BaseComponentProps {
   navItems?: readonly AdminNavItem[];
+  onItemClick?: () => void;
 }
 
 export type AdminDoctorApplicationsFilterStatus =
@@ -218,4 +219,8 @@ export interface AdminDoctorsPageProps {
 }
 
 export type AdminHeaderProps = BaseComponentProps;
+
+export interface AdminMobileNavProps extends BaseComponentProps {
+  navItems?: readonly AdminNavItem[];
+}
 
