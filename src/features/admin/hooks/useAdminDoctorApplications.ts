@@ -1,13 +1,21 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
+import useSWR from "swr";
 import type {
   AdminDoctorApplicationsData,
   AdminDoctorApplicationsFilterStatus,
   ApiResponse,
   UseAdminDoctorApplicationsReturn,
 } from "@/types";
+
+const fetcher = async (url: string): Promise<ApiResponse<AdminDoctorApplicationsData>> => {
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error("خطا در دریافت لیست درخواست‌ها");
+  }
+  return res.json();
+};
 
 export const useAdminDoctorApplications = (): UseAdminDoctorApplicationsReturn => {
   const searchParams = useSearchParams();
@@ -17,60 +25,31 @@ export const useAdminDoctorApplications = (): UseAdminDoctorApplicationsReturn =
       ? rawStatus
       : "all";
 
-  const [data, setData] = useState<AdminDoctorApplicationsData | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [refreshKey, setRefreshKey] = useState(0);
+  const query = searchParams.toString();
+  const endpoint = query
+    ? `/api/admin/doctor-applications?${query}`
+    : "/api/admin/doctor-applications";
 
-  const refresh = useCallback(() => {
-    setRefreshKey((prev) => prev + 1);
-  }, []);
+  const { data: response, error: swrError, isLoading, mutate } = useSWR<
+    ApiResponse<AdminDoctorApplicationsData>
+  >(endpoint, fetcher, {
+    revalidateOnFocus: true,
+    keepPreviousData: true,
+  });
 
-  useEffect(() => {
-    const controller = new AbortController();
-
-    const fetchApplications = async () => {
-      try {
-        setIsLoading(true);
-        setError(null);
-
-        const response = await fetch(
-          `/api/admin/doctor-applications?${searchParams.toString()}`,
-          { signal: controller.signal }
-        );
-
-        if (!response.ok) {
-          throw new Error("خطا در دریافت لیست درخواست‌ها");
-        }
-
-        const json: ApiResponse<AdminDoctorApplicationsData> = await response.json();
-
-        if (json.success && json.data) {
-          setData(json.data);
-        } else {
-          setError(json.message ?? "خطایی در دریافت اطلاعات رخ داد.");
-        }
-      } catch (err) {
-        if ((err as Error).name !== "AbortError") {
-          setError("خطا در برقراری ارتباط با سرور");
-        }
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchApplications();
-
-    return () => {
-      controller.abort();
-    };
-  }, [searchParams, refreshKey]);
+  const errorMessage = swrError
+    ? (swrError as Error).message || "خطا در برقراری ارتباط با سرور"
+    : response && !response.success
+    ? response.message || "خطایی در دریافت اطلاعات رخ داد."
+    : null;
 
   return {
-    data,
+    data: response?.data ?? null,
     isLoading,
-    error,
+    error: errorMessage,
     activeFilter,
-    refresh,
+    refresh: () => {
+      mutate();
+    },
   };
 };

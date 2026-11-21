@@ -1,3 +1,5 @@
+"use client";
+
 import { LuInbox, LuStethoscope } from "react-icons/lu";
 import {
   Card,
@@ -8,17 +10,25 @@ import {
 } from "@/components/ui";
 import { AdminDoctorApplicationsFilterTabs } from "./AdminDoctorApplicationsFilterTabs";
 import { AdminDoctorApplicationCard } from "./AdminDoctorApplicationCard";
+import { AdminDoctorApplicationCardSkeleton } from "./AdminDoctorApplicationCardSkeleton";
 import { AdminDoctorApplicationsPagination } from "./AdminDoctorApplicationsPagination";
+import { useAdminDoctorApplications } from "../../hooks";
 import { cn } from "@/lib/utils";
 import type { AdminDoctorApplicationsContainerProps } from "@/types";
 
 export const AdminDoctorApplicationsContainer = ({
-  data,
-  activeFilter,
   className,
 }: AdminDoctorApplicationsContainerProps) => {
-  const items = data.items;
-  const counts = data.counts;
+  const { data, isLoading, error, activeFilter, refresh } =
+    useAdminDoctorApplications();
+
+  const items = data?.items ?? [];
+  const counts = data?.counts ?? {
+    all: 0,
+    pending: 0,
+    approved: 0,
+    rejected: 0,
+  };
 
   return (
     <div className={cn("flex flex-col gap-6", className)} dir="rtl">
@@ -43,7 +53,17 @@ export const AdminDoctorApplicationsContainer = ({
         counts={counts}
       />
 
-      {items.length === 0 ? (
+      {isLoading ? (
+        <div className="flex flex-col gap-4">
+          <AdminDoctorApplicationCardSkeleton />
+          <AdminDoctorApplicationCardSkeleton />
+          <AdminDoctorApplicationCardSkeleton />
+        </div>
+      ) : error ? (
+        <Card className="border border-rose-100 bg-rose-50/50 p-6 text-center">
+          <p className="text-sm font-medium text-rose-600">{error}</p>
+        </Card>
+      ) : items.length === 0 ? (
         <Card className="border border-slate-100 shadow-xs py-12 text-center">
           <CardContent className="flex flex-col items-center justify-center gap-3">
             <div className="size-12 rounded-2xl bg-slate-50 text-slate-400 flex items-center justify-center">
@@ -63,10 +83,11 @@ export const AdminDoctorApplicationsContainer = ({
             <AdminDoctorApplicationCard
               key={application.id}
               application={application}
+              onActionSuccess={refresh}
             />
           ))}
 
-          {data.pagination && (
+          {data?.pagination && (
             <AdminDoctorApplicationsPagination
               pagination={data.pagination}
               activeFilter={activeFilter}

@@ -73,10 +73,7 @@ export interface AdminDoctorApplicationsData {
   pagination: AdminDoctorApplicationsPagination;
 }
 
-export interface AdminDoctorApplicationsContainerProps extends BaseComponentProps {
-  data: AdminDoctorApplicationsData;
-  activeFilter: AdminDoctorApplicationsFilterStatus;
-}
+export type AdminDoctorApplicationsContainerProps = BaseComponentProps;
 
 export interface AdminDoctorApplicationsFilterTabsProps extends BaseComponentProps {
   activeFilter: AdminDoctorApplicationsFilterStatus;
@@ -90,6 +87,7 @@ export interface AdminDoctorApplicationsPaginationProps extends BaseComponentPro
 
 export interface AdminDoctorApplicationCardProps extends BaseComponentProps {
   application: AdminDoctorApplicationItem;
+  onActionSuccess?: () => void;
 }
 
 export interface AdminDoctorApplicationDetailsProps extends BaseComponentProps {
@@ -98,7 +96,12 @@ export interface AdminDoctorApplicationDetailsProps extends BaseComponentProps {
 
 export interface AdminDoctorApplicationActionsProps extends BaseComponentProps {
   applicationId: string;
+  onSuccess?: () => void;
 }
+
+export type AdminDoctorApplicationCardSkeletonProps = BaseComponentProps;
+
+export type AdminDoctorApplicationsSkeletonProps = BaseComponentProps;
 
 export interface UseAdminDoctorApplicationsReturn {
   data: AdminDoctorApplicationsData | null;
