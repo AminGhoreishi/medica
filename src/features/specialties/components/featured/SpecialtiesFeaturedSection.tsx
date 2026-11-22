@@ -51,7 +51,7 @@ export const SpecialtiesFeaturedSection = ({
               <span className="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-[#0096a6] transition-colors line-clamp-1">
                 {item.title}
               </span>
-              <span className="text-[11px] text-slate-400 font-medium">
+              <span className="text-[11px] text-slate-400 font-medium font-dana ss02">
                 {item.doctorCount}
               </span>
             </div>

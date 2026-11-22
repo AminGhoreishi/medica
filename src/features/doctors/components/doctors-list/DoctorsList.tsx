@@ -69,7 +69,7 @@ export const DoctorsList = ({ className }: DoctorsListProps) => {
           <h2 className="text-base sm:text-lg font-bold text-slate-900">
             {currentSpecialty?.slug ? `پزشکان ${currentSpecialty.name}` : "لیست تمام پزشکان"}
           </h2>
-          <span className="text-xs bg-blue-50 text-blue-600 font-bold px-2.5 py-0.5 rounded-full">
+          <span className="text-xs bg-blue-50 text-blue-600 font-bold px-2.5 py-0.5 rounded-full font-dana ss02">
             {isLoading ? "..." : `${toPersianDigits(totalCount)} پزشک`}
           </span>
         </div>

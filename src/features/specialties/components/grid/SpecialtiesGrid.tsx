@@ -34,7 +34,11 @@ export const SpecialtiesGrid = ({
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between text-xs text-slate-500 px-1">
         <span>
-          نمایش <strong className="text-slate-800 font-bold">{specialties.length}</strong> تخصص
+          نمایش{" "}
+          <strong className="text-slate-800 font-bold font-dana ss02">
+            {specialties.length}
+          </strong>{" "}
+          تخصص
         </span>
       </div>
 

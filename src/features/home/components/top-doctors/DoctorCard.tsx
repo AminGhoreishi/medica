@@ -42,20 +42,20 @@ export const DoctorCard = ({ doctor }: DoctorCardProps) => {
 
         <p className="text-[#0096a6] font-semibold text-xs text-center mt-1">{doctor.specialty}</p>
 
-        <div className="flex items-center justify-center gap-1.5 text-xs text-slate-500 mt-2 font-dana">
+        <div className="flex items-center justify-center gap-1.5 text-xs text-slate-500 mt-2 font-dana ss02">
           <span className="text-slate-400 text-[11px]">({doctor.reviewCount} نظر)</span>
           <span className="font-bold text-slate-700">{doctor.rating}</span>
           <FaStar className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
         </div>
 
-        <div className="flex items-center justify-center gap-1 text-xs text-slate-500 mt-2.5 font-dana">
+        <div className="flex items-center justify-center gap-1 text-xs text-slate-500 mt-2.5 font-dana ss02">
           <LuMapPin className="w-3.5 h-3.5 text-[#0096a6] shrink-0" />
           <span className="text-[11px] sm:text-xs text-slate-500 truncate max-w-[170px]">
             {doctor.location}
           </span>
         </div>
 
-        <div className="flex items-center justify-center gap-1 text-xs text-slate-500 mt-1.5 font-dana">
+        <div className="flex items-center justify-center gap-1 text-xs text-slate-500 mt-1.5 font-dana ss02">
           <LuCalendar className="w-3.5 h-3.5 text-[#0096a6] shrink-0" />
           <span className="text-[11px] sm:text-xs text-slate-500">{doctor.firstAvailableDate}</span>
         </div>

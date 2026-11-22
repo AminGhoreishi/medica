@@ -31,7 +31,7 @@ export const DoctorsCard = ({ doctor, className }: DoctorsCardProps) => {
           {doctor.specialty}
         </p>
 
-        <div className="flex items-center justify-center gap-1.5 text-xs text-slate-500 mt-2 font-dana">
+        <div className="flex items-center justify-center gap-1.5 text-xs text-slate-500 mt-2 font-dana ss02">
           <span className="text-slate-400 text-[11px]">({doctor.reviewCount} نظر)</span>
           <span className="font-bold text-slate-700">{doctor.rating}</span>
           <FaStar className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />

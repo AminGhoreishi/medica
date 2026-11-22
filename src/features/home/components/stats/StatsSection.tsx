@@ -38,7 +38,7 @@ export const StatsSection = () => {
                   index < STATS_DATA.length - 1 ? "md:border-l md:border-white/15" : ""
                 }`}
               >
-                <span className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white font-dana tracking-tight">
+                <span className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white font-dana ss02 tracking-tight">
                   {stat.value}
                 </span>
 

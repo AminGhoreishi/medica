@@ -17,7 +17,7 @@ export const PopularDoctorCard = ({ doctor }: PopularDoctorCardProps) => {
             className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
           />
 
-          <div className="absolute top-2.5 right-2.5 bg-[#0096a6] text-white px-2 py-0.5 rounded-full flex items-center gap-1 shadow-xs font-dana text-xs font-bold z-10">
+          <div className="absolute top-2.5 right-2.5 bg-[#0096a6] text-white px-2 py-0.5 rounded-full flex items-center gap-1 shadow-xs font-dana ss02 text-xs font-bold z-10">
             <span>{doctor.rating}</span>
             <FaStar className="w-3 h-3 text-amber-300 fill-amber-300" />
           </div>
@@ -31,7 +31,7 @@ export const PopularDoctorCard = ({ doctor }: PopularDoctorCardProps) => {
           {doctor.specialty}
         </p>
 
-        <div className="flex items-center justify-center gap-1 text-xs text-slate-400 mt-2 font-dana">
+        <div className="flex items-center justify-center gap-1 text-xs text-slate-400 mt-2 font-dana ss02">
           <LuMapPin className="w-3.5 h-3.5 text-[#0096a6] shrink-0" />
           <span className="text-[11px] sm:text-xs text-slate-400 truncate max-w-[180px]">
             {doctor.location}

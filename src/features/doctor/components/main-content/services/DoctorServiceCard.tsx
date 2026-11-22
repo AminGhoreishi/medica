@@ -48,7 +48,7 @@ export const DoctorServiceCard = ({ service, isSelected, onSelect }: DoctorServi
             isSelected ? "bg-blue-500" : "border border-slate-300"
           }`}
         />
-        <span className="text-xs sm:text-sm font-semibold text-slate-700 font-dana">{price}</span>
+        <span className="text-xs sm:text-sm font-semibold text-slate-700 font-dana ss02">{price}</span>
       </div>
     </button>
   );

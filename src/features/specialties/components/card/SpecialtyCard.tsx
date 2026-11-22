@@ -28,7 +28,7 @@ export const SpecialtyCard = ({ specialty }: SpecialtyCardProps) => {
             <h3 className="text-base sm:text-lg font-bold text-slate-800 group-hover:text-[#0096a6] transition-colors">
               {specialty.title}
             </h3>
-            <span className="text-xs font-semibold text-[#0096a6] bg-cyan-50/70 px-2 py-0.5 rounded-md w-fit">
+            <span className="text-xs font-semibold text-[#0096a6] bg-cyan-50/70 px-2 py-0.5 rounded-md w-fit font-dana ss02">
               {specialty.doctorCount}
             </span>
           </div>

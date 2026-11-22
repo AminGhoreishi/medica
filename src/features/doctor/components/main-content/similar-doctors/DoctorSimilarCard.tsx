@@ -27,7 +27,7 @@ export const DoctorSimilarCard = ({ doctor, className }: DoctorSimilarCardProps)
 
         <p className="text-xs text-slate-500 font-medium text-center mt-1">{specialty}</p>
 
-        <div className="flex items-center justify-center gap-1.5 text-xs text-slate-500 font-dana mt-2.5">
+        <div className="flex items-center justify-center gap-1.5 text-xs text-slate-500 font-dana ss02 mt-2.5">
           <FaStar className="w-3.5 h-3.5 text-amber-400 fill-amber-400 shrink-0" />
           <span className="font-bold text-slate-700">{rating}</span>
           <span className="w-1 h-1 rounded-full bg-blue-400 shrink-0" />

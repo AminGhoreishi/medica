@@ -71,6 +71,16 @@ export interface DoctorsSearchBannerProps {
   defaultQuery?: string;
 }
 
+export interface DoctorCityItem {
+  id: string;
+  name: string;
+  slug: string;
+}
+
+export interface DoctorsCitiesFilterProps {
+  className?: string;
+}
+
 export interface DoctorsSpecialtiesFilterProps {
   className?: string;
 }

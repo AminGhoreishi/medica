@@ -9,6 +9,9 @@
 
 body {
   font-family: var(--font-sans);
+  -moz-font-feature-settings: "ss02";
+  -webkit-font-feature-settings: "ss02";
+  font-feature-settings: "ss02";
 }
 
 @utility ss02 {

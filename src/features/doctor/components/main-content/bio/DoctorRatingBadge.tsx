@@ -8,7 +8,7 @@ export const DoctorRatingBadge = ({ ratingInfo, className }: DoctorRatingBadgePr
 
   return (
     <div
-      className={`flex items-center gap-1.5 text-xs text-slate-500 font-dana flex-wrap ${className ?? ""}`}
+      className={`flex items-center gap-1.5 text-xs text-slate-500 font-dana ss02 flex-wrap ${className ?? ""}`}
     >
       <span className="font-bold text-slate-800 text-sm">{rating}</span>
 

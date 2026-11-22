@@ -23,7 +23,7 @@ export const DoctorWorkingHoursCard = ({ dayItem, className }: DoctorWorkingHour
     >
       <span className="font-bold text-xs sm:text-sm text-slate-800">{dayItem.day}</span>
       {dayItem.hours && (
-        <span className="text-[11px] sm:text-xs text-emerald-600 font-semibold font-dana mt-1">
+        <span className="text-[11px] sm:text-xs text-emerald-600 font-semibold font-dana ss02 mt-1">
           {dayItem.hours}
         </span>
       )}

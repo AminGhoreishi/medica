@@ -1,4 +1,21 @@
-import type { DoctorSpecialtyItem, DoctorListingItem, DoctorSortOption } from "@/types";
+import type {
+  DoctorSpecialtyItem,
+  DoctorListingItem,
+  DoctorSortOption,
+  DoctorCityItem,
+} from "@/types";
+
+export const DOCTORS_CITIES: readonly DoctorCityItem[] = [
+  { id: "all", name: "همه شهرها", slug: "" },
+  { id: "tehran", name: "تهران", slug: "tehran" },
+  { id: "mashhad", name: "مشهد", slug: "mashhad" },
+  { id: "isfahan", name: "اصفهان", slug: "isfahan" },
+  { id: "shiraz", name: "شیراز", slug: "shiraz" },
+  { id: "tabriz", name: "تبریز", slug: "tabriz" },
+  { id: "karaj", name: "کرج", slug: "karaj" },
+  { id: "qom", name: "قم", slug: "qom" },
+  { id: "ahvaz", name: "اهواز", slug: "ahvaz" },
+];
 
 export const DOCTORS_SORT_OPTIONS: readonly DoctorSortOption[] = [
   { label: "پربازدیدترین", value: "most-visited" },

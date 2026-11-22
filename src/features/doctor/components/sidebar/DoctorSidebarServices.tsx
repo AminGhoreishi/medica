@@ -8,7 +8,7 @@ export const DoctorSidebarServices = ({ services }: DoctorSidebarServicesProps) 
         {services.map((service) => (
           <div key={service.id} className="flex items-center justify-between text-xs py-0.5">
             <span className="text-slate-600 font-medium">{service.title}</span>
-            <span className="text-slate-800 font-bold font-dana">{service.price}</span>
+            <span className="text-slate-800 font-bold font-dana ss02">{service.price}</span>
           </div>
         ))}
       </div>

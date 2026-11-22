@@ -68,7 +68,12 @@ export const DoctorsPagination = ({
 
             return (
               <PaginationItem key={item}>
-                <PaginationLink href={createPageUrl(item)} isActive={isActive} scroll={false}>
+                <PaginationLink
+                  href={createPageUrl(item)}
+                  isActive={isActive}
+                  scroll={false}
+                  className="font-dana ss02"
+                >
                   {toPersianDigits(item)}
                 </PaginationLink>
               </PaginationItem>
