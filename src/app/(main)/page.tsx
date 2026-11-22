@@ -1,9 +1,11 @@
+import { Suspense } from "react";
 import {
   HeroSection,
   StatsSection,
   SpecialtiesSection,
   TopDoctorsSection,
   PopularDoctorsSection,
+  PopularDoctorsSkeleton,
   BookingStepsSection,
   BlogSection,
   FaqSection,
@@ -16,7 +18,9 @@ export default function Home() {
       <SpecialtiesSection />
       <TopDoctorsSection />
       <BookingStepsSection />
-      <PopularDoctorsSection />
+      <Suspense fallback={<PopularDoctorsSkeleton />}>
+        <PopularDoctorsSection />
+      </Suspense>
       <StatsSection />
       <BlogSection />
       <FaqSection />

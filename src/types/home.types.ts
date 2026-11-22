@@ -73,6 +73,12 @@ export interface TopDoctorsSliderProps {
   doctors: readonly TopDoctorItem[];
 }
 
+export interface PopularDoctorService {
+  id: string;
+  title: string;
+  price: string;
+}
+
 export interface PopularDoctorItem {
   id: string;
   name: string;
@@ -81,6 +87,13 @@ export interface PopularDoctorItem {
   location: string;
   imageUrl: string;
   href: string;
+  medicalCouncilCode?: string;
+  isVerified?: boolean;
+  experience?: string;
+  reviewCount?: string;
+  satisfactionText?: string;
+  appointmentsText?: string;
+  services?: readonly PopularDoctorService[];
 }
 
 export interface PopularDoctorCardProps {
@@ -89,6 +102,10 @@ export interface PopularDoctorCardProps {
 
 export interface PopularDoctorsSliderProps {
   doctors: readonly PopularDoctorItem[];
+}
+
+export interface PopularDoctorsSectionProps {
+  doctors?: readonly PopularDoctorItem[];
 }
 
 export interface FaqItem {

@@ -62,7 +62,7 @@ export const PopularDoctorsSlider = ({ doctors }: PopularDoctorsSliderProps) => 
             {doctors.map((doctor) => (
               <div
                 key={doctor.id}
-                className="flex-[0_0_88%] sm:flex-[0_0_48%] md:flex-[0_0_32%] lg:flex-[0_0_25%] min-w-0 pr-4"
+                className="flex-[0_0_86%] sm:flex-[0_0_48%] md:flex-[0_0_34%] lg:flex-[0_0_26%] xl:flex-[0_0_25%] min-w-0 pr-4"
               >
                 <PopularDoctorCard doctor={doctor} />
               </div>

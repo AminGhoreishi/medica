@@ -1,64 +1,16 @@
 import { PopularDoctorsSlider } from "./PopularDoctorsSlider";
-import type { PopularDoctorItem } from "@/types";
+import { getPopularDoctors } from "../../services";
+import type { PopularDoctorsSectionProps } from "@/types";
 
-const POPULAR_DOCTORS: readonly PopularDoctorItem[] = [
-  {
-    id: "pop-doc-1",
-    name: "دکتر آزاده محمدی",
-    specialty: "متخصص پوست و مو",
-    rating: "۴.۷",
-    location: "اصفهان، کلینیک آفتاب",
-    imageUrl: "/images/doctor-mohammadi.jpg",
-    href: "/doctors/azadeh-mohammadi",
-  },
-  {
-    id: "pop-doc-2",
-    name: "دکتر مهدی کاظمی",
-    specialty: "متخصص داخلی",
-    rating: "۴.۸",
-    location: "مشهد، بیمارستان امام رضا",
-    imageUrl: "/images/doctor-kazemi.jpg",
-    href: "/doctors/mehdi-kazemi",
-  },
-  {
-    id: "pop-doc-3",
-    name: "دکتر نرگس سلیمانی",
-    specialty: "متخصص زنان و زایمان",
-    rating: "۴.۸",
-    location: "شیراز، کلینیک مهر",
-    imageUrl: "/images/doctor-soleimani.jpg",
-    href: "/doctors/narges-soleimani",
-  },
-  {
-    id: "pop-doc-4",
-    name: "دکتر حمید نادری",
-    specialty: "متخصص قلب و عروق",
-    rating: "۴.۹",
-    location: "تهران، بیمارستان قلب",
-    imageUrl: "/images/doctor-naderi.jpg",
-    href: "/doctors/hamid-naderi",
-  },
-  {
-    id: "pop-doc-5",
-    name: "دکتر سارا شمس",
-    specialty: "متخصص ارتوپدی",
-    rating: "۴.۹",
-    location: "تبریز، مرکز درمانی آریا",
-    imageUrl: "/images/doctor-ahmadi.jpg",
-    href: "/doctors/sara-shams",
-  },
-  {
-    id: "pop-doc-6",
-    name: "دکتر رضا مرادی",
-    specialty: "متخصص گوارش و کبد",
-    rating: "۴.۸",
-    location: "رشت، کلینیک سلامت",
-    imageUrl: "/images/doctor-rezaei.jpg",
-    href: "/doctors/reza-moradi",
-  },
-];
+export const PopularDoctorsSection = async ({
+  doctors: propDoctors,
+}: PopularDoctorsSectionProps = {}) => {
+  const doctors = propDoctors ?? (await getPopularDoctors());
 
-export const PopularDoctorsSection = () => {
+  if (!doctors || doctors.length === 0) {
+    return null;
+  }
+
   return (
     <section className="py-12 sm:py-16 overflow-hidden" dir="rtl">
       <div className="container mx-auto">
@@ -71,7 +23,7 @@ export const PopularDoctorsSection = () => {
           </p>
         </div>
 
-        <PopularDoctorsSlider doctors={POPULAR_DOCTORS} />
+        <PopularDoctorsSlider doctors={doctors} />
       </div>
     </section>
   );
