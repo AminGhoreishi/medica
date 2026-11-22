@@ -10,8 +10,8 @@ import type { DoctorsSearchBannerProps } from "@/types";
 export const DoctorsSearchBanner = ({ className, defaultQuery = "" }: DoctorsSearchBannerProps) => {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const initialQuery = searchParams.get("q") ?? defaultQuery;
-  const [query, setQuery] = useState(initialQuery);
+  const queryParam = searchParams.get("q") ?? defaultQuery;
+  const [query, setQuery] = useState(queryParam);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -61,6 +61,7 @@ export const DoctorsSearchBanner = ({ className, defaultQuery = "" }: DoctorsSea
           </p>
 
           <form
+            key={queryParam}
             onSubmit={handleSubmit}
             className="w-full bg-white rounded-full p-1.5 sm:p-2 border border-slate-200/80 shadow-md shadow-sky-900/5 flex items-center transition-all focus-within:ring-2 focus-within:ring-blue-500/20 focus-within:border-blue-400"
           >

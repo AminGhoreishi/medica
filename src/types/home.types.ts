@@ -17,6 +17,13 @@ export interface SearchOption {
   value: string;
 }
 
+export interface HeroSearchSelectFieldProps {
+  value: string;
+  placeholder: string;
+  options: readonly SearchOption[];
+  onChange: (value: string) => void;
+}
+
 export interface SpecialtyItem {
   id: string;
   title: string;

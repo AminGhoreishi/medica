@@ -8,3 +8,4 @@ export * from "./DropdownMenu";
 export * from "./Dialog";
 export * from "./Card";
 export * from "./Textarea";
+export * from "./Select";

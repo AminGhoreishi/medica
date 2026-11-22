@@ -59,6 +59,8 @@ export interface IDoctor {
 export interface DoctorsFilterParams {
   q?: string;
   specialty?: string;
+  city?: string;
+  insurance?: string;
   sort?: string;
   page?: number;
   limit?: number;
