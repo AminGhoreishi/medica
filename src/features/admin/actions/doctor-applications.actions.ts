@@ -91,7 +91,7 @@ export const approveDoctorApplicationAction = async (
         address: application.address,
         phone: application.phone,
         visitFee: application.visitFee,
-        imageUrl: session.user.image || "/images/doctor-mahdavi.png",
+        imageUrl: session.user.image || "/images/doctor-mahdavi-hd.jpg",
         slug: doctorSlug,
         medicalCouncilCode: application.medicalCouncilCode,
         bioSummary:

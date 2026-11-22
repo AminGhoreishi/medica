@@ -13,7 +13,7 @@ export const DEFAULT_DOCTOR_DATA: DoctorProfileData = {
   name: "دکتر پرویز مهدوی",
   specialty: "روانپزشک، متخصص اعصاب و روان",
   medicalCouncilCode: "۱۲۳۴۵",
-  imageUrl: "/images/doctor-mahdavi.png",
+  imageUrl: "/images/doctor-mahdavi-hd.jpg",
   isVerified: true,
   highlights: [
     {

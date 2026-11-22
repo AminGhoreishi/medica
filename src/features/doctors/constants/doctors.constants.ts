@@ -45,7 +45,7 @@ export const MOCK_DOCTORS_LIST: readonly DoctorListingItem[] = [
     reviewCount: "۱۲۴",
     location: "تهران، خیابان ولیعصر",
     firstAvailableDate: "اولین نوبت: فردا",
-    imageUrl: "/images/doctor-mahdavi.png",
+    imageUrl: "/images/doctor-mahdavi-hd.jpg",
     slug: "parviz-mahdavi",
   },
   {
