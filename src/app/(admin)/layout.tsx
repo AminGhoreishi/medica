@@ -6,7 +6,7 @@ export default function AdminLayout({ children }: WithChildrenProps) {
     <div className="min-h-screen flex flex-col bg-slate-50/70" dir="rtl">
       <AdminHeader />
       <main className="flex-1 py-8 px-4 sm:px-6 lg:px-8">
-        <div className="container mx-auto max-w-7xl font-dana">
+        <div className="container mx-auto  font-dana">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
             <div className="hidden md:block md:col-span-5 lg:col-span-4 xl:col-span-3 md:sticky md:top-20">
               <AdminSidebar />

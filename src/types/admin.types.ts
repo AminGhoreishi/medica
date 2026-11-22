@@ -1,5 +1,6 @@
 import type { BaseComponentProps } from "./common.types";
 import type { DoctorApplicationStatus } from "./doctor-application.types";
+import type { UserRole } from "./auth.types";
 
 export type AdminNavId =
   | "overview"
@@ -223,4 +224,106 @@ export type AdminHeaderProps = BaseComponentProps;
 export interface AdminMobileNavProps extends BaseComponentProps {
   navItems?: readonly AdminNavItem[];
 }
+
+export type AdminUsersFilterRole = "all" | "user" | "doctor" | "admin";
+
+export interface AdminUserItem {
+  id: string;
+  name: string;
+  lastName: string;
+  phone: string;
+  email?: string;
+  role: UserRole;
+  createdAt?: string;
+}
+
+export interface AdminUsersCounts {
+  all: number;
+  user: number;
+  doctor: number;
+  admin: number;
+}
+
+export interface AdminUsersPagination {
+  page: number;
+  limit: number;
+  totalItems: number;
+  totalPages: number;
+}
+
+export interface AdminUserData {
+  items: readonly AdminUserItem[];
+  counts: AdminUsersCounts;
+  pagination: AdminUsersPagination;
+}
+
+export type AdminUsersContainerProps = BaseComponentProps;
+
+export interface AdminUsersFilterTabsProps extends BaseComponentProps {
+  activeFilter: AdminUsersFilterRole;
+  counts: AdminUsersCounts;
+}
+
+export interface AdminUsersTabItem {
+  id: AdminUsersFilterRole;
+  label: string;
+  count: number;
+}
+
+export interface AdminUsersPaginationProps extends BaseComponentProps {
+  pagination: AdminUsersPagination;
+  activeFilter: AdminUsersFilterRole;
+}
+
+export interface AdminUserCardProps extends BaseComponentProps {
+  user: AdminUserItem;
+  currentAdminId?: string;
+  onActionSuccess?: () => void;
+}
+
+export interface AdminUserDetailsProps extends BaseComponentProps {
+  user: AdminUserItem;
+}
+
+export interface AdminUserActionsProps extends BaseComponentProps {
+  userId: string;
+  currentRole: UserRole;
+  isSelf?: boolean;
+  onSuccess?: () => void;
+}
+
+export type AdminUserCardSkeletonProps = BaseComponentProps;
+
+export type AdminUsersSkeletonProps = BaseComponentProps;
+
+export interface UseAdminUsersReturn {
+  data: AdminUserData | null;
+  isLoading: boolean;
+  error: string | null;
+  activeFilter: AdminUsersFilterRole;
+  refresh: () => void;
+}
+
+export interface AdminUsersPageSearchParams {
+  role?: string;
+  page?: string;
+}
+
+export interface AdminUsersPageProps {
+  searchParams: Promise<AdminUsersPageSearchParams>;
+}
+
+export interface UpdateUserRoleInput {
+  userId: string;
+  role: UserRole;
+}
+
+export interface AdminUserDeleteButtonProps extends BaseComponentProps {
+  userId: string;
+  userName: string;
+  isSelf?: boolean;
+  onSuccess?: () => void;
+}
+
+
 
