@@ -27,7 +27,7 @@ const SpecialtiesContent = async ({
 
 export default function SpecialtiesPage({ searchParams }: SpecialtiesPageProps) {
   return (
-    <main className="container mx-auto py-8 sm:py-12 px-4 sm:px-6 lg:px-8" dir="rtl">
+    <main className="container mx-auto py-8 sm:py-12" dir="rtl">
       <Suspense fallback={<SpecialtiesSkeleton />}>
         <SpecialtiesContent searchParams={searchParams} />
       </Suspense>
