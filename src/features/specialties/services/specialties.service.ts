@@ -68,5 +68,26 @@ export const getSpecialties = cache(
         ? []
         : SPECIALTIES_LIST;
     }
+
+    return specialtyDocs.map((doc) => ({
+      id: String(doc._id || doc.slug),
+      title: doc.title,
+      slug: doc.slug,
+      category: doc.category,
+      subspecialties: doc.subspecialties || [],
+      doctorCount:
+        typeof doc.doctorCount === "number" && doc.doctorCount > 0
+          ? `+${toPersianDigits(doc.doctorCount)} پزشک`
+          : "+۰ پزشک",
+      isPopular: Boolean(doc.isPopular),
+      letter: doc.letter,
+      description: doc.description || "",
+      bgColorClass: doc.bgColorClass || "bg-cyan-50",
+      textColorClass: doc.textColorClass || "text-[#0096a6]",
+      borderColorClass: doc.borderColorClass || "hover:border-[#0096a6]",
+      iconName: doc.iconName || "cardiology",
+    }));
+  } catch {
+    return SPECIALTIES_LIST;
   }
-);
+});
