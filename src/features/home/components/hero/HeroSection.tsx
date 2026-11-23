@@ -20,14 +20,14 @@ export const HeroSection = () => {
               نوبت‌دهی آنلاین به پزشکان و مراکز درمانی
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-[42px] xl:text-5xl font-black text-[#163a50] leading-[1.3] lg:leading-[1.25]">
-              نوبت ویزیت خود را آنلاین
-              <br />و در کمتر از چند دقیقه رزرو کنید
+            <h1 className="text-3xl sm:text-4xl lg:text-[42px] xl:text-5xl font-black text-[#163a50] leading-[1.3] lg:leading-[1.25] font-morabba tracking-tight">
+              نوبت ویزیت خود را
+              <br />
+              در کمتر از <span className="text-[#0096a6]">۲ دقیقه</span> رزرو کنید
             </h1>
 
             <p className="text-slate-500 text-sm sm:text-base leading-relaxed lg:leading-loose max-w-xl">
-              با دسترسی به بهترین پزشکان متخصص در سراسر کشور، می‌توانید به راحتی نوبت خود را رزرو
-              کرده و از خدمات پزشکی با کیفیت بهره‌مند شوید.
+              جستجو میان صدها متخصص مجرب و دریافت آسان نوبت در زمان دلخواه؛ بدون تماس تلفنی و معطلی.
             </p>
 
             <div className="flex flex-wrap items-center gap-6 sm:gap-8 pt-4">

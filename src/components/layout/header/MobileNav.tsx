@@ -24,9 +24,7 @@ export const MobileNav = ({ items, user }: MobileNavProps) => {
 
   return (
     <Drawer direction="top" open={isOpen} onOpenChange={setIsOpen}>
-      <div className="flex items-center gap-3 lg:hidden">
-        <AuthButton user={user} className="hidden sm:inline-flex" />
-
+      <div className="flex items-center lg:hidden">
         <DrawerTrigger asChild>
           <button
             type="button"
@@ -87,7 +85,7 @@ export const MobileNav = ({ items, user }: MobileNavProps) => {
             </nav>
           </div>
 
-          <div className="pt-4 border-t border-slate-100 sm:hidden">
+          <div className="pt-4 border-t border-slate-100">
             <AuthButton user={user} className="w-full justify-center" onClick={closeMenu} />
           </div>
 
