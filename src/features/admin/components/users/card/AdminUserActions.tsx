@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { LuUserCog, LuCheck } from "react-icons/lu";
-import { updateUserRoleAction } from "../../actions";
+import { updateUserRoleAction } from "../../../actions";
 import { cn } from "@/lib/utils";
 import type { AdminUserActionsProps, UserRole } from "@/types";
 

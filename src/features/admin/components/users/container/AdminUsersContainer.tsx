@@ -8,11 +8,10 @@ import {
   CardDescription,
   CardContent,
 } from "@/components/ui";
-import { AdminUsersFilterTabs } from "./AdminUsersFilterTabs";
-import { AdminUserCard } from "./AdminUserCard";
-import { AdminUserCardSkeleton } from "./AdminUserCardSkeleton";
-import { AdminUsersPagination } from "./AdminUsersPagination";
-import { useAdminUsers } from "../../hooks";
+import { AdminUsersFilterTabs } from "../filters";
+import { AdminUserCard, AdminUserCardSkeleton } from "../card";
+import { AdminUsersPagination } from "../pagination";
+import { useAdminUsers } from "../../../hooks";
 import { cn } from "@/lib/utils";
 import type { AdminUsersContainerProps } from "@/types";
 

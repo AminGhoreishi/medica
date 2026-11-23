@@ -12,7 +12,7 @@ import {
   DialogFooter,
   Button,
 } from "@/components/ui";
-import { deleteUserAction } from "../../actions";
+import { deleteUserAction } from "../../../actions";
 import { cn } from "@/lib/utils";
 import type { AdminUserDeleteButtonProps } from "@/types";
 
