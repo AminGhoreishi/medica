@@ -1,5 +1,6 @@
 import type { IDoctorSchedule } from "./doctor-schedule.types";
 import type { BookedSlotItem } from "./appointment.types";
+import type { DoctorReviewItem } from "./review.types";
 
 export type DoctorHighlightIconType = "clock" | "specialist" | "satisfaction" | "appointments";
 
@@ -347,6 +348,9 @@ export interface DoctorDetailResult {
   schedule: IDoctorSchedule | null;
   bookedSlots?: readonly BookedSlotItem[];
   isBookmarked?: boolean;
+  reviews?: readonly DoctorReviewItem[];
+  canReview?: boolean;
+  reviewEligibilityMessage?: string;
 }
 
 export interface DoctorMainContentProps {
@@ -355,6 +359,9 @@ export interface DoctorMainContentProps {
   schedule?: IDoctorSchedule | null;
   bookedSlots?: readonly BookedSlotItem[];
   isBookmarked?: boolean;
+  reviews?: readonly DoctorReviewItem[];
+  canReview?: boolean;
+  reviewEligibilityMessage?: string;
 }
 
 export interface UseDoctorBookingCalendarOptions {

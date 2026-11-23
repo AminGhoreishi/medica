@@ -6,3 +6,4 @@ export * from "./Bookmark";
 export * from "./DoctorApplication";
 export * from "./ContactMessage";
 export * from "./Specialty";
+export * from "./Review";

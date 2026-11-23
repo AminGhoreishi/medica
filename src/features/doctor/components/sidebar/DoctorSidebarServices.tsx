@@ -1,6 +1,10 @@
 import type { DoctorSidebarServicesProps } from "@/types";
 
 export const DoctorSidebarServices = ({ services }: DoctorSidebarServicesProps) => {
+  if (!services || services.length === 0) {
+    return null;
+  }
+
   return (
     <div className="flex flex-col gap-2.5 pt-4 border-t border-slate-100">
       <h3 className="text-xs sm:text-sm font-bold text-slate-800">خدمات</h3>

@@ -1,13 +1,16 @@
 import { LuClock } from "react-icons/lu";
 import { DoctorWorkingHoursCard } from "./DoctorWorkingHoursCard";
-import { DEFAULT_WORKING_DAYS } from "../../../constants";
 import type { DoctorWorkingHoursProps } from "@/types";
 
 export const DoctorWorkingHours = ({
-  workingDays = DEFAULT_WORKING_DAYS,
+  workingDays = [],
   title = "ساعات کاری",
   className,
 }: DoctorWorkingHoursProps) => {
+  if (!workingDays || workingDays.length === 0) {
+    return null;
+  }
+
   return (
     <div className={`flex flex-col gap-3.5 ${className ?? ""}`}>
       <div className="flex items-center gap-2">

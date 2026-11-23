@@ -50,6 +50,15 @@ export const DoctorMainContentSkeleton = ({
 
       <DoctorBookingSkeleton className="mt-1" />
 
+      <div className="flex flex-col gap-3.5 animate-pulse mt-1">
+        <div className="flex items-center gap-2">
+          <div className="w-5 h-5 bg-slate-200/80 rounded shrink-0" />
+          <div className="h-5 w-48 bg-slate-200/80 rounded-md" />
+        </div>
+        <div className="h-20 bg-white rounded-2xl border border-slate-100" />
+        <div className="h-32 bg-white rounded-2xl border border-slate-100" />
+      </div>
+
       <DoctorSimilarDoctorsSkeleton className="mt-1" />
     </section>
   );

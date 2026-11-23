@@ -15,6 +15,10 @@ const renderHighlightIcon = (iconType: DoctorHighlightIconType) => {
 };
 
 export const DoctorSidebarHighlights = ({ highlights }: DoctorSidebarHighlightsProps) => {
+  if (!highlights || highlights.length === 0) {
+    return null;
+  }
+
   return (
     <div className="flex flex-col gap-2.5 pt-4 border-t border-slate-100">
       {highlights.map((item) => (

@@ -3,19 +3,22 @@
 import { useState } from "react";
 import { DoctorServicesHeader } from "./DoctorServicesHeader";
 import { DoctorServiceCard } from "./DoctorServiceCard";
-import { DEFAULT_DOCTOR_DATA } from "../../../constants";
 import type { DoctorServicesSelectorProps } from "@/types";
 
 export const DoctorServicesSelector = ({
-  services = DEFAULT_DOCTOR_DATA.services,
+  services = [],
   selectedId: controlledSelectedId,
   onSelectService,
   doctorName,
   className,
 }: DoctorServicesSelectorProps) => {
   const [internalSelectedId, setInternalSelectedId] = useState<string>(
-    controlledSelectedId ?? services[0]?.id ?? "psychology"
+    controlledSelectedId ?? services[0]?.id ?? ""
   );
+
+  if (!services || services.length === 0) {
+    return null;
+  }
 
   const activeId = controlledSelectedId ?? internalSelectedId;
 
@@ -26,7 +29,7 @@ export const DoctorServicesSelector = ({
 
   const subtitle = doctorName
     ? `خدمات قابل ارائه توسط ${doctorName}`
-    : "خدمات قابل ارائه توسط دکتر مهدوی";
+    : "خدمات قابل ارائه";
 
   return (
     <div className={`flex flex-col gap-3.5 ${className ?? ""}`}>

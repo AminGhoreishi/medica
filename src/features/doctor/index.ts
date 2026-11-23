@@ -3,5 +3,7 @@ export * from "./constants";
 export * from "./services";
 export * from "./actions/appointment.actions";
 export * from "./actions/bookmark.actions";
+export * from "./actions/review.actions";
 export * from "./schemas/booking.schema";
+export * from "./schemas/review.schema";
 export * from "./hooks";

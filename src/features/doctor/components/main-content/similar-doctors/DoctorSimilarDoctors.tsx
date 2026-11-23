@@ -1,13 +1,16 @@
 import { LuUsers } from "react-icons/lu";
 import { DoctorSimilarCard } from "./DoctorSimilarCard";
-import { DEFAULT_SIMILAR_DOCTORS } from "../../../constants";
 import type { DoctorSimilarDoctorsProps } from "@/types";
 
 export const DoctorSimilarDoctors = ({
-  doctors = DEFAULT_SIMILAR_DOCTORS,
+  doctors = [],
   title = "پزشکان مشابه در این تخصص",
   className,
 }: DoctorSimilarDoctorsProps) => {
+  if (!doctors || doctors.length === 0) {
+    return null;
+  }
+
   return (
     <div className={`flex flex-col gap-3.5 ${className ?? ""}`}>
       <div className="flex items-center gap-2">

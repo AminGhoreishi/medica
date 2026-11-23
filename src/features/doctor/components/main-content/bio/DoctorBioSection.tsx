@@ -91,10 +91,12 @@ export const DoctorBioSection = ({
         <p className="text-sm sm:text-base text-slate-500 font-medium mt-1">{specialty}</p>
       </div>
 
-      <div className="text-slate-600 text-xs sm:text-sm leading-relaxed space-y-2">
-        <p>{bioSummary}</p>
-        {isExpanded && bioFull && <p className="animate-fadeIn">{bioFull}</p>}
-      </div>
+      {bioSummary && (
+        <div className="text-slate-600 text-xs sm:text-sm leading-relaxed space-y-2">
+          <p>{bioSummary}</p>
+          {isExpanded && bioFull && <p className="animate-fadeIn">{bioFull}</p>}
+        </div>
+      )}
 
       {bioFull && (
         <button

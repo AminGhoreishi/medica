@@ -77,8 +77,8 @@ export const getPopularDoctors = cache(async (): Promise<readonly PopularDoctorI
     }
 
     return docs.map((doc) => {
-      const satisfaction = doc.ratingValue ? Math.min(100, Math.round(doc.ratingValue * 20)) : 98;
-      const reviewCount = doc.reviewCount || "۱۲۴";
+      const satisfaction = doc.ratingValue ? Math.min(100, Math.round(doc.ratingValue * 20)) : 100;
+      const reviewCount = doc.reviewCount ?? "۰";
 
       return {
         id: doc._id.toString(),

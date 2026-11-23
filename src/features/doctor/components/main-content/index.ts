@@ -7,3 +7,4 @@ export * from "./working-hours";
 export * from "./similar-doctors";
 export * from "./booking";
 export * from "./gallery";
+export * from "./reviews";
