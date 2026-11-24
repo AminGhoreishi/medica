@@ -1,5 +1,5 @@
 import { DoctorBookingDayCell } from "./DoctorBookingDayCell";
-import { DEFAULT_BOOKING_WEEKDAYS } from "../../../constants";
+import { DEFAULT_BOOKING_WEEKDAYS } from "../../../../constants";
 import type { DoctorBookingDaysGridProps } from "@/types";
 
 export const DoctorBookingDaysGrid = ({

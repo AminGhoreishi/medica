@@ -1,4 +1,4 @@
-import { DEFAULT_BOOKING_LEGEND_ITEMS } from "../../../constants";
+import { DEFAULT_BOOKING_LEGEND_ITEMS } from "../../../../constants";
 import type { DoctorBookingLegendProps } from "@/types";
 
 export const DoctorBookingLegend = ({

@@ -1,7 +1,7 @@
 "use client";
 
 import { Input } from "@/components/ui";
-import { useDoctorBookingForm } from "../../../hooks/use-doctor-booking-form";
+import { useDoctorBookingForm } from "../../../../hooks/use-doctor-booking-form";
 import type { DoctorBookingModalFormProps } from "@/types";
 
 export const DoctorBookingModalForm = ({

@@ -1,14 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { DoctorBookingHeader } from "./DoctorBookingHeader";
-import { DoctorBookingMonthNav } from "./DoctorBookingMonthNav";
-import { DoctorBookingDaysGrid } from "./DoctorBookingDaysGrid";
-import { DoctorBookingLegend } from "./DoctorBookingLegend";
-import { DoctorBookingTimeSlots } from "./DoctorBookingTimeSlots";
-import { DoctorBookingConfirmButton } from "./DoctorBookingConfirmButton";
-import { DoctorBookingModal } from "./DoctorBookingModal";
-import { useDoctorBookingCalendar } from "../../../hooks";
+import { DoctorBookingHeader } from "../header";
+import {
+  DoctorBookingMonthNav,
+  DoctorBookingDaysGrid,
+  DoctorBookingLegend,
+} from "../calendar";
+import {
+  DoctorBookingTimeSlots,
+  DoctorBookingConfirmButton,
+} from "../time-slots";
+import { DoctorBookingModal } from "../modal";
+import { useDoctorBookingCalendar } from "../../../../hooks";
 import type { DoctorBookingContainerProps } from "@/types";
 
 export const DoctorBookingContainer = ({
