@@ -313,3 +313,56 @@ export type UserDashboardHeaderProps = BaseComponentProps;
 export interface UserDashboardMobileNavProps extends BaseComponentProps {
   navItems?: readonly UserDashboardNavItem[];
 }
+
+export interface UserProfileData {
+  id: string;
+  name: string;
+  lastName: string;
+  phone: string;
+  email?: string;
+  role: string;
+  createdAt?: string;
+}
+
+export interface UpdateUserProfileInput {
+  name: string;
+  lastName: string;
+  email?: string;
+  currentPassword?: string;
+  newPassword?: string;
+}
+
+export interface UserProfileFormData {
+  name: string;
+  lastName: string;
+  email?: string;
+  currentPassword?: string;
+  newPassword?: string;
+  confirmNewPassword?: string;
+}
+
+export type UserProfileContainerProps = BaseComponentProps;
+
+export interface UserProfileFormProps extends BaseComponentProps {
+  initialData: UserProfileData | null;
+}
+
+export interface UserProfileHeaderProps extends BaseComponentProps {
+  userName: string;
+  userRole?: string;
+  createdAt?: string;
+}
+
+export interface UserProfilePersonalFormProps extends BaseComponentProps {
+  register: UseFormRegister<UserProfileFormData>;
+  errors: FieldErrors<UserProfileFormData>;
+  userPhone: string;
+}
+
+export interface UserProfileSecurityFormProps extends BaseComponentProps {
+  register: UseFormRegister<UserProfileFormData>;
+  errors: FieldErrors<UserProfileFormData>;
+}
+
+export type UserProfileSkeletonProps = BaseComponentProps;
+

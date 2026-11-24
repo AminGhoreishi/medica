@@ -30,7 +30,7 @@ export const DEFAULT_USER_DASHBOARD_NAV_ITEMS: readonly UserDashboardNavItem[] =
   {
     id: "profile",
     label: "اطلاعات حساب کاربری",
-    href: "/dashboard#profile",
+    href: "/dashboard/profile",
   },
   {
     id: "support",
