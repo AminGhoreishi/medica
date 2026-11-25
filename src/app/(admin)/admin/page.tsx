@@ -1,4 +1,5 @@
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui";
+import { Suspense } from "react";
+import { AdminOverviewContainer, AdminOverviewSkeleton } from "@/features/admin";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -8,18 +9,8 @@ export const metadata: Metadata = {
 
 export default function AdminOverviewPage() {
   return (
-    <Card className="border border-slate-100 shadow-xs">
-      <CardHeader>
-        <CardTitle>پیشخوان مدیریت سامانه</CardTitle>
-        <CardDescription>
-          نمای کلی از آمار، عملکرد و فعالیت‌های سامانه نوبت‌دهی پزشک‌یاب
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <p className="text-xs text-slate-500">
-          برای مدیریت بخش‌های مختلف سامانه، از گزینه‌های سایدبار سمت راست استفاده کنید.
-        </p>
-      </CardContent>
-    </Card>
+    <Suspense fallback={<AdminOverviewSkeleton />}>
+      <AdminOverviewContainer />
+    </Suspense>
   );
 }

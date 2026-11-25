@@ -1,6 +1,7 @@
 import type { BaseComponentProps } from "./common.types";
 import type { DoctorApplicationStatus } from "./doctor-application.types";
 import type { UserRole } from "./auth.types";
+import type { AppointmentStatus } from "./appointment.types";
 
 export type AdminNavId =
   | "overview"
@@ -324,6 +325,62 @@ export interface AdminUserDeleteButtonProps extends BaseComponentProps {
   isSelf?: boolean;
   onSuccess?: () => void;
 }
+
+export interface AdminOverviewCounts {
+  usersCount: number;
+  doctorsCount: number;
+  verifiedDoctorsCount: number;
+  appointmentsCount: number;
+  pendingAppointmentsCount: number;
+  confirmedAppointmentsCount: number;
+  completedAppointmentsCount: number;
+  cancelledAppointmentsCount: number;
+  pendingDoctorApplicationsCount: number;
+}
+
+export interface AdminOverviewRecentApplication {
+  id: string;
+  fullName: string;
+  specialty: string;
+  medicalCouncilCode: string;
+  status: DoctorApplicationStatus;
+  createdAt: string;
+}
+
+export interface AdminOverviewRecentAppointment {
+  id: string;
+  patientName: string;
+  doctorName: string;
+  jalaliDate: string;
+  timeSlot: string;
+  status: AppointmentStatus;
+  trackingCode: string;
+}
+
+export interface AdminOverviewData {
+  counts: AdminOverviewCounts;
+  recentApplications: readonly AdminOverviewRecentApplication[];
+  recentAppointments: readonly AdminOverviewRecentAppointment[];
+}
+
+export type AdminOverviewContainerProps = BaseComponentProps;
+
+export interface AdminOverviewStatsGridProps extends BaseComponentProps {
+  counts: AdminOverviewCounts;
+}
+
+export interface AdminOverviewRecentApplicationsProps extends BaseComponentProps {
+  applications: readonly AdminOverviewRecentApplication[];
+}
+
+export interface AdminOverviewRecentAppointmentsProps extends BaseComponentProps {
+  appointments: readonly AdminOverviewRecentAppointment[];
+}
+
+export type AdminOverviewQuickActionsProps = BaseComponentProps;
+
+export type AdminOverviewSkeletonProps = BaseComponentProps;
+
 
 
 
