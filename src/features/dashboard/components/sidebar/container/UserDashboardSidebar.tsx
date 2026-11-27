@@ -1,7 +1,6 @@
 import { LuShieldCheck, LuPhone } from "react-icons/lu";
-import { UserDashboardSidebarNav } from "./UserDashboardSidebarNav";
-import { UserDashboardBecomeDoctorCard } from "./UserDashboardBecomeDoctorCard";
-import { DEFAULT_USER_DASHBOARD_NAV_ITEMS } from "../../constants";
+import { UserDashboardSidebarNav, UserDashboardBecomeDoctorCard } from "../nav";
+import { DEFAULT_USER_DASHBOARD_NAV_ITEMS } from "../../../constants";
 import type { UserDashboardSidebarProps } from "@/types";
 
 export const UserDashboardSidebar = ({

@@ -1,6 +1,6 @@
-import { getUserBookmarksData } from "../../services";
+import { getUserBookmarksData } from "../../../services";
 import { UserDashboardBookmarksHeader } from "./UserDashboardBookmarksHeader";
-import { UserDashboardBookmarksList } from "./UserDashboardBookmarksList";
+import { UserDashboardBookmarksList } from "../list";
 import type { UserDashboardBookmarksContainerProps } from "@/types";
 
 export const UserDashboardBookmarksContainer = async ({

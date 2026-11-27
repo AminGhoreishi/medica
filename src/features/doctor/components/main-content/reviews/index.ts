@@ -1,5 +1,2 @@
-export * from "./DoctorReviewsSection";
-export * from "./DoctorReviewsList";
-export * from "./DoctorReviewForm";
-export * from "./DoctorReviewEligibilityNotice";
-export * from "./DoctorReviewRatingPicker";
+export * from "./container";
+export * from "./form";

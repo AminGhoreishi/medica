@@ -10,7 +10,7 @@ import {
   DrawerDescription,
   DrawerClose,
 } from "@/components/ui";
-import { UserDashboardSidebarNav } from "../sidebar/UserDashboardSidebarNav";
+import { UserDashboardSidebarNav } from "../sidebar/nav";
 import { DEFAULT_USER_DASHBOARD_NAV_ITEMS } from "../../constants";
 import { cn } from "@/lib/utils";
 import type { UserDashboardMobileNavProps } from "@/types";

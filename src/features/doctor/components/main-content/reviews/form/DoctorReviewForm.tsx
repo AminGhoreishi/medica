@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { FaCheck } from "react-icons/fa6";
 import { LuSend } from "react-icons/lu";
-import { createDoctorReviewAction } from "../../../actions/review.actions";
+import { createDoctorReviewAction } from "../../../../actions/review.actions";
 import { DoctorReviewEligibilityNotice } from "./DoctorReviewEligibilityNotice";
 import { DoctorReviewRatingPicker } from "./DoctorReviewRatingPicker";
 import type { DoctorReviewFormProps } from "@/types";

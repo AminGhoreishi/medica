@@ -11,7 +11,7 @@ import {
   LuLayoutDashboard,
   LuLogOut,
 } from "react-icons/lu";
-import { DEFAULT_USER_DASHBOARD_NAV_ITEMS } from "../../constants";
+import { DEFAULT_USER_DASHBOARD_NAV_ITEMS } from "../../../constants";
 import type {
   UserDashboardNavId,
   UserDashboardNavItem,

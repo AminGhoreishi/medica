@@ -1,4 +1,4 @@
-import { getUserProfileSummary } from "../../services";
+import { getUserProfileSummary } from "../../../services";
 import { UserDashboardSidebar } from "./UserDashboardSidebar";
 import type { BaseComponentProps } from "@/types";
 

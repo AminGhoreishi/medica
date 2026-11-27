@@ -1,6 +1,6 @@
 import { LuMessageSquare } from "react-icons/lu";
 import { DoctorReviewsList } from "./DoctorReviewsList";
-import { DoctorReviewForm } from "./DoctorReviewForm";
+import { DoctorReviewForm } from "../form";
 import type { DoctorReviewsSectionProps } from "@/types";
 
 export const DoctorReviewsSection = ({

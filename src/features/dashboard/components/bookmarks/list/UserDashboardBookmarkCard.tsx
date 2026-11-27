@@ -12,7 +12,7 @@ import {
   LuTrash2,
   LuLoader,
 } from "react-icons/lu";
-import { removeUserBookmarkAction } from "../../actions/dashboard.actions";
+import { removeUserBookmarkAction } from "../../../actions/dashboard.actions";
 import type { UserDashboardBookmarkCardProps } from "@/types";
 
 export const UserDashboardBookmarkCard = ({
