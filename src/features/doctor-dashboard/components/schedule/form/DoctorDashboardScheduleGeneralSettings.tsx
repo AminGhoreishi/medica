@@ -5,7 +5,7 @@ import {
   VISIT_DURATION_OPTIONS,
   GAP_MINUTES_OPTIONS,
   MAX_PATIENTS_OPTIONS,
-} from "../../constants/doctor-dashboard-schedule.constants";
+} from "../../../constants/doctor-dashboard-schedule.constants";
 import type { DoctorDashboardScheduleGeneralSettingsProps } from "@/types";
 
 export const DoctorDashboardScheduleGeneralSettings = ({

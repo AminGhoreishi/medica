@@ -1,10 +1,10 @@
 "use client";
 
-import { DoctorDashboardScheduleHeader } from "./DoctorDashboardScheduleHeader";
+import { DoctorDashboardScheduleHeader } from "../container/DoctorDashboardScheduleHeader";
 import { DoctorDashboardScheduleGeneralSettings } from "./DoctorDashboardScheduleGeneralSettings";
-import { DoctorDashboardWeeklyScheduleList } from "./DoctorDashboardWeeklyScheduleList";
+import { DoctorDashboardWeeklyScheduleList } from "../weekly-list";
 import { DoctorDashboardScheduleVacations } from "./DoctorDashboardScheduleVacations";
-import { useDoctorSchedule } from "../../hooks/use-doctor-schedule";
+import { useDoctorSchedule } from "../../../hooks/use-doctor-schedule";
 import type { DoctorDashboardScheduleFormProps } from "@/types";
 
 export const DoctorDashboardScheduleForm = ({

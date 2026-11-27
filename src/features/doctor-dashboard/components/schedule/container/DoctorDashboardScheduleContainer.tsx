@@ -1,5 +1,5 @@
-import { getDoctorSchedule } from "../../services";
-import { DoctorDashboardScheduleForm } from "./DoctorDashboardScheduleForm";
+import { getDoctorSchedule } from "../../../services";
+import { DoctorDashboardScheduleForm } from "../form";
 import type { DoctorDashboardScheduleContainerProps } from "@/types";
 
 export const DoctorDashboardScheduleContainer = async ({
