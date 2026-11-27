@@ -8,11 +8,10 @@ import {
   CardDescription,
   CardContent,
 } from "@/components/ui";
-import { AdminDoctorsFilterTabs } from "./AdminDoctorsFilterTabs";
-import { AdminDoctorCard } from "./AdminDoctorCard";
-import { AdminDoctorCardSkeleton } from "./AdminDoctorCardSkeleton";
-import { AdminDoctorsPagination } from "./AdminDoctorsPagination";
-import { useAdminDoctors } from "../../hooks";
+import { AdminDoctorsFilterTabs } from "../filters";
+import { AdminDoctorCard, AdminDoctorCardSkeleton } from "../card";
+import { AdminDoctorsPagination } from "../pagination";
+import { useAdminDoctors } from "../../../hooks";
 import { cn } from "@/lib/utils";
 import type { AdminDoctorsContainerProps } from "@/types";
 

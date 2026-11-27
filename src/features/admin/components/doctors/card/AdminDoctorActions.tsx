@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { LuCheck, LuEye, LuShieldAlert } from "react-icons/lu";
 import { Button } from "@/components/ui";
-import { toggleDoctorVerificationAction } from "../../actions";
+import { toggleDoctorVerificationAction } from "../../../actions";
 import { cn } from "@/lib/utils";
 import type { AdminDoctorActionsProps } from "@/types";
 
