@@ -4,7 +4,7 @@ import {
   AccordionTrigger,
   AccordionContent,
 } from "@/components/ui";
-import { CONTACT_FAQ_ITEMS } from "../constants/contact.constants";
+import { CONTACT_FAQ_ITEMS } from "../../constants/contact.constants";
 import type { ContactFaqSectionProps } from "@/types";
 
 export const ContactFaqSection = ({

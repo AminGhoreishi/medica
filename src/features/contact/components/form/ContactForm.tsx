@@ -12,8 +12,8 @@ import {
   Button,
 } from "@/components/ui";
 import { ContactFormSuccess } from "./ContactFormSuccess";
-import { useContactForm } from "../hooks";
-import { CONTACT_SUBJECT_OPTIONS } from "../constants/contact.constants";
+import { useContactForm } from "../../hooks";
+import { CONTACT_SUBJECT_OPTIONS } from "../../constants/contact.constants";
 import type { ContactFormProps } from "@/types";
 
 export const ContactForm = ({ className }: ContactFormProps) => {

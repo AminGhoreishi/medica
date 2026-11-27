@@ -7,7 +7,7 @@ import {
   CardDescription,
   CardContent,
 } from "@/components/ui";
-import { CONTACT_INFO_ITEMS } from "../constants/contact.constants";
+import { CONTACT_INFO_ITEMS } from "../../constants/contact.constants";
 import type { ContactInfoCardsProps, ContactInfoIconType } from "@/types";
 
 const ICON_MAP: Record<ContactInfoIconType, React.ComponentType<{ className?: string }>> = {

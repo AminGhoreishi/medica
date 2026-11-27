@@ -7,10 +7,8 @@ import {
   CardDescription,
   CardContent,
 } from "@/components/ui";
-import { ContactHeader } from "./ContactHeader";
-import { ContactInfoCards } from "./ContactInfoCards";
-import { ContactForm } from "./ContactForm";
-import { ContactFaqSection } from "./ContactFaqSection";
+import { ContactHeader, ContactInfoCards, ContactFaqSection } from "../sections";
+import { ContactForm } from "../form";
 import type { ContactContainerProps } from "@/types";
 
 export const ContactContainer = ({ className }: ContactContainerProps) => {
