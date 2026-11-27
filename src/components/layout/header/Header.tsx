@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import Link from "next/link";
 import { LuHeartPulse } from "react-icons/lu";
 import { auth } from "@/auth";
@@ -19,12 +20,14 @@ const NAVIGATION_ITEMS: readonly NavigationItem[] = [
 ];
 
 const HeaderAuth = async () => {
+  await connection();
   const session = await auth();
   const user = session?.user ?? null;
   return <AuthButton user={user} />;
 };
 
 const HeaderMobileNav = async ({ items }: MobileNavProps) => {
+  await connection();
   const session = await auth();
   const user = session?.user ?? null;
   return <MobileNav items={items} user={user} />;
