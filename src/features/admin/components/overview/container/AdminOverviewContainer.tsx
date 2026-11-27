@@ -1,11 +1,12 @@
 import { LuShieldCheck } from "react-icons/lu";
 import { cn } from "@/lib/utils";
 import { toPersianDigits } from "@/utils";
-import { getAdminOverviewData } from "../../services";
-import { AdminOverviewStatsGrid } from "./AdminOverviewStatsGrid";
-import { AdminOverviewRecentApplications } from "./AdminOverviewRecentApplications";
-import { AdminOverviewRecentAppointments } from "./AdminOverviewRecentAppointments";
-import { AdminOverviewQuickActions } from "./AdminOverviewQuickActions";
+import { getAdminOverviewData } from "../../../services";
+import { AdminOverviewStatsGrid, AdminOverviewQuickActions } from "../stats";
+import {
+  AdminOverviewRecentApplications,
+  AdminOverviewRecentAppointments,
+} from "../recent";
 import type { AdminOverviewContainerProps } from "@/types";
 
 export const AdminOverviewContainer = async ({ className }: AdminOverviewContainerProps) => {
