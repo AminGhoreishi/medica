@@ -71,31 +71,32 @@ export const Footer = () => {
               © ۱۴۰۳ – کلیه حقوق مادی و معنوی محفوظ است.
             </p>
           </div>
+          <div className="lg:col-span-4 grid grid-cols-2 gap-8">
+            <div className="flex flex-col items-start text-right gap-4">
+              <h3 className="text-white text-base sm:text-lg font-bold">تخصص‌ها</h3>
+              <ul className="flex flex-col gap-2.5 text-xs sm:text-sm text-slate-300/80">
+                {SPECIALTY_LINKS.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="hover:text-white transition-colors">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div className="lg:col-span-2 flex flex-col items-start text-right gap-4">
-            <h3 className="text-white text-base sm:text-lg font-bold">تخصص‌ها</h3>
-            <ul className="flex flex-col gap-2.5 text-xs sm:text-sm text-slate-300/80">
-              {SPECIALTY_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="hover:text-white transition-colors">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-2 flex flex-col items-start text-right gap-4">
-            <h3 className="text-white text-base sm:text-lg font-bold">لینک‌های سریع</h3>
-            <ul className="flex flex-col gap-2.5 text-xs sm:text-sm text-slate-300/80">
-              {QUICK_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="hover:text-white transition-colors">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="flex flex-col items-start text-right gap-4">
+              <h3 className="text-white text-base sm:text-lg font-bold">لینک‌های سریع</h3>
+              <ul className="flex flex-col gap-2.5 text-xs sm:text-sm text-slate-300/80">
+                {QUICK_LINKS.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="hover:text-white transition-colors">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <div className="lg:col-span-4 flex flex-col items-center text-center gap-4">
