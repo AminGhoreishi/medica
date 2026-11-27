@@ -2,10 +2,9 @@
 
 import { useState } from "react";
 import { LuMenu } from "react-icons/lu";
-import { DoctorDashboardHeaderNav } from "./DoctorDashboardHeaderNav";
-import { DoctorDashboardHeaderActions } from "./DoctorDashboardHeaderActions";
-import { DoctorDashboardMobileNav } from "./DoctorDashboardMobileNav";
-import { DEFAULT_DOCTOR_DASHBOARD_HEADER_NAV_ITEMS } from "../../constants";
+import { DoctorDashboardHeaderNav, DoctorDashboardMobileNav } from "../nav";
+import { DoctorDashboardHeaderActions } from "../actions";
+import { DEFAULT_DOCTOR_DASHBOARD_HEADER_NAV_ITEMS } from "../../../constants";
 import type { DoctorDashboardHeaderContainerProps } from "@/types";
 
 export const DoctorDashboardHeaderContainer = ({

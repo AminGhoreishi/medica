@@ -9,12 +9,12 @@ import {
   DrawerDescription,
   DrawerClose,
 } from "@/components/ui";
-import { DoctorDashboardSidebarNav } from "../sidebar/DoctorDashboardSidebarNav";
-import { DoctorDashboardSupportCard } from "../sidebar/DoctorDashboardSupportCard";
+import { DoctorDashboardSidebarNav } from "../../sidebar/DoctorDashboardSidebarNav";
+import { DoctorDashboardSupportCard } from "../../sidebar/DoctorDashboardSupportCard";
 import {
   DEFAULT_DOCTOR_DASHBOARD_NAV_ITEMS,
   DEFAULT_DOCTOR_DASHBOARD_SUPPORT_INFO,
-} from "../../constants";
+} from "../../../constants";
 import type { DoctorDashboardMobileNavProps } from "@/types";
 
 export const DoctorDashboardMobileNav = ({

@@ -5,11 +5,13 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LuCircleAlert, LuCircleCheck } from "react-icons/lu";
 import { DoctorProfileHeader } from "./DoctorProfileHeader";
-import { DoctorProfileBioForm } from "./DoctorProfileBioForm";
-import { DoctorProfileOfficeForm } from "./DoctorProfileOfficeForm";
-import { DoctorProfileGalleryManager } from "./DoctorProfileGalleryManager";
-import { doctorProfileSchema } from "../../schemas";
-import { updateDoctorProfileAction } from "../../actions";
+import {
+  DoctorProfileBioForm,
+  DoctorProfileOfficeForm,
+  DoctorProfileGalleryManager,
+} from "../forms";
+import { doctorProfileSchema } from "../../../schemas";
+import { updateDoctorProfileAction } from "../../../actions";
 import type {
   DoctorProfileFormContainerProps,
   DoctorProfileFormData,
