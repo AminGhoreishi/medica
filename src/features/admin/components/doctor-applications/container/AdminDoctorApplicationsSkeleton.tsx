@@ -1,5 +1,5 @@
 import { Card, CardHeader } from "@/components/ui";
-import { AdminDoctorApplicationCardSkeleton } from "./AdminDoctorApplicationCardSkeleton";
+import { AdminDoctorApplicationCardSkeleton } from "../card";
 import { cn } from "@/lib/utils";
 import type { AdminDoctorApplicationsSkeletonProps } from "@/types";
 

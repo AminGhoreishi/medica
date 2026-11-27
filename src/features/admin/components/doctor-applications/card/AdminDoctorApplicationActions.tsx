@@ -7,7 +7,7 @@ import { Button } from "@/components/ui";
 import {
   approveDoctorApplicationAction,
   rejectDoctorApplicationAction,
-} from "../../actions";
+} from "../../../actions";
 import { cn } from "@/lib/utils";
 import type { AdminDoctorApplicationActionsProps } from "@/types";
 
