@@ -18,3 +18,4 @@ export * from "./specialties.types";
 export * from "./select.types";
 export * from "./not-found.types";
 export * from "./review.types";
+export * from "./error.types";

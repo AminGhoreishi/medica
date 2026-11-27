@@ -1,7 +1,10 @@
 import type { BaseComponentProps } from "./common.types";
 import type { DoctorApplicationStatus } from "./doctor-application.types";
 import type { UserRole } from "./auth.types";
-import type { AppointmentStatus } from "./appointment.types";
+import type {
+  AppointmentPaymentStatus,
+  AppointmentStatus,
+} from "./appointment.types";
 
 export type AdminNavId =
   | "overview"
@@ -380,6 +383,98 @@ export interface AdminOverviewRecentAppointmentsProps extends BaseComponentProps
 export type AdminOverviewQuickActionsProps = BaseComponentProps;
 
 export type AdminOverviewSkeletonProps = BaseComponentProps;
+
+export type AdminAppointmentsFilterStatus =
+  | "all"
+  | "pending"
+  | "confirmed"
+  | "completed"
+  | "cancelled";
+
+export interface AdminAppointmentItem {
+  id: string;
+  patientName: string;
+  patientPhone: string;
+  doctorName: string;
+  doctorSpecialty: string;
+  doctorSlug?: string;
+  jalaliDate: string;
+  timeSlot: string;
+  serviceType: string;
+  trackingCode: string;
+  fee: number;
+  paymentStatus: AppointmentPaymentStatus;
+  status: AppointmentStatus;
+  createdAt: string;
+}
+
+export interface AdminAppointmentsCounts {
+  all: number;
+  pending: number;
+  confirmed: number;
+  completed: number;
+  cancelled: number;
+}
+
+export interface AdminAppointmentsPagination {
+  page: number;
+  limit: number;
+  totalItems: number;
+  totalPages: number;
+}
+
+export interface AdminAppointmentsData {
+  items: readonly AdminAppointmentItem[];
+  counts: AdminAppointmentsCounts;
+  pagination: AdminAppointmentsPagination;
+}
+
+export type AdminAppointmentsContainerProps = BaseComponentProps;
+
+export interface AdminAppointmentsFilterTabsProps extends BaseComponentProps {
+  activeFilter: AdminAppointmentsFilterStatus;
+  counts: AdminAppointmentsCounts;
+}
+
+export interface AdminAppointmentsTabItem {
+  id: AdminAppointmentsFilterStatus;
+  label: string;
+  count: number;
+}
+
+export interface AdminAppointmentsPaginationProps extends BaseComponentProps {
+  pagination: AdminAppointmentsPagination;
+  activeFilter: AdminAppointmentsFilterStatus;
+}
+
+export interface AdminAppointmentCardProps extends BaseComponentProps {
+  appointment: AdminAppointmentItem;
+  onActionSuccess?: () => void;
+}
+
+export interface AdminAppointmentActionsProps extends BaseComponentProps {
+  appointmentId: string;
+  status: AppointmentStatus;
+  onSuccess?: () => void;
+}
+
+export type AdminAppointmentCardSkeletonProps = BaseComponentProps;
+
+export type AdminAppointmentsSkeletonProps = BaseComponentProps;
+
+export interface UseAdminAppointmentsReturn {
+  data: AdminAppointmentsData | null;
+  isLoading: boolean;
+  error: string | null;
+  activeFilter: AdminAppointmentsFilterStatus;
+  refresh: () => void;
+}
+
+export interface UpdateAdminAppointmentStatusInput {
+  appointmentId: string;
+  status: "confirmed" | "completed" | "cancelled";
+}
+
 
 
 

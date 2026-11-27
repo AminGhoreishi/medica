@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { connectToDatabase } from "@/lib/db";
 import { User } from "@/models/User";
 import { Doctor } from "@/models/Doctor";
@@ -19,6 +20,7 @@ const extractDoctorName = (doctor: PopulatedAppointment["doctorId"]): string => 
 };
 
 export const getAdminOverviewData = async (): Promise<AdminOverviewData> => {
+  await connection();
   await connectToDatabase();
 
   const [
