@@ -2,12 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { DoctorsCard } from "./DoctorsCard";
-import { DoctorsCardSkeleton } from "./DoctorsCardSkeleton";
-import { DoctorsSortCombobox } from "./DoctorsSortCombobox";
-import { DoctorsPagination } from "./DoctorsPagination";
+import { DoctorsCard, DoctorsCardSkeleton } from "../card";
+import { DoctorsSortCombobox, DoctorsPagination } from "../controls";
 import { DoctorsEmptyState } from "./DoctorsEmptyState";
-import { DOCTORS_SPECIALTIES } from "../../constants/doctors.constants";
+import { DOCTORS_SPECIALTIES } from "../../../constants/doctors.constants";
 import { toPersianDigits } from "@/utils";
 import type { DoctorsListProps, DoctorListingItem, DoctorsApiResponse } from "@/types";
 

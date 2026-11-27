@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 import { DoctorGalleryHeader } from "./DoctorGalleryHeader";
-import { DoctorGalleryItem } from "./DoctorGalleryItem";
-import { DoctorGalleryMoreCard } from "./DoctorGalleryMoreCard";
-import { DoctorGalleryModal } from "./DoctorGalleryModal";
+import { DoctorGalleryItem, DoctorGalleryMoreCard } from "../grid";
+import { DoctorGalleryModal } from "../modal";
 import type { DoctorGalleryProps } from "@/types";
 
 export const DoctorGallery = ({

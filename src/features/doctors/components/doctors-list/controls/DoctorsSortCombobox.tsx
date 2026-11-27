@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { LuArrowLeftRight, LuCheck } from "react-icons/lu";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui";
-import { DOCTORS_SORT_OPTIONS } from "../../constants/doctors.constants";
+import { DOCTORS_SORT_OPTIONS } from "../../../constants/doctors.constants";
 import type { DoctorsSortComboboxProps } from "@/types";
 
 export const DoctorsSortCombobox = ({ className }: DoctorsSortComboboxProps) => {
