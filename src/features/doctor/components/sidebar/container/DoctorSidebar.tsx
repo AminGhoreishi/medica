@@ -1,7 +1,5 @@
-import { DoctorSidebarProfile } from "./DoctorSidebarProfile";
-import { DoctorSidebarHighlights } from "./DoctorSidebarHighlights";
-import { DoctorSidebarServices } from "./DoctorSidebarServices";
-import { DoctorSidebarBookingButton } from "./DoctorSidebarBookingButton";
+import { DoctorSidebarProfile, DoctorSidebarHighlights } from "../profile";
+import { DoctorSidebarServices, DoctorSidebarBookingButton } from "../actions";
 import type { DoctorSidebarProps } from "@/types";
 
 export const DoctorSidebar = ({ className, doctor }: DoctorSidebarProps) => {

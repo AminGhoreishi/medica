@@ -3,10 +3,9 @@ import { connection } from "next/server";
 import Link from "next/link";
 import { LuHeartPulse } from "react-icons/lu";
 import { auth } from "@/auth";
-import { AuthButton } from "./AuthButton";
-import { AuthButtonSkeleton } from "./AuthButtonSkeleton";
-import { DesktopNav } from "./DesktopNav";
-import { MobileNav } from "./MobileNav";
+import { AuthButton, AuthButtonSkeleton } from "./auth";
+import { DesktopNav } from "./desktop-nav";
+import { MobileNav } from "./mobile-nav";
 import type { NavigationItem, MobileNavProps } from "@/types";
 
 const NAVIGATION_ITEMS: readonly NavigationItem[] = [

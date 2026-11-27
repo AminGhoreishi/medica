@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { DoctorSidebar } from "./DoctorSidebar";
-import { getDoctorWithSchedule } from "../../services";
+import { getDoctorWithSchedule } from "../../../services";
 import type { DoctorSidebarContainerProps } from "@/types";
 
 export const DoctorSidebarContainer = async ({

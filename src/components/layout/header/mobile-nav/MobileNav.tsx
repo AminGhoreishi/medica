@@ -12,7 +12,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui";
-import { AuthButton } from "./AuthButton";
+import { AuthButton } from "../auth";
 import type { MobileNavProps } from "@/types";
 
 export const MobileNav = ({ items, user }: MobileNavProps) => {
