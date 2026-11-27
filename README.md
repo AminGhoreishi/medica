@@ -1,52 +1,67 @@
-# پزشک‌یاب (Pezeshkyab)
+<div align="center">
 
-سامانه جامع جستجوی پزشکان، تخصص‌ها و نوبت‌دهی آنلاین پزشکی با پشتیبانی از تقویم جلالی، احراز هویت چندنقشی (بیمار، پزشک، مدیر) و معماری ماژولار بر پایه **Next.js 16 (App Router)**.
+# 🩺 پزشک‌یاب (Pezeshkyab)
 
----
+**سامانه جامع جستجوی پزشکان، تخصص‌ها و نوبت‌دهی آنلاین پزشکی**  
+با پشتیبانی از تقویم جلالی، احراز هویت چندنقشی و معماری ماژولار بر پایه Next.js 16
 
-## امکانات کلیدی
+![Next.js](https://img.shields.io/badge/Next.js-16.4.6-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19.3.0-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose_9-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![NextAuth](https://img.shields.io/badge/NextAuth-v5-7C3AED?style=for-the-badge&logo=auth0&logoColor=white)
+![Zod](https://img.shields.io/badge/Zod-v4-3E67B1?style=for-the-badge&logo=zod&logoColor=white)
 
-### بخش عمومی و نوبت‌دهی
-- **صفحه اصلی و جستجوی سریع:** دسترسی به پزشکان برتر، تخصص‌های پزشکی، مراحل رزرو نوبت و سوالات متداول.
-- **لیست پزشکان (`/doctors`) و تخصص‌ها (`/specialties`):** جستجو، فیلتر بر اساس تخصص و صفحه‌بندی URL-driven.
-- **پروفایل پزشک و رزرو نوبت (`/doctor/[slug]`):** تقویم جلالی پویا بر اساس برنامه کاری پزشک، نمایش اسلات‌های آزاد، ثبت نوبت و سیستم ثبت نظر و امتیازدهی.
-- **درباره ما (`/about`) و تماس با ما (`/contact`):** فرم تماس با اعتبارسنجی Zod و ذخیره پیام‌ها در دیتابیس.
-
-### پنل کاربری بیمار (`/dashboard`)
-- **پیشخوان کاربری:** خلاصه وضعیت نوبت‌ها و مراجعات.
-- **مدیریت نوبت‌ها (`/dashboard/appointments`):** مشاهده نوبت‌های پیش‌رو و گذشته همراه با امکان درخواست لغو.
-- **پزشکان ذخیره‌شده (`/dashboard/bookmarks`):** مدیریت پزشکان نشان‌شده.
-- **درخواست عضویت به عنوان پزشک (`/dashboard/become-doctor`):** ثبت درخواست با کد نظام پزشکی برای ارتقای حساب به پزشک.
-- **پروفایل و امنیت (`/dashboard/profile`):** ویرایش اطلاعات فردی و تغییر رمز عبور.
-
-### پنل پزشک (`/doctor-dashboard`)
-- **پیشخوان پزشک:** آمار مالی، خلاصه نوبت‌ها و وضعیت پروفایل.
-- **مدیریت نوبت‌ها (`/doctor-dashboard/appointment`):** تایید، تکمیل، لغو یا ثبت نوبت جدید توسط پزشک.
-- **برنامه کاری (`/doctor-dashboard/schedule`):** تنظیم روزهای کاری، شیفت‌ها، مدت زمان ویزیت، فاصله بین نوبت‌ها و روزهای مرخصی.
-- **پروفایل حرفه‌ای (`/doctor-dashboard/profile`):** ویرایش اطلاعات مطب، تخصص و تعرفه ویزیت.
-
-### پنل مدیریت (`/admin`)
-- **پیشخوان آمار (`/admin`):** نمایش لحظه‌ای آمار کاربران، پزشکان، نوبت‌ها به تفکیک وضعیت و آخرین فعالیت‌ها.
-- **بررسی درخواست‌های پزشکان (`/admin/doctor-applications`):** تایید یا رد درخواست‌های عضویت پزشکان (با ارتقای خودکار نقش کاربر و ایجاد پروفایل پزشک).
-- **مدیریت پزشکان (`/admin/doctors`):** فعال‌سازی یا تعلیق پزشکان.
-- **مدیریت کاربران (`/admin/users`):** فیلتر بر اساس نقش، تغییر سطح دسترسی و مدیریت حساب‌ها.
-- **مدیریت نوبت‌ها (`/admin/appointments`):** نظارت بر کل نوبت‌های سامانه، فیلتر وضعیت و تایید/تکمیل/لغو نوبت‌ها.
+</div>
 
 ---
 
-## تکنولوژی‌ها و ابزارها
+## ✨ امکانات کلیدی
 
-- **Framework:** Next.js 16 (`App Router`, `Turbopack`, `Cache Components`)
-- **UI & Styling:** React 19, TypeScript, Tailwind CSS v4, Radix UI, `react-icons`
-- **Database & ODM:** MongoDB, Mongoose
-- **Authentication:** NextAuth v5 (`Credentials` + `Google OAuth`) + Role-Based Route Protection (`src/proxy.ts`)
-- **Forms & Validation:** React Hook Form, Zod
-- **Data Fetching:** Server Components (`Promise.all` + `Suspense`) و SWR
-- **Localization:** تقویم جلالی (`jalaali-js`)، راست‌به‌چپ کامل (`dir="rtl"`) و اعداد فارسی
+### 🌐 بخش عمومی و نوبت‌دهی
+- 🏠 **صفحه اصلی و جستجوی سریع:** دسترسی به پزشکان برتر، تخصص‌های پزشکی، مراحل رزرو نوبت و سوالات متداول.
+- 🔍 **لیست پزشکان (`/doctors`) و تخصص‌ها (`/specialties`):** جستجو، فیلتر بر اساس تخصص و صفحه‌بندی URL-driven.
+- 📅 **پروفایل پزشک و رزرو نوبت (`/doctor/[slug]`):** تقویم جلالی پویا بر اساس برنامه کاری پزشک، نمایش اسلات‌های آزاد، ثبت نوبت و سیستم ثبت نظر و امتیازدهی.
+- 📩 **درباره ما (`/about`) و تماس با ما (`/contact`):** فرم تماس با اعتبارسنجی Zod و ذخیره پیام‌ها در دیتابیس.
+
+### 👤 پنل کاربری بیمار (`/dashboard`)
+- 📊 **پیشخوان کاربری:** خلاصه وضعیت نوبت‌ها و مراجعات.
+- 🗓️ **مدیریت نوبت‌ها (`/dashboard/appointments`):** مشاهده نوبت‌های پیش‌رو و گذشته همراه با امکان درخواست لغو.
+- 🔖 **پزشکان ذخیره‌شده (`/dashboard/bookmarks`):** مدیریت پزشکان نشان‌شده.
+- 🩺 **درخواست عضویت به عنوان پزشک (`/dashboard/become-doctor`):** ثبت درخواست با کد نظام پزشکی برای ارتقای حساب به پزشک.
+- 🔐 **پروفایل و امنیت (`/dashboard/profile`):** ویرایش اطلاعات فردی و تغییر رمز عبور.
+
+### 🩺 پنل پزشک (`/doctor-dashboard`)
+- 💰 **پیشخوان پزشک:** آمار مالی، خلاصه نوبت‌ها و وضعیت پروفایل.
+- 📋 **مدیریت نوبت‌ها (`/doctor-dashboard/appointment`):** تایید، تکمیل، لغو یا ثبت نوبت جدید توسط پزشک.
+- ⏰ **برنامه کاری (`/doctor-dashboard/schedule`):** تنظیم روزهای کاری، شیفت‌ها، مدت زمان ویزیت، فاصله بین نوبت‌ها و روزهای مرخصی.
+- 🏥 **پروفایل حرفه‌ای (`/doctor-dashboard/profile`):** ویرایش اطلاعات مطب، تخصص و تعرفه ویزیت.
+
+### 🛡️ پنل مدیریت (`/admin`)
+- 📈 **پیشخوان آمار (`/admin`):** نمایش لحظه‌ای آمار کاربران، پزشکان، نوبت‌ها به تفکیک وضعیت و آخرین فعالیت‌ها.
+- 📝 **بررسی درخواست‌های پزشکان (`/admin/doctor-applications`):** تایید یا رد درخواست‌های عضویت پزشکان (با ارتقای خودکار نقش کاربر و ایجاد پروفایل پزشک).
+- 👨‍⚕️ **مدیریت پزشکان (`/admin/doctors`):** فعال‌سازی یا تعلیق پزشکان.
+- 👥 **مدیریت کاربران (`/admin/users`):** فیلتر بر اساس نقش، تغییر سطح دسترسی و مدیریت حساب‌ها.
+- 📆 **مدیریت نوبت‌ها (`/admin/appointments`):** نظارت بر کل نوبت‌های سامانه، فیلتر وضعیت و تایید/تکمیل/لغو نوبت‌ها.
 
 ---
 
-## ساختار معماری پروژه
+## 🛠️ تکنولوژی‌ها و ابزارها
+
+| لایه | تکنولوژی‌ها |
+| :--- | :--- |
+| **Framework** | Next.js 16 (`App Router`, `Turbopack`, `Cache Components`) |
+| **UI & Styling** | React 19, TypeScript, Tailwind CSS v4, Radix UI, `react-icons` |
+| **Database & ODM** | MongoDB, Mongoose |
+| **Authentication** | NextAuth v5 (`Credentials` + `Google OAuth`) + Role-Based Proxy (`src/proxy.ts`) |
+| **Forms & Validation** | React Hook Form, Zod |
+| **Data Fetching** | Server Components (`Promise.all` + `Suspense`) & SWR |
+| **Localization** | تقویم جلالی (`jalaali-js`)، راست‌به‌چپ کامل (`dir="rtl"`) و اعداد فارسی |
+
+---
+
+## 🏗️ ساختار معماری پروژه
 
 ```text
 src/
@@ -65,7 +80,7 @@ src/
 
 ---
 
-## راه‌اندازی و اجرا
+## 🚀 راه‌اندازی و اجرا
 
 ### ۱. پیش‌نیازها
 - Node.js 20+
@@ -84,8 +99,6 @@ pnpm install
 ```bash
 cp .env.example .env.local
 ```
-
-متغیرهای مورد نیاز:
 
 | متغیر | توضیح |
 | :--- | :--- |
@@ -114,7 +127,7 @@ pnpm dev
 
 ---
 
-## اسکریپت‌های موجود
+## 📜 اسکریپت‌های موجود
 
 ```bash
 pnpm dev              # اجرای سرور توسعه
