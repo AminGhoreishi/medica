@@ -1,6 +1,6 @@
-import { getUserProfileData } from "../../services";
+import { getUserProfileData } from "../../../services";
 import { UserProfileHeader } from "./UserProfileHeader";
-import { UserProfileForm } from "./UserProfileForm";
+import { UserProfileForm } from "../form";
 import { cn } from "@/lib/utils";
 import type { UserProfileContainerProps } from "@/types";
 

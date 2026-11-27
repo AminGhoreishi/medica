@@ -13,7 +13,7 @@ import {
   Button,
 } from "@/components/ui";
 import { UserDashboardApplicationDetails } from "./UserDashboardApplicationDetails";
-import { cancelDoctorApplicationAction } from "../../actions";
+import { cancelDoctorApplicationAction } from "../../../actions";
 import type { UserDashboardApplicationStatusCardProps } from "@/types";
 
 export const UserDashboardApplicationStatusCard = ({

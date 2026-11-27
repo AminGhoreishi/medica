@@ -11,7 +11,7 @@ import {
 } from "@/components/ui";
 import { UserDashboardBecomeDoctorAlerts } from "./UserDashboardBecomeDoctorAlerts";
 import { UserDashboardBecomeDoctorFields } from "./UserDashboardBecomeDoctorFields";
-import { useBecomeDoctorForm } from "../../hooks";
+import { useBecomeDoctorForm } from "../../../hooks";
 import type { UserDashboardBecomeDoctorFormProps } from "@/types";
 
 export const UserDashboardBecomeDoctorForm = ({

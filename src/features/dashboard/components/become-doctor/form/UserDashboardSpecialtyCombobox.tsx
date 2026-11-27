@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { LuCheck, LuChevronsUpDown, LuSearch, LuStethoscope } from "react-icons/lu";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui";
-import { BECOME_DOCTOR_SPECIALTY_OPTIONS } from "../../constants";
+import { BECOME_DOCTOR_SPECIALTY_OPTIONS } from "../../../constants";
 import type { UserDashboardSpecialtyComboboxProps } from "@/types";
 
 export const UserDashboardSpecialtyCombobox = ({
