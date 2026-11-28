@@ -20,7 +20,7 @@
 ## 📸 پیش‌نمایش صفحه اصلی
 
 <div align="center">
-  <img src="./docs/home-preview.jpg" alt="نمای کلی صفحه اصلی پزشک‌یاب" width="100%" />
+  <img src="./docs/localhost_3000_ (4).png" alt="نمای کلی صفحه اصلی پزشک‌یاب" width="100%" />
 </div>
 
 ---
