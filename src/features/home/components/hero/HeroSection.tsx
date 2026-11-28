@@ -46,7 +46,7 @@ export const HeroSection = () => {
             <div className="relative w-full max-w-[520px] aspect-[4/3] rounded-3xl overflow-hidden shadow-xl border border-slate-100">
               <Image
                 src="/images/doctor-hero.jpg"
-                alt="دکتر متخصص پزشک‌یاب"
+                alt="دکتر متخصص مدیکا"
                 fill
                 priority
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 520px"

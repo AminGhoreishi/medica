@@ -36,7 +36,7 @@ export const AdminOverviewRecentApplications = ({
             <span>آخرین درخواست‌های پزشکان</span>
           </CardTitle>
           <CardDescription className="text-xs mt-1">
-            جدیدترین درخواست‌های ثبت‌شده برای پیوستن به پزشک‌یاب
+            جدیدترین درخواست‌های ثبت‌شده برای پیوستن به مدیکا
           </CardDescription>
         </div>
         <Link

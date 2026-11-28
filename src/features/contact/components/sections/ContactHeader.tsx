@@ -20,7 +20,7 @@ export const ContactHeader = ({ className }: ContactHeaderProps) => {
 
       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-50 border border-cyan-200/70 text-[#0096a6] text-xs font-semibold">
         <LuHeadphones className="w-3.5 h-3.5" />
-        <span>مرکز پاسخگویی و پشتیبانی پزشک‌یاب</span>
+        <span>مرکز پاسخگویی و پشتیبانی مدیکا</span>
       </div>
 
       <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
@@ -28,7 +28,7 @@ export const ContactHeader = ({ className }: ContactHeaderProps) => {
       </h1>
 
       <p className="text-xs sm:text-sm text-slate-500 leading-relaxed max-w-lg">
-        تیم پشتیبانی و کارشناسان پزشک‌یاب در تمامی مراحل نوبت‌دهی، استرداد وجه و ارتباط با پزشکان
+        تیم پشتیبانی و کارشناسان مدیکا در تمامی مراحل نوبت‌دهی، استرداد وجه و ارتباط با پزشکان
         آماده پاسخگویی به شما هستند.
       </p>
     </div>

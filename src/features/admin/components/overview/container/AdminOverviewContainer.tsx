@@ -18,7 +18,7 @@ export const AdminOverviewContainer = async ({ className }: AdminOverviewContain
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-indigo-200 text-[11px] font-semibold mb-2">
             <LuShieldCheck className="size-3.5" />
-            <span>نمای کلی سامانه پزشک‌یاب</span>
+            <span>نمای کلی سامانه مدیکا</span>
           </div>
           <h1 className="text-xl font-extrabold">پیشخوان مدیریت سامانه</h1>
           <p className="text-xs text-slate-300 mt-1">

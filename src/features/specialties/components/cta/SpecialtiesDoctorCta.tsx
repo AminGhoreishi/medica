@@ -12,11 +12,11 @@ export const SpecialtiesDoctorCta = () => {
           </span>
 
           <h2 className="text-xl sm:text-2xl lg:text-3xl font-black font-morabba leading-tight">
-            پزشک هستید؟ تخصص و مطب خود را در پزشک‌یاب ثبت کنید
+            پزشک هستید؟ تخصص و مطب خود را در مدیکا ثبت کنید
           </h2>
 
           <p className="text-xs sm:text-sm text-cyan-50/90 leading-relaxed">
-            با پیوستن به خانواده بزرگ پزشک‌یاب، صفحه اختصاصی نوبت‌دهی خود را فعال
+            با پیوستن به خانواده بزرگ مدیکا، صفحه اختصاصی نوبت‌دهی خود را فعال
             کرده و مدیریت مراجعان خود را هوشمند و آنلاین کنید.
           </p>
 

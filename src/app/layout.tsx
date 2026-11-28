@@ -4,7 +4,7 @@ import { danaFont, morabbaFont } from "@/lib";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "پزشک‌یاب",
+  title: "مدیکا",
   description: "سامانه جامع نوبت‌دهی و جستجوی پزشکان و مراکز درمانی",
 };
 

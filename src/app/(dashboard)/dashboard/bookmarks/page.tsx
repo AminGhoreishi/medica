@@ -7,7 +7,7 @@ import {
 
 export const metadata: Metadata = {
   title: "پزشکان نشان‌شده | پیشخوان کاربری",
-  description: "لیست پزشکان نشان‌شده و ذخیره‌شده شما در سامانه پزشک‌یاب",
+  description: "لیست پزشکان نشان‌شده و ذخیره‌شده شما در سامانه مدیکا",
 };
 
 export default function DashboardBookmarksPage() {

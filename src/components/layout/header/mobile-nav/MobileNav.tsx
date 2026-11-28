@@ -47,7 +47,7 @@ export const MobileNav = ({ items, user }: MobileNavProps) => {
                     <LuHeartPulse className="w-5 h-5" />
                   </div>
                   <DrawerTitle className="text-xl font-bold tracking-tight text-[#163a50]">
-                    پزشک‌یاب
+                    مدیکا
                   </DrawerTitle>
                 </Link>
 
@@ -63,7 +63,7 @@ export const MobileNav = ({ items, user }: MobileNavProps) => {
               </div>
 
               <DrawerDescription className="sr-only">
-                منوی ناوبری اصلی سایت پزشک‌یاب
+                منوی ناوبری اصلی سایت مدیکا
               </DrawerDescription>
             </DrawerHeader>
 

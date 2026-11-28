@@ -44,7 +44,7 @@ export const Header = () => {
             <LuHeartPulse className="w-6 h-6" />
           </div>
           <span className="text-2xl font-bold tracking-tight text-[#163a50] font-morabba">
-            پزشک‌یاب
+            مدیکا
           </span>
         </Link>
 

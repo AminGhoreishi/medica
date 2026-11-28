@@ -3,7 +3,7 @@ import { NotFoundView } from "@/features/not-found";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "صفحه مورد نظر یافت نشد | پزشک‌یاب",
+  title: "صفحه مورد نظر یافت نشد | مدیکا",
   description: "متأسفانه صفحه‌ای که به دنبال آن بودید یافت نشد.",
 };
 

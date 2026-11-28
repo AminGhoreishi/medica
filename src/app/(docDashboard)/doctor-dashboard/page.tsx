@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 import type { DoctorDashboardPageSearchParams } from "@/types";
 
 export const metadata: Metadata = {
-  title: "پنل مدیریت پزشک | پزشک‌یاب",
+  title: "پنل مدیریت پزشک | مدیکا",
   description: "داشبورد مدیریت نوبت‌ها و اطلاعات پزشک",
 };
 

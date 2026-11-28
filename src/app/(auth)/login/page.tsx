@@ -2,8 +2,8 @@ import { LoginForm } from "@/features/auth";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "ورود | پزشک‌یاب",
-  description: "ورود به حساب کاربری در سامانه نوبت‌دهی پزشک‌یاب",
+  title: "ورود | مدیکا",
+  description: "ورود به حساب کاربری در سامانه نوبت‌دهی مدیکا",
 };
 
 export default function LoginPage() {

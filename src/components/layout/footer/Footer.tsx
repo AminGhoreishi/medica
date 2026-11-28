@@ -48,7 +48,7 @@ export const Footer = () => {
           <div className="lg:col-span-4 flex flex-col items-start text-right gap-4">
             <h3 className="text-white text-base sm:text-lg font-bold">درباره ما</h3>
             <p className="text-xs sm:text-sm text-slate-300/80 leading-relaxed max-w-sm">
-              پزشک‌یاب با هدف تسهیل دسترسی به خدمات پزشکی با کیفیت، در سراسر کشور راه‌اندازی شده
+              مدیکا با هدف تسهیل دسترسی به خدمات پزشکی با کیفیت، در سراسر کشور راه‌اندازی شده
               است. ما به سلامت شما اهمیت می‌دهیم.
             </p>
 

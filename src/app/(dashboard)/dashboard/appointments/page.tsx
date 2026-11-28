@@ -7,7 +7,7 @@ import {
 
 export const metadata: Metadata = {
   title: "نوبت‌های من | پیشخوان کاربری",
-  description: "مشاهده، پیگیری وضعیت و مدیریت نوبت‌های ویزیت حضوری و آنلاین شما در پزشک‌یاب",
+  description: "مشاهده، پیگیری وضعیت و مدیریت نوبت‌های ویزیت حضوری و آنلاین شما در مدیکا",
 };
 
 export default function DashboardAppointmentsPage() {

@@ -56,7 +56,7 @@ export const LoginForm = ({ className }: LoginFormProps) => {
           <LuLogIn className="w-6 h-6" />
         </div>
         <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-1 font-morabba">
-          ورود به پزشک‌یاب
+          ورود به مدیکا
         </h1>
         <p className="text-xs text-slate-500">
           برای دسترسی به حساب کاربری و نوبت‌ها، وارد شوید

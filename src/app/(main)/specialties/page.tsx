@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 import type { SpecialtiesPageProps } from "@/types";
 
 export const metadata: Metadata = {
-  title: "لیست تخصص‌های پزشکی و خدمات درمانی | پزشک‌یاب",
+  title: "لیست تخصص‌های پزشکی و خدمات درمانی | مدیکا",
   description:
     "جامع‌ترین فهرست تخصص‌های پزشکی و خدمات سلامت با دسته‌بندی موضوعی و تصویری، امکان جستجوی هوشمند و رزرو آنلاین نوبت بهترین پزشکان متخصص و فوق‌تخصص.",
 };

@@ -6,7 +6,7 @@ import {
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "مدیریت نوبت‌ها | مدیریت پزشک‌یاب",
+  title: "مدیریت نوبت‌ها | مدیریت مدیکا",
   description: "مدیریت کلیه نوبت‌های ثبت‌شده در سامانه",
 };
 

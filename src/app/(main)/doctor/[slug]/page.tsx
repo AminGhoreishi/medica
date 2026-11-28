@@ -8,12 +8,12 @@ export async function generateMetadata({ params }: DoctorPageProps): Promise<Met
 
   if (!result?.doctor) {
     return {
-      title: "پزشک یافت نشد | پزشک‌یاب",
+      title: "پزشک یافت نشد | مدیکا",
     };
   }
 
   return {
-    title: `${result.doctor.name} - ${result.doctor.specialty} | پزشک‌یاب`,
+    title: `${result.doctor.name} - ${result.doctor.specialty} | مدیکا`,
     description: result.doctor.bioSummary,
   };
 }

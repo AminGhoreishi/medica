@@ -73,7 +73,7 @@ export const UserDashboardBecomeDoctorCard = ({
         <span className="text-xs font-bold">پزشک هستید؟</span>
       </div>
       <p className="text-xs text-slate-200 leading-relaxed">
-        به خانواده پزشکان پزشک‌یاب بپیوندید و نوبت‌دهی مطب خود را با مدیریت پیشرفته آغاز کنید.
+        به خانواده پزشکان مدیکا بپیوندید و نوبت‌دهی مطب خود را با مدیریت پیشرفته آغاز کنید.
       </p>
       <Link
         href="/dashboard/become-doctor"

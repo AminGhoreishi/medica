@@ -32,7 +32,7 @@ export const UserDashboardHeader = ({
               <LuHeartPulse className="size-5" />
             </div>
             <div className="flex flex-col">
-              <span className="text-base font-bold text-slate-800 leading-tight">پزشک‌یاب</span>
+              <span className="text-base font-bold text-slate-800 leading-tight">مدیکا</span>
               <span className="text-[10px] font-semibold text-[#0096a6]">پیشخوان کاربری</span>
             </div>
           </Link>

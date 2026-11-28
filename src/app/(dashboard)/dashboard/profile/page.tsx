@@ -7,7 +7,7 @@ import {
 
 export const metadata: Metadata = {
   title: "اطلاعات حساب کاربری | پیشخوان بیمار",
-  description: "مشاهده و ویرایش اطلاعات فردی و تنظیمات امنیتی حساب کاربری شما در پزشک‌یاب",
+  description: "مشاهده و ویرایش اطلاعات فردی و تنظیمات امنیتی حساب کاربری شما در مدیکا",
 };
 
 export default function DashboardProfilePage() {

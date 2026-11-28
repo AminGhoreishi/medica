@@ -66,7 +66,7 @@ export const RegisterForm = ({ className }: RegisterFormProps) => {
           <LuUserPlus className="w-6 h-6" />
         </div>
         <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-1 font-morabba">
-          ثبت‌نام در پزشک‌یاب
+          ثبت‌نام در مدیکا
         </h1>
         <p className="text-xs text-slate-500">برای دسترسی به امکانات کامل سایت، ثبت نام کنید</p>
       </div>

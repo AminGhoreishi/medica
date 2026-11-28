@@ -16,7 +16,7 @@ export const ContactFormSuccess = ({
       <LuCircleCheck className="size-10 text-emerald-600 mx-auto" />
       <h4 className="text-sm font-bold text-emerald-800">پیام شما با موفقیت ثبت شد</h4>
       <p className="text-xs text-emerald-600">
-        کارشناسان پشتیبانی پزشک‌یاب پیام شما را بررسی کرده و به زودی پاسخ خواهند داد.
+        کارشناسان پشتیبانی مدیکا پیام شما را بررسی کرده و به زودی پاسخ خواهند داد.
       </p>
       <Button
         type="button"

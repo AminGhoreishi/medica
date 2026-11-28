@@ -10,8 +10,8 @@ import {
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "عضویت و ثبت اطلاعات پزشک | پزشک‌یاب",
-  description: "ثبت درخواست عضویت و فعال‌سازی پنل مدیریت پزشک در سامانه پزشک‌یاب",
+  title: "عضویت و ثبت اطلاعات پزشک | مدیکا",
+  description: "ثبت درخواست عضویت و فعال‌سازی پنل مدیریت پزشک در سامانه مدیکا",
 };
 
 const BecomeDoctorContent = async () => {

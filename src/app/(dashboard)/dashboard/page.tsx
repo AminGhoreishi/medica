@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import { UserDashboardContainer, UserDashboardSkeleton } from "@/features/dashboard";
 
 export const metadata: Metadata = {
-  title: "پیشخوان کاربری | پزشک‌یاب",
-  description: "مدیریت نوبت‌ها، سوابق مراجعات و دسترسی به پزشکان متخصص در سامانه پزشک‌یاب",
+  title: "پیشخوان کاربری | مدیکا",
+  description: "مدیریت نوبت‌ها، سوابق مراجعات و دسترسی به پزشکان متخصص در سامانه مدیکا",
 };
 
 export default function DashboardPage() {

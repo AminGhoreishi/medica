@@ -36,7 +36,7 @@ export const ContactContainer = ({ className }: ContactContainerProps) => {
               </div>
               <CardTitle className="text-base text-slate-800">موقعیت و نقشه دفتر</CardTitle>
               <CardDescription className="text-xs text-slate-400">
-                تهران، میدان ونک، خیابان ملاصدرا، پلاک ۲۴، ساختمان پزشک‌یاب
+                تهران، میدان ونک، خیابان ملاصدرا، پلاک ۲۴، ساختمان مدیکا
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
